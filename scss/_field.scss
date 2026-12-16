@@ -307,6 +307,10 @@ span.fapicker-icons__holder__icon:hover {
     }
 }
 
+.fapicker-icons .loader {
+    display: none;
+}
+
 .fapicker-icons.loading.expand {
     position: relative;
     .loader {

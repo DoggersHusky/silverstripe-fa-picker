@@ -277,6 +277,10 @@ span.fapicker-icons__holder__icon:hover {
   margin-top: 10px;
 }
 
+.fapicker-icons .loader {
+  display: none;
+}
+
 .fapicker-icons.loading.expand {
   position: relative;
 }
