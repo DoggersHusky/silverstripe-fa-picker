@@ -27,8 +27,8 @@ class FAPickerField extends Component {
             value: props.value ? props.value : "",
             iconList: [],
             filteredList: [],
-            iconVersion: iconVersion ? iconVersion : null, // @todo
-            iconTotal: iconAmount ? iconAmount : null, // @todo
+            iconVersion: '',
+            iconTotal: '',
             isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
             activeFilterType: "all",
             activeFilterFamily: "classic",
@@ -37,7 +37,8 @@ class FAPickerField extends Component {
             iconHolderDisplay: "hide",
             recentList: recentIconList,
             recentListHolderToggle: false,
-            taskLink: props.data.taskLink ? props.data.taskLink : false, // @todo
+            taskLink: props.data.taskLink ? props.data.taskLink : false,
+            ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
             loadingIcons: true,
         };
 
@@ -310,12 +311,13 @@ class FAPickerField extends Component {
 
     /**
      * Toggle the icon holder
-     */
-    toggleIconHolder() {
-        let classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide";
-        let families = ['classic', 'sharp', 'brands'];
-        let activeIcon = this.state.value;
-        let activeFamily = null;
+    */
+   toggleIconHolder() {
+       let classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide";
+       let families = ['classic', 'sharp', 'brands'];
+       let activeIcon = this.state.value;
+       let activeFamily = null;
+       const {ajaxLink} = this.state;
 
         // if holder is being open
         if (classname == 'show' && activeIcon) {
@@ -340,22 +342,19 @@ class FAPickerField extends Component {
             iconHolderDisplay: classname,
         });
 
+
         if (fullIconList.length == 0) {
-            console.log('loading');
-            // @todo s  hould show the loading spinner
-            // @todo should happen when expanded
-            // should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
-            fetch("http://localhost/g23/assets/fa-iconmap.txt")
+            // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
+            fetch(ajaxLink)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error: ${response.status}`);
                     }
+
                     return response.json();
                 })
                 .then(data => {
-                    console.log('data:', data.icons);
                     const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
-                    console.log('data as array:', fullIconListArray);
 
                     // @todo this should move filtered list to a handle
                     this.setState({
@@ -363,13 +362,21 @@ class FAPickerField extends Component {
                         filteredList: fullIconListArray ? fullIconListArray.filter((icon) => {
                             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
                         }) : null,
+                        iconTotal: data.iconAmount,
+                        iconVersion: data.iconVersion,
                         loadingIcons: false,
                     });
 
+                    // update on the page
                     fullIconList = fullIconListArray;
+                    iconAmount = data.iconAmount;
+                    iconVersion = data.iconVersion;
                 })
                 .catch(error => {
                     console.error("Request failed:", error);
+                    this.setState({
+                        loadingIcons: false,
+                    });
                 });
         } else {
             // load from var
@@ -378,6 +385,8 @@ class FAPickerField extends Component {
                 filteredList: fullIconList ? fullIconList.filter((icon) => {
                     return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
                 }) : null,
+                iconTotal: iconAmount,
+                iconVersion: iconVersion,
                 loadingIcons: false,
             });
         }
@@ -422,13 +431,11 @@ class FAPickerField extends Component {
 
         // @todo needs adjusted
         let noIconWarning;
-        // if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
-        //     noIconWarning = <p className='alert alert-warning'>
-        //         <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
-        //     </p>;
-        // }
-
-
+        if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
+            noIconWarning = <p className='alert alert-warning'>
+                <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
+            </p>;
+        }
 
         return (
             <FieldGroup {...newProps}>

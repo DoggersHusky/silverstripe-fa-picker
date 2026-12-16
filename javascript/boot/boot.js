@@ -939,8 +939,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       value: props.value ? props.value : "",
       iconList: [],
       filteredList: [],
-      iconVersion: iconVersion ? iconVersion : null,
-      iconTotal: iconAmount ? iconAmount : null,
+      iconVersion: '',
+      iconTotal: '',
       isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
       activeFilterType: "all",
       activeFilterFamily: "classic",
@@ -950,6 +950,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentList: recentIconList,
       recentListHolderToggle: false,
       taskLink: props.data.taskLink ? props.data.taskLink : false,
+      ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
       loadingIcons: true
     };
     this.handleChange = this.handleChange.bind(this);
@@ -1128,6 +1129,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     let families = ['classic', 'sharp', 'brands'];
     let activeIcon = this.state.value;
     let activeFamily = null;
+    const {
+      ajaxLink
+    } = this.state;
     if (classname == 'show' && activeIcon) {
       families.forEach(element => {
         if (activeIcon.includes(element)) {
@@ -1146,26 +1150,30 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay: classname
     });
     if (fullIconList.length == 0) {
-      console.log('loading');
-      fetch("http://localhost/g23/assets/fa-iconmap.txt").then(response => {
+      fetch(ajaxLink).then(response => {
         if (!response.ok) {
           throw new Error("HTTP error: ".concat(response.status));
         }
         return response.json();
       }).then(data => {
-        console.log('data:', data.icons);
         const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
-        console.log('data as array:', fullIconListArray);
         this.setState({
           iconList: fullIconListArray,
           filteredList: fullIconListArray ? fullIconListArray.filter(icon => {
             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
           }) : null,
+          iconTotal: data.iconAmount,
+          iconVersion: data.iconVersion,
           loadingIcons: false
         });
         fullIconList = fullIconListArray;
+        iconAmount = data.iconAmount;
+        iconVersion = data.iconVersion;
       }).catch(error => {
         console.error("Request failed:", error);
+        this.setState({
+          loadingIcons: false
+        });
       });
     } else {
       this.setState({
@@ -1173,6 +1181,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         filteredList: fullIconList ? fullIconList.filter(icon => {
           return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
         }) : null,
+        iconTotal: iconAmount,
+        iconVersion: iconVersion,
         loadingIcons: false
       });
     }
@@ -1235,6 +1245,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }, brandsTranslated));
     }
     let noIconWarning;
+    if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
+      noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
+        className: "alert alert-warning"
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
+        href: taskLink,
+        target: "_blank"
+      }, "task"), " to generate the data for the field."));
+    }
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : "")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
