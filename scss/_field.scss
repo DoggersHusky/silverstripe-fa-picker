@@ -306,3 +306,21 @@ span.fapicker-icons__holder__icon:hover {
         margin-top: 10px;
     }
 }
+
+.fapicker-icons.loading.expand {
+    position: relative;
+    .loader {
+        display: flex;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        justify-content: center;
+        align-items: center;
+        background-color: #d8e4eb6d;
+
+        i {
+            font-size: 40px;
+        }
+    }
+}

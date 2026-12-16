@@ -949,7 +949,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay: "hide",
       recentList: recentIconList,
       recentListHolderToggle: false,
-      taskLink: props.data.taskLink ? props.data.taskLink : false
+      taskLink: props.data.taskLink ? props.data.taskLink : false,
+      loadingIcons: true
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleFilterTypeClick = this.handleFilterTypeClick.bind(this);
@@ -1159,7 +1160,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           iconList: fullIconListArray,
           filteredList: fullIconListArray ? fullIconListArray.filter(icon => {
             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-          }) : null
+          }) : null,
+          loadingIcons: false
         });
         fullIconList = fullIconListArray;
       }).catch(error => {
@@ -1170,7 +1172,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         iconList: fullIconList,
         filteredList: fullIconList ? fullIconList.filter(icon => {
           return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-        }) : null
+        }) : null,
+        loadingIcons: false
       });
     }
   }
@@ -1184,7 +1187,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay,
       recentList,
       recentListHolderToggle,
-      taskLink
+      taskLink,
+      loadingIcons
     } = this.state;
     const {
       FieldGroup
@@ -1231,16 +1235,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }, brandsTranslated));
     }
     let noIconWarning;
-    if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
-      noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
-        className: "alert alert-warning"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
-        href: taskLink,
-        target: "_blank"
-      }, "task"), " to generate the data for the field."));
-    }
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons")
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : "")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       class: "fapicker-icons__search-holder"
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
@@ -1297,6 +1293,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           onChange: this.handleChange
         });
       })
+    })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      class: "loader"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: "fa-solid fa-spinner fa-spin"
     }))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       class: "fapicker-icons__bottom"
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {

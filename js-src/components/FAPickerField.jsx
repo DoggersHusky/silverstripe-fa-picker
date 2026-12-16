@@ -37,7 +37,8 @@ class FAPickerField extends Component {
             iconHolderDisplay: "hide",
             recentList: recentIconList,
             recentListHolderToggle: false,
-            taskLink: props.data.taskLink ? props.data.taskLink : false,
+            taskLink: props.data.taskLink ? props.data.taskLink : false, // @todo
+            loadingIcons: true,
         };
 
         this.handleChange = this.handleChange.bind(this);
@@ -362,6 +363,7 @@ class FAPickerField extends Component {
                         filteredList: fullIconListArray ? fullIconListArray.filter((icon) => {
                             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
                         }) : null,
+                        loadingIcons: false,
                     });
 
                     fullIconList = fullIconListArray;
@@ -376,12 +378,13 @@ class FAPickerField extends Component {
                 filteredList: fullIconList ? fullIconList.filter((icon) => {
                     return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
                 }) : null,
+                loadingIcons: false,
             });
         }
     }
 
     render() {
-        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink} = this.state;
+        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons} = this.state;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
@@ -417,17 +420,20 @@ class FAPickerField extends Component {
             </div>
         }
 
+        // @todo needs adjusted
         let noIconWarning;
-        if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
-            noIconWarning = <p className='alert alert-warning'>
-                <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
-            </p>;
-        }
+        // if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
+        //     noIconWarning = <p className='alert alert-warning'>
+        //         <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
+        //     </p>;
+        // }
+
+
 
         return (
             <FieldGroup {...newProps}>
                 <ReactTooltip />
-                <div className={classNames(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons")}>
+                <div className={classNames(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : "")}>
                     <div class="fapicker-icons__search-holder">
                         <span class="fapicker-icons__holder__icon">
                             <FAPickerRemove currentValue={value} onChange={this.handleChange} />
@@ -464,6 +470,7 @@ class FAPickerField extends Component {
                                 )}
                             />
                         </div>
+                        <div class="loader"><i class="fa-solid fa-spinner fa-spin"></i></div>
                     </div>
 
                     <div class="fapicker-icons__bottom">
