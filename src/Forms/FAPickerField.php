@@ -5,7 +5,10 @@ namespace BucklesHusky\FontAwesomeIconPicker\Forms;
 use BucklesHusky\FontAwesomeIconPicker\Tasks\FontAwesomeUpdater;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
+use SilverStripe\Control\HTTPRequest;
+use SilverStripe\Control\HTTPResponse;
 use SilverStripe\Core\Config\Config;
+use SilverStripe\Core\Environment;
 use SilverStripe\Core\Flushable;
 use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\TextField;
@@ -15,6 +18,55 @@ class FAPickerField extends TextField implements Flushable
     protected $schemaDataType = FormField::SCHEMA_DATA_TYPE_TEXT;
 
     protected $schemaComponent = 'FAPickerField';
+
+    private static $allowed_actions = [
+        'icons'
+    ];
+
+    /**
+     * Get the icons
+     * @param HTTPRequest $request
+     * @return HTTPResponse|HTTPResponse_Exception
+     */
+    public function icons(HTTPRequest $request)
+    {
+        if (Director::is_ajax()) {
+            $icons = $this->getIcons();
+
+            $response = (new HTTPResponse(
+                json_encode($icons),
+            ))->addHeader('Content-Type', 'application/json');
+
+            return $response;
+        }
+
+        // nope
+        return Controller::curr()->httpError(404);
+    }
+
+    /**
+     * Get the icons from the asset folder
+     * @return mixed
+     */
+    private function getIcons()
+    {
+        // increase memory limit to 256
+        Environment::increaseMemoryLimitTo('256MB');
+        // increase time limit to 2 mins
+        Environment::increaseTimeLimitTo('120');
+
+        // the path to the json
+        $path = ASSETS_PATH . '/fa-iconmap.json';
+
+        // if file exists
+        if (file_exists($path)) {
+            $icons = file_get_contents($path);
+
+            return json_decode($icons);
+        } else {
+            return false;
+        }
+    }
 
     /**
      * Compiles all CSS-classes. Optionally includes a "form-group--no-label" class if no title was set on the
@@ -83,6 +135,11 @@ class FAPickerField extends TextField implements Flushable
                     Director::absoluteBaseURL(),
                     'dev/tasks/',
                     str_replace('\\', '-', FontAwesomeUpdater::class)
+                ]),
+                'iconAjax' => Controller::join_links([
+                    Director::absoluteBaseURL(),
+                    $this->Link('icons'),
+                    '?ajax=1'
                 ]),
             ]
         ];
