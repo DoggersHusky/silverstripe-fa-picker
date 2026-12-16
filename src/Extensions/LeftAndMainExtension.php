@@ -9,115 +9,20 @@ use SilverStripe\Core\Manifest\ModuleResourceLoader;
 use SilverStripe\View\Requirements;
 use SilverStripe\View\SSViewer;
 use SilverStripe\View\ThemeResourceLoader;
-use stdClass;
 
 class LeftAndMainExtension extends Extension
 {
-    private static $iconData;
-
-    /**
-     * Get the icon data and store it in a private static
-     * @return stdClass|boolean
-     */
-    public function getIconData()
-    {
-        return '';
-        $data = self::$iconData;
-
-        if (!$data) {
-            // the path to the json
-            $path = ASSETS_PATH . '/fa-iconmap.txt';
-
-            // if file exists
-            if (file_exists($path)) {
-                $icons = file_get_contents($path);
-
-                self::$iconData = json_decode($icons);
-
-                return self::$iconData;
-            } else {
-                return false;
-            }
-        }
-
-        return $data;
-    }
-
-    /**
-     * get a list of icons to add to the array to be displayed in the field
-     *
-     * @return array
-     */
-    public function getIconList()
-    {
-        $icons = $this->getIconData();
-
-        // if file exists
-        if ($icons) {
-            // make sure we are dealing with an object
-            if ($icons && $icons instanceof stdClass && property_exists($icons, 'icons')) {
-                return $icons->icons;
-            }
-        }
-
-        return [];
-    }
-
-    /**
-     * get what version of fontawesome is being used
-     *
-     * @return string
-     */
-    public function getVersionNumber()
-    {
-        $icons = $this->getIconData();
-
-        // if file exists
-        if ($icons) {
-            // make sure we are dealing with an object
-            if ($icons && $icons instanceof stdClass && property_exists($icons, 'iconVersion')) {
-                return $icons->iconVersion;
-            }
-        }
-
-        return '';
-    }
-
-    /**
-     * gets the total amount of icons
-     *
-     * @return int
-     */
-    public function getIconAmount()
-    {
-        $icons = $this->getIconData();
-
-        // if file exists
-        if ($icons) {
-            // make sure we are dealing with an object
-            if ($icons && $icons instanceof stdClass && property_exists($icons, 'iconAmount')) {
-                return $icons->iconAmount;
-            }
-        }
-
-        return '';
-    }
-
     /**
      * @inheritDoc
      */
     public function onBeforeInit()
     {
-        $icons = json_encode($this->owner->getIconList());
-        $iconAmount = $this->owner->getIconAmount();
-        $icountVersion = $this->owner->getVersionNumber();
-
         // load the requirements
         Requirements::add_i18n_javascript('buckleshusky/fontawesomeiconpicker: javascript/lang');
         Requirements::customScript(<<<JS
-            let fullIconList = $icons;
-            let iconAmount = '$iconAmount';
-            let iconVersion = '$icountVersion';
+            let fullIconList = '';
+            let iconAmount = '';
+            let iconVersion = '';
         JS
         );
 
