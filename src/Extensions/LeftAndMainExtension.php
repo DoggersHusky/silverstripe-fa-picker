@@ -21,11 +21,12 @@ class LeftAndMainExtension extends Extension
      */
     public function getIconData()
     {
+        return '';
         $data = self::$iconData;
 
         if (!$data) {
             // the path to the json
-            $path = ASSETS_PATH . '/fa-iconmap.json';
+            $path = ASSETS_PATH . '/fa-iconmap.txt';
 
             // if file exists
             if (file_exists($path)) {

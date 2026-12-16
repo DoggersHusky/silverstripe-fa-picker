@@ -25,12 +25,10 @@ class FAPickerField extends Component {
 
         this.state = {
             value: props.value ? props.value : "",
-            iconList: fullIconList ? fullIconList : null,
-            filteredList: fullIconList ? fullIconList.filter((icon) => {
-                return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-            }) : null,
-            iconVersion: iconVersion ? iconVersion : null,
-            iconTotal: iconAmount ? iconAmount : null,
+            iconList: [],
+            filteredList: [],
+            iconVersion: iconVersion ? iconVersion : null, // @todo
+            iconTotal: iconAmount ? iconAmount : null, // @todo
             isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
             activeFilterType: "all",
             activeFilterFamily: "classic",
@@ -340,6 +338,46 @@ class FAPickerField extends Component {
         this.setState({
             iconHolderDisplay: classname,
         });
+
+        if (fullIconList.length == 0) {
+            console.log('loading');
+            // @todo s  hould show the loading spinner
+            // @todo should happen when expanded
+            // should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
+            fetch("http://localhost/g23/assets/fa-iconmap.txt")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('data:', data.icons);
+                    const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
+                    console.log('data as array:', fullIconListArray);
+
+                    // @todo this should move filtered list to a handle
+                    this.setState({
+                        iconList: fullIconListArray,
+                        filteredList: fullIconListArray ? fullIconListArray.filter((icon) => {
+                            return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
+                        }) : null,
+                    });
+
+                    fullIconList = fullIconListArray;
+                })
+                .catch(error => {
+                    console.error("Request failed:", error);
+                });
+        } else {
+            // load from var
+            this.setState({
+                iconList: fullIconList,
+                filteredList: fullIconList ? fullIconList.filter((icon) => {
+                    return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
+                }) : null,
+            });
+        }
     }
 
     render() {

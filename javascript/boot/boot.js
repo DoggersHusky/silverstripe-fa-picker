@@ -1,17 +1,14 @@
-/******/ (() => { // webpackBootstrap
+/******/ (function() { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
 /***/ "./node_modules/@emotion/is-prop-valid/dist/is-prop-valid.browser.esm.js":
 /*!*******************************************************************************!*\
   !*** ./node_modules/@emotion/is-prop-valid/dist/is-prop-valid.browser.esm.js ***!
   \*******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var _emotion_memoize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @emotion/memoize */ "./node_modules/@emotion/memoize/dist/memoize.browser.esm.js");
 
 
@@ -27,7 +24,7 @@ var index = (0,_emotion_memoize__WEBPACK_IMPORTED_MODULE_0__["default"])(functio
 /* Z+1 */
 );
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (index);
+/* harmony default export */ __webpack_exports__["default"] = (index);
 
 
 /***/ }),
@@ -36,13 +33,10 @@ var index = (0,_emotion_memoize__WEBPACK_IMPORTED_MODULE_0__["default"])(functio
 /*!*******************************************************************!*\
   !*** ./node_modules/@emotion/memoize/dist/memoize.browser.esm.js ***!
   \*******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 function memoize(fn) {
   var cache = {};
   return function (arg) {
@@ -51,7 +45,7 @@ function memoize(fn) {
   };
 }
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (memoize);
+/* harmony default export */ __webpack_exports__["default"] = (memoize);
 
 
 /***/ }),
@@ -60,13 +54,10 @@ function memoize(fn) {
 /*!*****************************************************************!*\
   !*** ./node_modules/@emotion/stylis/dist/stylis.browser.esm.js ***!
   \*****************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 function stylis_min (W) {
   function M(d, c, e, h, a) {
     for (var m = 0, b = 0, v = 0, n = 0, q, g, x = 0, K = 0, k, u = k = q = 0, l = 0, r = 0, I = 0, t = 0, B = e.length, J = B - 1, y, f = '', p = '', F = '', G = '', C; l < B;) {
@@ -681,7 +672,7 @@ function stylis_min (W) {
   return B;
 }
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (stylis_min);
+/* harmony default export */ __webpack_exports__["default"] = (stylis_min);
 
 
 /***/ }),
@@ -690,13 +681,10 @@ function stylis_min (W) {
 /*!*********************************************************************!*\
   !*** ./node_modules/@emotion/unitless/dist/unitless.browser.esm.js ***!
   \*********************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 var unitlessKeys = {
   animationIterationCount: 1,
   borderImageOutset: 1,
@@ -746,7 +734,7 @@ var unitlessKeys = {
   strokeWidth: 1
 };
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (unitlessKeys);
+/* harmony default export */ __webpack_exports__["default"] = (unitlessKeys);
 
 
 /***/ }),
@@ -755,7 +743,7 @@ var unitlessKeys = {
 /*!*********************************************!*\
   !*** ./js-src/boot/FAPickerFieldEntwine.js ***!
   \*********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
@@ -775,61 +763,61 @@ function _extends() { _extends = Object.assign ? Object.assign.bind() : function
 
 
 
-jquery__WEBPACK_IMPORTED_MODULE_0___default().entwine('ss', function ($) {
+jquery__WEBPACK_IMPORTED_MODULE_0___default().entwine('ss', $ => {
   $('.fa-holder input.fapicker.text').entwine({
     Component: null,
-    getContainer: function getContainer() {
-      var container = this.siblings('.fa-holder')[0];
+    getContainer() {
+      let container = this.siblings('.fa-holder')[0];
       if (!container) {
-        var newContainer = $('<div class="fa-holder"></div>');
+        const newContainer = $('<div class="fa-holder"></div>');
         this.before(newContainer);
         container = newContainer[0];
       }
       return container;
     },
-    onunmatch: function onunmatch() {
+    onunmatch() {
       this._super();
       react_dom__WEBPACK_IMPORTED_MODULE_2___default().unmountComponentAtNode(this.siblings('.fa-holder')[0]);
     },
-    onmatch: function onmatch() {
-      var cmsContent = this.closest('.cms-content').attr('id');
-      var context = cmsContent ? {
+    onmatch() {
+      const cmsContent = this.closest('.cms-content').attr('id');
+      const context = cmsContent ? {
         context: cmsContent
       } : {};
-      var FAPickerField = (0,lib_Injector__WEBPACK_IMPORTED_MODULE_4__.loadComponent)('FAPickerField', context);
+      const FAPickerField = (0,lib_Injector__WEBPACK_IMPORTED_MODULE_4__.loadComponent)('FAPickerField', context);
       this.setComponent(FAPickerField);
       this._super();
       this.hide();
       this.refresh();
     },
-    onclick: function onclick(e) {
+    onclick(e) {
       e.preventDefault();
     },
-    refresh: function refresh() {
-      var props = this.getAttributes();
-      var form = $(this).closest('form');
-      var setValue = function setValue(fieldName, value) {
-        var input = $('input[name="' + fieldName + '"]');
-        var master = input.closest('.display-logic-dispatcher');
+    refresh() {
+      const props = this.getAttributes();
+      const form = $(this).closest('form');
+      const setValue = (fieldName, value) => {
+        const input = $('input[name="' + fieldName + '"]');
+        const master = input.closest('.display-logic-dispatcher');
         if (!input) {
           return;
         }
         input.val(value);
         if (master.length > 0) {
-          setTimeout(function () {
+          setTimeout(() => {
             master.notify();
           });
         }
       };
-      var FAPickerField = this.getComponent();
+      const FAPickerField = this.getComponent();
       react_dom__WEBPACK_IMPORTED_MODULE_2___default().render(react__WEBPACK_IMPORTED_MODULE_1___default().createElement(FAPickerField, _extends({}, props, {
         onAutofill: setValue,
         noHolder: true
       })), this.getContainer());
     },
-    getAttributes: function getAttributes() {
-      var state = $(this).data('state');
-      var schema = $(this).data('schema');
+    getAttributes() {
+      const state = $(this).data('state');
+      const schema = $(this).data('schema');
       return (0,lib_schemaFieldValues__WEBPACK_IMPORTED_MODULE_3__.schemaMerge)(schema, state);
     }
   });
@@ -841,22 +829,19 @@ jquery__WEBPACK_IMPORTED_MODULE_0___default().entwine('ss', function ($) {
 /*!*******************************************!*\
   !*** ./js-src/boot/registerComponents.js ***!
   \*******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var lib_Injector__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lib/Injector */ "lib/Injector");
 /* harmony import */ var lib_Injector__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lib_Injector__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _components_FAPickerField_jsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/FAPickerField.jsx */ "./js-src/components/FAPickerField.jsx");
 
 
-var registerComponents = function registerComponents() {
+const registerComponents = () => {
   lib_Injector__WEBPACK_IMPORTED_MODULE_0___default().component.register('FAPickerField', _components_FAPickerField_jsx__WEBPACK_IMPORTED_MODULE_1__["default"]);
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (registerComponents);
+/* harmony default export */ __webpack_exports__["default"] = (registerComponents);
 
 /***/ }),
 
@@ -864,67 +849,39 @@ var registerComponents = function registerComponents() {
 /*!**********************************************!*\
   !*** ./js-src/components/FAPickerExpand.jsx ***!
   \**********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_tooltip__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-tooltip */ "./node_modules/react-tooltip/dist/index.es.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); Object.defineProperty(subClass, "prototype", { writable: false }); if (superClass) _setPrototypeOf(subClass, superClass); }
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn(this, result); }; }
-function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) === "object" || typeof call === "function")) { return call; } else if (call !== void 0) { throw new TypeError("Derived constructors may only return object or undefined"); } return _assertThisInitialized(self); }
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
-function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
 
-var FAPickerExpand = function (_Component) {
-  _inherits(FAPickerExpand, _Component);
-  var _super = _createSuper(FAPickerExpand);
-  function FAPickerExpand(props) {
-    var _this;
-    _classCallCheck(this, FAPickerExpand);
-    _this = _super.call(this, props);
-    _this.handleClick = _this.handleClick.bind(_assertThisInitialized(_this));
-    return _this;
+class FAPickerExpand extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
+  constructor(props) {
+    super(props);
+    this.handleClick = this.handleClick.bind(this);
   }
-  _createClass(FAPickerExpand, [{
-    key: "handleClick",
-    value: function handleClick() {
-      if (typeof this.props.toggleIconHolder === 'function') {
-        this.props.toggleIconHolder();
-      }
+  handleClick() {
+    if (typeof this.props.toggleIconHolder === 'function') {
+      this.props.toggleIconHolder();
     }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this2 = this;
-      var currentValue = this.props.currentValue;
-      var icon = currentValue !== "hide" ? "fas fa-angle-double-up" : "fas fa-angle-double-down";
-      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        "class": "expand-button",
-        onClick: function onClick() {
-          return _this2.handleClick();
-        },
-        "data-tip": "Expand or collapse this field."
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_1__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-        "class": icon
-      }));
-    }
-  }]);
-  return FAPickerExpand;
-}(react__WEBPACK_IMPORTED_MODULE_0__.Component);
+  }
+  render() {
+    const {
+      currentValue
+    } = this.props;
+    let icon = currentValue !== "hide" ? "fas fa-angle-double-up" : "fas fa-angle-double-down";
+    return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      class: "expand-button",
+      onClick: () => this.handleClick(),
+      "data-tip": "Expand or collapse this field."
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_1__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: icon
+    }));
+  }
+}
 FAPickerExpand.defaultProps = {
   imageUrl: '',
   width: 0,
@@ -932,7 +889,7 @@ FAPickerExpand.defaultProps = {
   tooltip: '',
   onChange: null
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FAPickerExpand);
+/* harmony default export */ __webpack_exports__["default"] = (FAPickerExpand);
 
 /***/ }),
 
@@ -940,13 +897,12 @@ FAPickerExpand.defaultProps = {
 /*!*********************************************!*\
   !*** ./js-src/components/FAPickerField.jsx ***!
   \*********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Component: () => (/* binding */ FAPickerField),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   Component: function() { return /* binding */ FAPickerField; }
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -961,22 +917,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_FAPickerRemove_jsx__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../components/FAPickerRemove.jsx */ "./js-src/components/FAPickerRemove.jsx");
 /* harmony import */ var _components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../components/FAPickerExpand.jsx */ "./js-src/components/FAPickerExpand.jsx");
 /* harmony import */ var react_tooltip__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react-tooltip */ "./node_modules/react-tooltip/dist/index.es.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); Object.defineProperty(subClass, "prototype", { writable: false }); if (superClass) _setPrototypeOf(subClass, superClass); }
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn(this, result); }; }
-function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) === "object" || typeof call === "function")) { return call; } else if (call !== void 0) { throw new TypeError("Derived constructors may only return object or undefined"); } return _assertThisInitialized(self); }
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
-function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
 
 
@@ -986,25 +926,19 @@ function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.g
 
 
 
-var FAPickerField = function (_Component) {
-  _inherits(FAPickerField, _Component);
-  var _super = _createSuper(FAPickerField);
-  function FAPickerField(props) {
-    var _this;
-    _classCallCheck(this, FAPickerField);
-    _this = _super.call(this, props);
-    var recentIconList;
+class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
+  constructor(props) {
+    super(props);
+    let recentIconList;
     if (localStorage.getItem("ss-fa-picker-recent") === null) {
       recentIconList = [];
     } else {
       recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
     }
-    _this.state = {
+    this.state = {
       value: props.value ? props.value : "",
-      iconList: fullIconList ? fullIconList : null,
-      filteredList: fullIconList ? fullIconList.filter(function (icon) {
-        return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-      }) : null,
+      iconList: [],
+      filteredList: [],
       iconVersion: iconVersion ? iconVersion : null,
       iconTotal: iconAmount ? iconAmount : null,
       isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
@@ -1017,386 +951,364 @@ var FAPickerField = function (_Component) {
       recentListHolderToggle: false,
       taskLink: props.data.taskLink ? props.data.taskLink : false
     };
-    _this.handleChange = _this.handleChange.bind(_assertThisInitialized(_this));
-    _this.handleFilterTypeClick = _this.handleFilterTypeClick.bind(_assertThisInitialized(_this));
-    _this.searchIcons = _this.searchIcons.bind(_assertThisInitialized(_this));
-    _this.toggleIconHolder = _this.toggleIconHolder.bind(_assertThisInitialized(_this));
-    _this.handleClickRecentList = _this.handleClickRecentList.bind(_assertThisInitialized(_this));
-    _this.handleFilterFamilyClick = _this.handleFilterFamilyClick.bind(_assertThisInitialized(_this));
-    return _this;
+    this.handleChange = this.handleChange.bind(this);
+    this.handleFilterTypeClick = this.handleFilterTypeClick.bind(this);
+    this.searchIcons = this.searchIcons.bind(this);
+    this.toggleIconHolder = this.toggleIconHolder.bind(this);
+    this.handleClickRecentList = this.handleClickRecentList.bind(this);
+    this.handleFilterFamilyClick = this.handleFilterFamilyClick.bind(this);
   }
-  _createClass(FAPickerField, [{
-    key: "handleChange",
-    value: function handleChange(_ref) {
-      var value = _ref.value;
-      var _this$props = this.props,
-        onAutofill = _this$props.onAutofill,
-        name = _this$props.name;
-      var recentList = this.state.recentList;
-      var recentIndex = -1;
-      recentIndex = recentList.indexOf(value);
-      if (recentIndex == -1 && value !== "") {
-        recentList.unshift(value);
-        if (recentList.length >= 25) {
-          recentList.splice(24, 1);
-        }
-        localStorage.setItem("ss-fa-picker-recent", JSON.stringify(recentList));
+  handleChange(_ref) {
+    let {
+      value
+    } = _ref;
+    const {
+      onAutofill,
+      name
+    } = this.props;
+    let {
+      recentList
+    } = this.state;
+    let recentIndex = -1;
+    recentIndex = recentList.indexOf(value);
+    if (recentIndex == -1 && value !== "") {
+      recentList.unshift(value);
+      if (recentList.length >= 25) {
+        recentList.splice(24, 1);
       }
+      localStorage.setItem("ss-fa-picker-recent", JSON.stringify(recentList));
+    }
+    this.setState({
+      value: value,
+      recentList: recentList,
+      recentListHolderToggle: false
+    });
+    const newValue = value;
+    if (typeof onAutofill === 'function') {
+      onAutofill("".concat(name), newValue);
+    }
+  }
+  handleClickRecentList() {
+    const {
+      recentListHolderToggle
+    } = this.state;
+    let recentIconList;
+    if (localStorage.getItem("ss-fa-picker-recent") === null) {
+      recentIconList = [];
+    } else {
+      recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
+    }
+    this.setState({
+      recentList: recentIconList,
+      recentListHolderToggle: recentListHolderToggle == false ? true : false
+    });
+  }
+  handleFilterTypeClick(value) {
+    this.setState({
+      filteredList: []
+    }, () => {
       this.setState({
-        value: value,
-        recentList: recentList,
+        filteredList: this.filterByType(value),
+        activeFilterType: value,
+        searchValue: "",
         recentListHolderToggle: false
       });
-      var newValue = value;
-      if (typeof onAutofill === 'function') {
-        onAutofill("".concat(name), newValue);
-      }
-    }
-  }, {
-    key: "handleClickRecentList",
-    value: function handleClickRecentList() {
-      var recentListHolderToggle = this.state.recentListHolderToggle;
-      var recentIconList;
-      if (localStorage.getItem("ss-fa-picker-recent") === null) {
-        recentIconList = [];
-      } else {
-        recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
-      }
+    });
+  }
+  handleFilterFamilyClick(value) {
+    this.setState({
+      filteredList: []
+    }, () => {
       this.setState({
-        recentList: recentIconList,
-        recentListHolderToggle: recentListHolderToggle == false ? true : false
+        filteredList: this.filterByFamily(value),
+        activeFilterFamily: value,
+        activeFilterType: 'all',
+        searchValue: "",
+        recentListHolderToggle: false
       });
-    }
-  }, {
-    key: "handleFilterTypeClick",
-    value: function handleFilterTypeClick(value) {
-      var _this2 = this;
-      this.setState({
-        filteredList: []
-      }, function () {
-        _this2.setState({
-          filteredList: _this2.filterByType(value),
-          activeFilterType: value,
-          searchValue: "",
-          recentListHolderToggle: false
-        });
+    });
+  }
+  filterByType(value) {
+    let newList = "";
+    let activeFilterFamily = this.state.activeFilterFamily != 'classic' && value == 'brands' ? 'classic' : this.state.activeFilterFamily;
+    value = value == "all" && this.state.activeFilterType == 'brands' ? 'brands' : value;
+    this.setState({
+      activeFilterFamily: activeFilterFamily
+    });
+    if (activeFilterFamily == 'sharp') {
+      newList = this.state.iconList.filter(icon => {
+        if (value == "all") {
+          return icon.iconFamily.includes('sharp');
+        } else {
+          return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
+        }
       });
-    }
-  }, {
-    key: "handleFilterFamilyClick",
-    value: function handleFilterFamilyClick(value) {
-      var _this3 = this;
-      this.setState({
-        filteredList: []
-      }, function () {
-        _this3.setState({
-          filteredList: _this3.filterByFamily(value),
-          activeFilterFamily: value,
-          activeFilterType: 'all',
-          searchValue: "",
-          recentListHolderToggle: false
-        });
+    } else if (activeFilterFamily == 'duotone') {
+      newList = this.state.iconList.filter(icon => {
+        if (value == "all") {
+          return icon.iconFamily.includes('duotone');
+        } else {
+          return icon.iconStyle.includes(value);
+        }
       });
-    }
-  }, {
-    key: "filterByType",
-    value: function filterByType(value) {
-      var newList = "";
-      var activeFilterFamily = this.state.activeFilterFamily != 'classic' && value == 'brands' ? 'classic' : this.state.activeFilterFamily;
-      value = value == "all" && this.state.activeFilterType == 'brands' ? 'brands' : value;
-      this.setState({
-        activeFilterFamily: activeFilterFamily
-      });
-      if (activeFilterFamily == 'sharp') {
-        newList = this.state.iconList.filter(function (icon) {
-          if (value == "all") {
-            return icon.iconFamily.includes('sharp');
-          } else {
-            return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
-          }
-        });
-      } else if (activeFilterFamily == 'duotone') {
-        newList = this.state.iconList.filter(function (icon) {
-          if (value == "all") {
-            return icon.iconFamily.includes('duotone');
-          } else {
-            return icon.iconStyle.includes(value);
-          }
-        });
-      } else {
-        newList = this.state.iconList.filter(function (icon) {
-          if (value == "all") {
-            return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-          } else {
-            return icon.iconStyle.includes(value) && !icon.iconFamily.includes('sharp');
-          }
-        });
-      }
-      return newList;
-    }
-  }, {
-    key: "filterByFamily",
-    value: function filterByFamily(value) {
-      var newList = "";
-      newList = this.state.iconList.filter(function (icon) {
-        if (value == 'classic') {
+    } else {
+      newList = this.state.iconList.filter(icon => {
+        if (value == "all") {
           return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
         } else {
-          return icon.iconFamily.includes(value);
+          return icon.iconStyle.includes(value) && !icon.iconFamily.includes('sharp');
         }
       });
-      return newList;
     }
-  }, {
-    key: "searchIcons",
-    value: function searchIcons(value) {
-      var newList = "";
-      if (value === "") {
-        newList = this.filterByType(this.state.activeFilterType);
-      } else if (this.state.activeFilterFamily !== 'classic') {
-        newList = this.filterByFamily(this.state.activeFilterFamily).filter(function (icon) {
-          return icon.searchName.includes(value);
-        });
+    return newList;
+  }
+  filterByFamily(value) {
+    let newList = "";
+    newList = this.state.iconList.filter(icon => {
+      if (value == 'classic') {
+        return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
       } else {
-        newList = this.filterByType(this.state.activeFilterType).filter(function (icon) {
-          return icon.searchName.includes(value);
+        return icon.iconFamily.includes(value);
+      }
+    });
+    return newList;
+  }
+  searchIcons(value) {
+    let newList = "";
+    if (value === "") {
+      newList = this.filterByType(this.state.activeFilterType);
+    } else if (this.state.activeFilterFamily !== 'classic') {
+      newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
+    } else {
+      newList = this.filterByType(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
+    }
+    this.setState({
+      filteredList: newList,
+      searchValue: value
+    });
+  }
+  getTypeMenuClasses(value) {
+    let classes = [];
+    if (this.state.activeFilterType == value) {
+      classes.push('active');
+    }
+    if (this.state.activeFilterType == 'brands' && this.state.activeFilterFamily == 'classic') {
+      classes.push('active');
+    }
+    if (value == 'light' || value == 'duotone' || value == 'thin') {
+      if (this.state.pro !== true) {
+        classes.push('disabled');
+      }
+    }
+    if (value == 'brands' || value == 'duotone') {
+      if (this.state.activeFilterFamily == 'sharp') {
+        classes.push('disabled');
+      }
+    }
+    if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
+      if (this.state.activeFilterFamily == 'duotone' || this.state.activeFilterType == 'brands') {
+        classes.push('disabled');
+      }
+    }
+    return classes.join(' ');
+  }
+  getFamilyMenuClasses(value) {
+    let classes = '';
+    if (this.state.activeFilterFamily == value && this.state.activeFilterType != 'brands') {
+      classes = 'active-family';
+    }
+    if (this.state.activeFilterType == 'brands' && value == 'brands') {
+      classes = 'active-family';
+    }
+    return classes;
+  }
+  toggleIconHolder() {
+    let classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
+    let families = ['classic', 'sharp', 'brands'];
+    let activeIcon = this.state.value;
+    let activeFamily = null;
+    if (classname == 'show' && activeIcon) {
+      families.forEach(element => {
+        if (activeIcon.includes(element)) {
+          activeFamily = element;
+        }
+      });
+    }
+    if (activeFamily) {
+      if (activeFamily == 'brands') {
+        this.handleFilterTypeClick(activeFamily);
+      } else {
+        this.handleFilterFamilyClick(activeFamily);
+      }
+    }
+    this.setState({
+      iconHolderDisplay: classname
+    });
+    if (fullIconList.length == 0) {
+      console.log('loading');
+      fetch("http://localhost/g23/assets/fa-iconmap.txt").then(response => {
+        if (!response.ok) {
+          throw new Error("HTTP error: ".concat(response.status));
+        }
+        return response.json();
+      }).then(data => {
+        console.log('data:', data.icons);
+        const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
+        console.log('data as array:', fullIconListArray);
+        this.setState({
+          iconList: fullIconListArray,
+          filteredList: fullIconListArray ? fullIconListArray.filter(icon => {
+            return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
+          }) : null
         });
-      }
+        fullIconList = fullIconListArray;
+      }).catch(error => {
+        console.error("Request failed:", error);
+      });
+    } else {
       this.setState({
-        filteredList: newList,
-        searchValue: value
+        iconList: fullIconList,
+        filteredList: fullIconList ? fullIconList.filter(icon => {
+          return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
+        }) : null
       });
     }
-  }, {
-    key: "getTypeMenuClasses",
-    value: function getTypeMenuClasses(value) {
-      var classes = [];
-      if (this.state.activeFilterType == value) {
-        classes.push('active');
-      }
-      if (this.state.activeFilterType == 'brands' && this.state.activeFilterFamily == 'classic') {
-        classes.push('active');
-      }
-      if (value == 'light' || value == 'duotone' || value == 'thin') {
-        if (this.state.pro !== true) {
-          classes.push('disabled');
-        }
-      }
-      if (value == 'brands' || value == 'duotone') {
-        if (this.state.activeFilterFamily == 'sharp') {
-          classes.push('disabled');
-        }
-      }
-      if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-        if (this.state.activeFilterFamily == 'duotone' || this.state.activeFilterType == 'brands') {
-          classes.push('disabled');
-        }
-      }
-      return classes.join(' ');
+  }
+  render() {
+    const {
+      value,
+      filteredList,
+      iconVersion,
+      iconTotal,
+      searchValue,
+      iconHolderDisplay,
+      recentList,
+      recentListHolderToggle,
+      taskLink
+    } = this.state;
+    const {
+      FieldGroup
+    } = this.props;
+    const newProps = {
+      ...this.props,
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
+    };
+    const recentIconRenderedList = recentList.map(icon => react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      className: this.state.value == icon ? 'active' : null,
+      fullIconName: icon,
+      onChange: this.handleChange
+    }));
+    const allTranslated = ss.i18n._t('FontAwesomeIconPicker.ALL', 'All');
+    const solidTranslated = ss.i18n._t('FontAwesomeIconPicker.SOLID', 'Solid');
+    const regularTranslated = ss.i18n._t('FontAwesomeIconPicker.REGULAR', 'Regular');
+    const lightTranslated = ss.i18n._t('FontAwesomeIconPicker.LIGHT', 'Light');
+    const duotoneTranslated = ss.i18n._t('FontAwesomeIconPicker.DUOTONE', 'Duotone');
+    const brandsTranslated = ss.i18n._t('FontAwesomeIconPicker.BRANDS', 'Brands');
+    const thinTranslated = ss.i18n._t('FontAwesomeIconPicker.THIN', 'Thin');
+    let familyToggle;
+    if (!this.state.isSharpDisabled && this.state.pro) {
+      familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterFamilyClick('classic'),
+        className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
+      }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterFamilyClick('sharp'),
+        className: 'family-select__button ' + this.getFamilyMenuClasses('sharp')
+      }, "Sharp"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterTypeClick('brands'),
+        className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
+      }, brandsTranslated));
+    } else {
+      familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterFamilyClick('classic'),
+        className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
+      }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterTypeClick('brands'),
+        className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
+      }, brandsTranslated));
     }
-  }, {
-    key: "getFamilyMenuClasses",
-    value: function getFamilyMenuClasses(value) {
-      var classes = '';
-      if (this.state.activeFilterFamily == value && this.state.activeFilterType != 'brands') {
-        classes = 'active-family';
-      }
-      if (this.state.activeFilterType == 'brands' && value == 'brands') {
-        classes = 'active-family';
-      }
-      return classes;
+    let noIconWarning;
+    if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
+      noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
+        className: "alert alert-warning"
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
+        href: taskLink,
+        target: "_blank"
+      }, "task"), " to generate the data for the field."));
     }
-  }, {
-    key: "toggleIconHolder",
-    value: function toggleIconHolder() {
-      var classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
-      var families = ['classic', 'sharp', 'brands'];
-      var activeIcon = this.state.value;
-      var activeFamily = null;
-      if (classname == 'show' && activeIcon) {
-        families.forEach(function (element) {
-          if (activeIcon.includes(element)) {
-            activeFamily = element;
-          }
-        });
-      }
-      if (activeFamily) {
-        if (activeFamily == 'brands') {
-          this.handleFilterTypeClick(activeFamily);
-        } else {
-          this.handleFilterFamilyClick(activeFamily);
-        }
-      }
-      this.setState({
-        iconHolderDisplay: classname
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this4 = this;
-      var _this$state = this.state,
-        value = _this$state.value,
-        filteredList = _this$state.filteredList,
-        iconVersion = _this$state.iconVersion,
-        iconTotal = _this$state.iconTotal,
-        searchValue = _this$state.searchValue,
-        iconHolderDisplay = _this$state.iconHolderDisplay,
-        recentList = _this$state.recentList,
-        recentListHolderToggle = _this$state.recentListHolderToggle,
-        taskLink = _this$state.taskLink;
-      var FieldGroup = this.props.FieldGroup;
-      var newProps = _objectSpread(_objectSpread({}, this.props), {}, {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
-      });
-      var recentIconRenderedList = recentList.map(function (icon) {
+    return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons")
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      class: "fapicker-icons__search-holder"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      class: "fapicker-icons__holder__icon"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerRemove_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
+      currentValue: value,
+      onChange: this.handleChange
+    }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: value,
+      "data-tip": value
+    })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
+      type: "text",
+      value: searchValue,
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "text"),
+      placeholder: "Filter...",
+      onChange: e => this.searchIcons(e.target.value)
+    }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__recent-icon-button"),
+      "data-tip": "Recently used icons",
+      onClick: () => this.handleClickRecentList()
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: "fas fa-redo"
+    })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
+    }, recentIconRenderedList)), familyToggle, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('all'),
+      class: this.getTypeMenuClasses('all')
+    }, allTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('solid'),
+      class: this.getTypeMenuClasses('solid')
+    }, solidTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('regular'),
+      class: this.getTypeMenuClasses('regular')
+    }, regularTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('light'),
+      class: this.getTypeMenuClasses('light')
+    }, lightTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('thin'),
+      class: this.getTypeMenuClasses('thin')
+    }, thinTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterTypeClick('duotone'),
+      class: this.getTypeMenuClasses('duotone')
+    }, duotoneTranslated)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_paginated_list__WEBPACK_IMPORTED_MODULE_5__.PaginatedList, {
+      list: filteredList,
+      itemsPerPage: 100,
+      renderList: (icons, key) => icons.map((icon, id) => {
         return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          className: _this4.state.value == icon ? 'active' : null,
-          fullIconName: icon,
-          onChange: _this4.handleChange
+          className: this.state.value == icon.fullName ? 'active' : null,
+          iconValue: icon,
+          onChange: this.handleChange
         });
-      });
-      var allTranslated = ss.i18n._t('FontAwesomeIconPicker.ALL', 'All');
-      var solidTranslated = ss.i18n._t('FontAwesomeIconPicker.SOLID', 'Solid');
-      var regularTranslated = ss.i18n._t('FontAwesomeIconPicker.REGULAR', 'Regular');
-      var lightTranslated = ss.i18n._t('FontAwesomeIconPicker.LIGHT', 'Light');
-      var duotoneTranslated = ss.i18n._t('FontAwesomeIconPicker.DUOTONE', 'Duotone');
-      var brandsTranslated = ss.i18n._t('FontAwesomeIconPicker.BRANDS', 'Brands');
-      var thinTranslated = ss.i18n._t('FontAwesomeIconPicker.THIN', 'Thin');
-      var familyToggle;
-      if (!this.state.isSharpDisabled && this.state.pro) {
-        familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: function onClick() {
-            return _this4.handleFilterFamilyClick('classic');
-          },
-          className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
-        }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: function onClick() {
-            return _this4.handleFilterFamilyClick('sharp');
-          },
-          className: 'family-select__button ' + this.getFamilyMenuClasses('sharp')
-        }, "Sharp"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: function onClick() {
-            return _this4.handleFilterTypeClick('brands');
-          },
-          className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
-        }, brandsTranslated));
-      } else {
-        familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: function onClick() {
-            return _this4.handleFilterFamilyClick('classic');
-          },
-          className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
-        }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: function onClick() {
-            return _this4.handleFilterTypeClick('brands');
-          },
-          className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
-        }, brandsTranslated));
-      }
-      var noIconWarning;
-      if (filteredList.length == 0 && (!iconVersion || !iconTotal)) {
-        noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
-          className: "alert alert-warning"
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
-          href: taskLink,
-          target: "_blank"
-        }, "task"), " to generate the data for the field."));
-      }
-      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons")
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        "class": "fapicker-icons__search-holder"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        "class": "fapicker-icons__holder__icon"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerRemove_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
-        currentValue: value,
-        onChange: this.handleChange
-      }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-        "class": value,
-        "data-tip": value
-      })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
-        type: "text",
-        value: searchValue,
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "text"),
-        placeholder: "Filter...",
-        onChange: function onChange(e) {
-          return _this4.searchIcons(e.target.value);
-        }
-      }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__recent-icon-button"),
-        "data-tip": "Recently used icons",
-        onClick: function onClick() {
-          return _this4.handleClickRecentList();
-        }
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-        "class": "fas fa-redo"
-      })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
-      }, recentIconRenderedList)), familyToggle, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('all');
-        },
-        "class": this.getTypeMenuClasses('all')
-      }, allTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('solid');
-        },
-        "class": this.getTypeMenuClasses('solid')
-      }, solidTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('regular');
-        },
-        "class": this.getTypeMenuClasses('regular')
-      }, regularTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('light');
-        },
-        "class": this.getTypeMenuClasses('light')
-      }, lightTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('thin');
-        },
-        "class": this.getTypeMenuClasses('thin')
-      }, thinTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: function onClick() {
-          return _this4.handleFilterTypeClick('duotone');
-        },
-        "class": this.getTypeMenuClasses('duotone')
-      }, duotoneTranslated)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_paginated_list__WEBPACK_IMPORTED_MODULE_5__.PaginatedList, {
-        list: filteredList,
-        itemsPerPage: 100,
-        renderList: function renderList(icons, key) {
-          return icons.map(function (icon, id) {
-            return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
-              className: _this4.state.value == icon.fullName ? 'active' : null,
-              iconValue: icon,
-              onChange: _this4.handleChange
-            });
-          });
-        }
-      }))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        "class": "fapicker-icons__bottom"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small version")
-      }, "Version ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconVersion)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small icons")
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconTotal), " Icons"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
-        toggleIconHolder: this.toggleIconHolder,
-        currentValue: iconHolderDisplay
-      }))), noIconWarning);
-    }
-  }]);
-  return FAPickerField;
-}(react__WEBPACK_IMPORTED_MODULE_0__.Component);
+      })
+    }))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      class: "fapicker-icons__bottom"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small version")
+    }, "Version ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconVersion)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small icons")
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconTotal), " Icons"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      toggleIconHolder: this.toggleIconHolder,
+      currentValue: iconHolderDisplay
+    }))), noIconWarning);
+  }
+}
 FAPickerField.defaultProps = {
   extraClass: '',
   value: ''
@@ -1412,7 +1324,7 @@ FAPickerField.propTypes = {
   readOnly: (prop_types__WEBPACK_IMPORTED_MODULE_3___default().bool)
 };
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,lib_Injector__WEBPACK_IMPORTED_MODULE_2__.inject)(['FieldGroup'])(FAPickerField));
+/* harmony default export */ __webpack_exports__["default"] = ((0,lib_Injector__WEBPACK_IMPORTED_MODULE_2__.inject)(['FieldGroup'])(FAPickerField));
 
 /***/ }),
 
@@ -1420,92 +1332,61 @@ FAPickerField.propTypes = {
 /*!********************************************!*\
   !*** ./js-src/components/FAPickerIcon.jsx ***!
   \********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! classnames */ "classnames");
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(classnames__WEBPACK_IMPORTED_MODULE_1__);
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); Object.defineProperty(subClass, "prototype", { writable: false }); if (superClass) _setPrototypeOf(subClass, superClass); }
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn(this, result); }; }
-function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) === "object" || typeof call === "function")) { return call; } else if (call !== void 0) { throw new TypeError("Derived constructors may only return object or undefined"); } return _assertThisInitialized(self); }
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
-function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
 
-var FocusPointPicker = function (_Component) {
-  _inherits(FocusPointPicker, _Component);
-  var _super = _createSuper(FocusPointPicker);
-  function FocusPointPicker(props) {
-    var _this;
-    _classCallCheck(this, FocusPointPicker);
-    _this = _super.call(this, props);
-    _this.state = {
+class FocusPointPicker extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
       value: props.value
     };
-    _this.handleClick = _this.handleClick.bind(_assertThisInitialized(_this));
-    return _this;
+    this.handleClick = this.handleClick.bind(this);
   }
-  _createClass(FocusPointPicker, [{
-    key: "handleClick",
-    value: function handleClick(icon) {
-      if (typeof this.props.onChange === 'function') {
-        this.props.onChange({
-          value: icon
-        });
-      }
+  handleClick(icon) {
+    if (typeof this.props.onChange === 'function') {
+      this.props.onChange({
+        value: icon
+      });
     }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this2 = this;
-      var _this$props = this.props,
-        iconValue = _this$props.iconValue,
-        className = _this$props.className,
-        tooltip = _this$props.tooltip,
-        fullIconName = _this$props.fullIconName;
-      if (iconValue) {
-        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          "class": "fapicker-icons__holder__fullicon"
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(className, "fapicker-icons__holder__icon"),
-          title: tooltip,
-          onClick: function onClick() {
-            return _this2.handleClick(iconValue.fullName);
-          }
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-          "class": iconValue.fullName
-        })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, iconValue.shortName));
-      } else {
-        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          "class": "fapicker-icons__holder__fullicon"
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-          className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(className, "fapicker-icons__holder__icon"),
-          title: tooltip,
-          onClick: function onClick() {
-            return _this2.handleClick(fullIconName);
-          }
-        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-          "class": fullIconName
-        })));
-      }
+  }
+  render() {
+    const {
+      iconValue,
+      className,
+      tooltip,
+      fullIconName
+    } = this.props;
+    if (iconValue) {
+      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        class: "fapicker-icons__holder__fullicon"
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(className, "fapicker-icons__holder__icon"),
+        title: tooltip,
+        onClick: () => this.handleClick(iconValue.fullName)
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+        class: iconValue.fullName
+      })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, iconValue.shortName));
+    } else {
+      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        class: "fapicker-icons__holder__fullicon"
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(className, "fapicker-icons__holder__icon"),
+        title: tooltip,
+        onClick: () => this.handleClick(fullIconName)
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+        class: fullIconName
+      })));
     }
-  }]);
-  return FocusPointPicker;
-}(react__WEBPACK_IMPORTED_MODULE_0__.Component);
+  }
+}
 FocusPointPicker.defaultProps = {
   imageUrl: '',
   width: 0,
@@ -1513,7 +1394,7 @@ FocusPointPicker.defaultProps = {
   tooltip: '',
   onChange: null
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FocusPointPicker);
+/* harmony default export */ __webpack_exports__["default"] = (FocusPointPicker);
 
 /***/ }),
 
@@ -1521,72 +1402,44 @@ FocusPointPicker.defaultProps = {
 /*!**********************************************!*\
   !*** ./js-src/components/FAPickerRemove.jsx ***!
   \**********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! classnames */ "classnames");
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(classnames__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var react_tooltip__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-tooltip */ "./node_modules/react-tooltip/dist/index.es.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); Object.defineProperty(subClass, "prototype", { writable: false }); if (superClass) _setPrototypeOf(subClass, superClass); }
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn(this, result); }; }
-function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) === "object" || typeof call === "function")) { return call; } else if (call !== void 0) { throw new TypeError("Derived constructors may only return object or undefined"); } return _assertThisInitialized(self); }
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
-function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
 
 
 
-var FAPickerRemove = function (_Component) {
-  _inherits(FAPickerRemove, _Component);
-  var _super = _createSuper(FAPickerRemove);
-  function FAPickerRemove(props) {
-    var _this;
-    _classCallCheck(this, FAPickerRemove);
-    _this = _super.call(this, props);
-    _this.handleClick = _this.handleClick.bind(_assertThisInitialized(_this));
-    return _this;
+class FAPickerRemove extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
+  constructor(props) {
+    super(props);
+    this.handleClick = this.handleClick.bind(this);
   }
-  _createClass(FAPickerRemove, [{
-    key: "handleClick",
-    value: function handleClick() {
-      if (typeof this.props.onChange === 'function') {
-        this.props.onChange({
-          value: ""
-        });
-      }
+  handleClick() {
+    if (typeof this.props.onChange === 'function') {
+      this.props.onChange({
+        value: ""
+      });
     }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this2 = this;
-      var currentValue = this.props.currentValue;
-      var toggleShow = currentValue !== "" ? "show" : "hide";
-      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(toggleShow, "fapicker-icons__holder--remove"),
-        onClick: function onClick() {
-          return _this2.handleClick();
-        },
-        "data-tip": "Remove Icon"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-        "class": "fas fa-minus-circle"
-      }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_2__["default"], null));
-    }
-  }]);
-  return FAPickerRemove;
-}(react__WEBPACK_IMPORTED_MODULE_0__.Component);
+  }
+  render() {
+    const {
+      currentValue
+    } = this.props;
+    let toggleShow = currentValue !== "" ? "show" : "hide";
+    return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(toggleShow, "fapicker-icons__holder--remove"),
+      onClick: () => this.handleClick(),
+      "data-tip": "Remove Icon"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: "fas fa-minus-circle"
+    }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_2__["default"], null));
+  }
+}
 FAPickerRemove.defaultProps = {
   imageUrl: '',
   width: 0,
@@ -1594,7 +1447,7 @@ FAPickerRemove.defaultProps = {
   tooltip: '',
   onChange: null
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FAPickerRemove);
+/* harmony default export */ __webpack_exports__["default"] = (FAPickerRemove);
 
 /***/ }),
 
@@ -1602,7 +1455,7 @@ FAPickerRemove.defaultProps = {
 /*!**********************************************************************************!*\
   !*** ./node_modules/hoist-non-react-statics/dist/hoist-non-react-statics.cjs.js ***!
   \**********************************************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
 "use strict";
 
@@ -1716,7 +1569,7 @@ module.exports = hoistNonReactStatics;
 /*!************************************************************************************************!*\
   !*** ./node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.development.js ***!
   \************************************************************************************************/
-/***/ ((__unused_webpack_module, exports) => {
+/***/ (function(__unused_webpack_module, exports) {
 
 "use strict";
 /** @license React v16.13.1
@@ -1908,7 +1761,7 @@ exports.typeOf = typeOf;
 /*!*****************************************************************************!*\
   !*** ./node_modules/hoist-non-react-statics/node_modules/react-is/index.js ***!
   \*****************************************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
 "use strict";
 
@@ -1924,7 +1777,7 @@ if (false) {} else {
 /*!***********************************************************!*\
   !*** ./node_modules/react-is/cjs/react-is.development.js ***!
   \***********************************************************/
-/***/ ((__unused_webpack_module, exports) => {
+/***/ (function(__unused_webpack_module, exports) {
 
 "use strict";
 /**
@@ -2156,7 +2009,7 @@ exports.typeOf = typeOf;
 /*!****************************************!*\
   !*** ./node_modules/react-is/index.js ***!
   \****************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
 "use strict";
 
@@ -2172,12 +2025,12 @@ if (false) {} else {
 /*!*************************************************************!*\
   !*** ./node_modules/react-paginated-list/dist/index.esm.js ***!
   \*************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PaginatedList: () => (/* binding */ PaginatedList)
+/* harmony export */   PaginatedList: function() { return /* binding */ PaginatedList; }
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -2344,12 +2197,12 @@ var Item = function (_a) {
 /*!*****************************************************!*\
   !*** ./node_modules/react-tooltip/dist/index.es.js ***!
   \*****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ ReactTooltip)
+/* harmony export */   "default": function() { return /* binding */ ReactTooltip; }
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -5549,7 +5402,7 @@ var ReactTooltip = staticMethods(_class = windowListener(_class = customEvent(_c
 /*!********************************************!*\
   !*** ./node_modules/shallowequal/index.js ***!
   \********************************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 //
 
@@ -5605,27 +5458,26 @@ module.exports = function shallowEqual(objA, objB, compare, compareContext) {
 /*!******************************************************************************!*\
   !*** ./node_modules/styled-components/dist/styled-components.browser.esm.js ***!
   \******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ServerStyleSheet: () => (/* binding */ ServerStyleSheet),
-/* harmony export */   StyleSheetConsumer: () => (/* binding */ StyleSheetConsumer),
-/* harmony export */   StyleSheetContext: () => (/* binding */ StyleSheetContext),
-/* harmony export */   StyleSheetManager: () => (/* binding */ StyleSheetManager),
-/* harmony export */   ThemeConsumer: () => (/* binding */ ThemeConsumer),
-/* harmony export */   ThemeContext: () => (/* binding */ ThemeContext),
-/* harmony export */   ThemeProvider: () => (/* binding */ ThemeProvider),
-/* harmony export */   __PRIVATE__: () => (/* binding */ __PRIVATE__),
-/* harmony export */   createGlobalStyle: () => (/* binding */ createGlobalStyle),
-/* harmony export */   css: () => (/* binding */ css),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   isStyledComponent: () => (/* binding */ isStyledComponent),
-/* harmony export */   keyframes: () => (/* binding */ keyframes),
-/* harmony export */   useTheme: () => (/* binding */ useTheme),
-/* harmony export */   version: () => (/* binding */ version),
-/* harmony export */   withTheme: () => (/* binding */ withTheme)
+/* harmony export */   ServerStyleSheet: function() { return /* binding */ ServerStyleSheet; },
+/* harmony export */   StyleSheetConsumer: function() { return /* binding */ StyleSheetConsumer; },
+/* harmony export */   StyleSheetContext: function() { return /* binding */ StyleSheetContext; },
+/* harmony export */   StyleSheetManager: function() { return /* binding */ StyleSheetManager; },
+/* harmony export */   ThemeConsumer: function() { return /* binding */ ThemeConsumer; },
+/* harmony export */   ThemeContext: function() { return /* binding */ ThemeContext; },
+/* harmony export */   ThemeProvider: function() { return /* binding */ ThemeProvider; },
+/* harmony export */   __PRIVATE__: function() { return /* binding */ __PRIVATE__; },
+/* harmony export */   createGlobalStyle: function() { return /* binding */ createGlobalStyle; },
+/* harmony export */   css: function() { return /* binding */ css; },
+/* harmony export */   isStyledComponent: function() { return /* binding */ isStyledComponent; },
+/* harmony export */   keyframes: function() { return /* binding */ keyframes; },
+/* harmony export */   useTheme: function() { return /* binding */ useTheme; },
+/* harmony export */   version: function() { return /* binding */ version; },
+/* harmony export */   withTheme: function() { return /* binding */ withTheme; }
 /* harmony export */ });
 /* harmony import */ var react_is__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-is */ "./node_modules/react-is/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
@@ -7555,7 +7407,7 @@ if ( true && typeof window !== 'undefined') {
   window['__styled-components-init__'] += 1;
 }
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (styled);
+/* harmony default export */ __webpack_exports__["default"] = (styled);
 
 //# sourceMappingURL=styled-components.browser.esm.js.map
 
@@ -7566,13 +7418,10 @@ if ( true && typeof window !== 'undefined') {
 /*!***********************************************************!*\
   !*** ./node_modules/uuid/dist/esm-browser/bytesToUuid.js ***!
   \***********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /**
  * Convert array of 16 byte values to UUID string format of the form:
  * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
@@ -7590,7 +7439,7 @@ function bytesToUuid(buf, offset) {
   return [bth[buf[i++]], bth[buf[i++]], bth[buf[i++]], bth[buf[i++]], '-', bth[buf[i++]], bth[buf[i++]], '-', bth[buf[i++]], bth[buf[i++]], '-', bth[buf[i++]], bth[buf[i++]], '-', bth[buf[i++]], bth[buf[i++]], bth[buf[i++]], bth[buf[i++]], bth[buf[i++]], bth[buf[i++]]].join('');
 }
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (bytesToUuid);
+/* harmony default export */ __webpack_exports__["default"] = (bytesToUuid);
 
 /***/ }),
 
@@ -7598,12 +7447,12 @@ function bytesToUuid(buf, offset) {
 /*!***************************************************!*\
   !*** ./node_modules/uuid/dist/esm-browser/rng.js ***!
   \***************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ rng)
+/* harmony export */   "default": function() { return /* binding */ rng; }
 /* harmony export */ });
 // Unique ID creation requires a high quality random # generator. In the browser we therefore
 // require the crypto API and do not support built-in fallback to lower quality random number
@@ -7627,13 +7476,10 @@ function rng() {
 /*!**************************************************!*\
   !*** ./node_modules/uuid/dist/esm-browser/v4.js ***!
   \**************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var _rng_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./rng.js */ "./node_modules/uuid/dist/esm-browser/rng.js");
 /* harmony import */ var _bytesToUuid_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./bytesToUuid.js */ "./node_modules/uuid/dist/esm-browser/bytesToUuid.js");
 
@@ -7662,7 +7508,7 @@ function v4(options, buf, offset) {
   return buf || (0,_bytesToUuid_js__WEBPACK_IMPORTED_MODULE_1__["default"])(rnds);
 }
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (v4);
+/* harmony default export */ __webpack_exports__["default"] = (v4);
 
 /***/ }),
 
@@ -7670,7 +7516,7 @@ function v4(options, buf, offset) {
 /*!***************************!*\
   !*** external "Injector" ***!
   \***************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = Injector;
@@ -7681,7 +7527,7 @@ module.exports = Injector;
 /*!****************************!*\
   !*** external "PropTypes" ***!
   \****************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = PropTypes;
@@ -7692,7 +7538,7 @@ module.exports = PropTypes;
 /*!************************!*\
   !*** external "React" ***!
   \************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = React;
@@ -7703,7 +7549,7 @@ module.exports = React;
 /*!***************************!*\
   !*** external "ReactDom" ***!
   \***************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = ReactDom;
@@ -7714,7 +7560,7 @@ module.exports = ReactDom;
 /*!*****************************!*\
   !*** external "classnames" ***!
   \*****************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = classnames;
@@ -7725,7 +7571,7 @@ module.exports = classnames;
 /*!*************************!*\
   !*** external "jQuery" ***!
   \*************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = jQuery;
@@ -7736,7 +7582,7 @@ module.exports = jQuery;
 /*!************************************!*\
   !*** external "schemaFieldValues" ***!
   \************************************/
-/***/ ((module) => {
+/***/ (function(module) {
 
 "use strict";
 module.exports = schemaFieldValues;
@@ -7771,31 +7617,31 @@ module.exports = schemaFieldValues;
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
+/******/ 	!function() {
 /******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
+/******/ 		__webpack_require__.n = function(module) {
 /******/ 			var getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
+/******/ 				function() { return module['default']; } :
+/******/ 				function() { return module; };
 /******/ 			__webpack_require__.d(getter, { a: getter });
 /******/ 			return getter;
 /******/ 		};
-/******/ 	})();
+/******/ 	}();
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
+/******/ 	!function() {
 /******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 		__webpack_require__.d = function(exports, definition) {
 /******/ 			for(var key in definition) {
 /******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
 /******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 				}
 /******/ 			}
 /******/ 		};
-/******/ 	})();
+/******/ 	}();
 /******/ 	
 /******/ 	/* webpack/runtime/global */
-/******/ 	(() => {
+/******/ 	!function() {
 /******/ 		__webpack_require__.g = (function() {
 /******/ 			if (typeof globalThis === 'object') return globalThis;
 /******/ 			try {
@@ -7804,33 +7650,33 @@ module.exports = schemaFieldValues;
 /******/ 				if (typeof window === 'object') return window;
 /******/ 			}
 /******/ 		})();
-/******/ 	})();
+/******/ 	}();
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
+/******/ 	!function() {
+/******/ 		__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); }
+/******/ 	}();
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
+/******/ 	!function() {
 /******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
+/******/ 		__webpack_require__.r = function(exports) {
 /******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
 /******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 /******/ 			}
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
 /******/ 		};
-/******/ 	})();
+/******/ 	}();
 /******/ 	
 /******/ 	/* webpack/runtime/nonce */
-/******/ 	(() => {
+/******/ 	!function() {
 /******/ 		__webpack_require__.nc = undefined;
-/******/ 	})();
+/******/ 	}();
 /******/ 	
 /************************************************************************/
 var __webpack_exports__ = {};
 // This entry need to be wrapped in an IIFE because it need to be in strict mode.
-(() => {
+!function() {
 "use strict";
 /*!*****************************!*\
   !*** ./js-src/boot/boot.js ***!
@@ -7846,11 +7692,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
   (0,_registerComponents__WEBPACK_IMPORTED_MODULE_2__["default"])();
 });
-})();
-
+}();
 /******/ })()
 ;
 //# sourceMappingURL=boot.js.map

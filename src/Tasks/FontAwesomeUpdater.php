@@ -55,7 +55,7 @@ class FontAwesomeUpdater extends BuildTask
 
         // look in the app folder
         $iconsURL = $ymlpath ? $destPath : null;
-        $path = ASSETS_PATH . '/fa-iconmap.json';
+        $path = ASSETS_PATH . '/fa-iconmap.txt';
 
         // if this doesn't exist
         if (!$iconsURL || !file_exists($iconsURL) || $destPath == null) {
