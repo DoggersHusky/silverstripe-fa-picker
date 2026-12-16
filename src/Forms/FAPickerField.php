@@ -2,6 +2,7 @@
 
 namespace BucklesHusky\FontAwesomeIconPicker\Forms;
 
+use BucklesHusky\FontAwesomeIconPicker\Tasks\FontAwesomeUpdater;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
@@ -80,7 +81,8 @@ class FAPickerField extends TextField implements Flushable
                 'isSharpDisabled' => $this->getIsSharpIconsDisabled(),
                 'taskLink' => Controller::join_links([
                     Director::absoluteBaseURL(),
-                    'dev/tasks/generate-font-awesome',
+                    'dev/tasks/',
+                    str_replace('\\', '-', FontAwesomeUpdater::class)
                 ]),
             ]
         ];
