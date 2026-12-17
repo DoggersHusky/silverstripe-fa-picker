@@ -1033,12 +1033,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   filterByStyle(value) {
     return this.state.iconList.filter(icon => {
-      return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
+      if (value === 'all') {
+        return icon.iconFamily == this.state.activeFilterFamily;
+      } else {
+        return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
+      }
     });
   }
   filterByFamily(value) {
-    let newList = "";
-    console.log(this.state.activeFilterStyle);
     return this.state.iconList.filter(icon => {
       if (this.state.activeFilterStyle !== 'all') {
         return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle;
@@ -1194,34 +1196,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       fullIconName: icon,
       onChange: this.handleChange
     }));
-    const allTranslated = ss.i18n._t('FontAwesomeIconPicker.ALL', 'All');
-    const solidTranslated = ss.i18n._t('FontAwesomeIconPicker.SOLID', 'Solid');
-    const regularTranslated = ss.i18n._t('FontAwesomeIconPicker.REGULAR', 'Regular');
-    const lightTranslated = ss.i18n._t('FontAwesomeIconPicker.LIGHT', 'Light');
-    const duotoneTranslated = ss.i18n._t('FontAwesomeIconPicker.DUOTONE', 'Duotone');
-    const brandsTranslated = ss.i18n._t('FontAwesomeIconPicker.BRANDS', 'Brands');
-    const thinTranslated = ss.i18n._t('FontAwesomeIconPicker.THIN', 'Thin');
-    let familyToggle;
-    if (!this.state.isSharpDisabled && this.state.pro) {
-      familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-      }, iconFamilies.map((icon, id) => {
-        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-          onClick: () => this.handleFilterFamilyClick(icon),
-          className: 'family-select__button ' + this.getFamilyMenuClasses(icon)
-        }, icon);
-      }));
-    } else {
-      familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterFamilyClick('classic'),
-        className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
-      }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterStyleClick('brands'),
-        className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
-      }, brandsTranslated));
-    }
     let noIconWarning;
     if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
@@ -1257,13 +1231,23 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       class: "fas fa-redo"
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
-    }, recentIconRenderedList)), familyToggle, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
+    }, recentIconRenderedList)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
+    }, iconFamilies.map((icon, id) => {
+      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        onClick: () => this.handleFilterFamilyClick(icon),
+        className: 'family-select__button ' + this.getFamilyMenuClasses(icon)
+      }, icon);
+    })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
-    }, iconStyles.map((icon, id) => {
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      onClick: () => this.handleFilterStyleClick('all'),
+      class: this.getTypeMenuClasses('all')
+    }, ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')), iconStyles.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
         onClick: () => this.handleFilterStyleClick(icon),
         class: this.getTypeMenuClasses(icon)
-      }, icon);
+      }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_paginated_list__WEBPACK_IMPORTED_MODULE_5__.PaginatedList, {

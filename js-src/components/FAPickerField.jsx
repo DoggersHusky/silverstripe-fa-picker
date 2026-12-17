@@ -164,16 +164,16 @@ class FAPickerField extends Component {
     filterByStyle(value) {
         // @todo if brands is selected reset everything
         return this.state.iconList.filter((icon) => {
-            return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
+            if (value === 'all') {
+                return (icon.iconFamily == this.state.activeFilterFamily);
+            } else {
+                return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
+            }
         });
 
     }
 
     filterByFamily(value) {
-        let newList = "";
-
-        console.log(this.state.activeFilterStyle);
-
         return this.state.iconList.filter((icon) => {
             if (this.state.activeFilterStyle !== 'all') {
                 return (icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle);
@@ -375,31 +375,6 @@ class FAPickerField extends Component {
             <FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>
         );
 
-        //translations
-        const allTranslated = ss.i18n._t('FontAwesomeIconPicker.ALL', 'All');
-        const solidTranslated = ss.i18n._t('FontAwesomeIconPicker.SOLID', 'Solid');
-        const regularTranslated = ss.i18n._t('FontAwesomeIconPicker.REGULAR', 'Regular');
-        const lightTranslated = ss.i18n._t('FontAwesomeIconPicker.LIGHT', 'Light');
-        const duotoneTranslated = ss.i18n._t('FontAwesomeIconPicker.DUOTONE', 'Duotone');
-        const brandsTranslated = ss.i18n._t('FontAwesomeIconPicker.BRANDS', 'Brands');
-        const thinTranslated = ss.i18n._t('FontAwesomeIconPicker.THIN', 'Thin');
-
-        let familyToggle;
-        if (!this.state.isSharpDisabled && this.state.pro) {
-            familyToggle = <div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                {iconFamilies.map((icon, id) => {
-                    return(<span onClick={() => this.handleFilterFamilyClick(icon)} className={'family-select__button ' + this.getFamilyMenuClasses(icon)}>{icon}</span>);
-                })}
-            </div>
-        } else {
-            // @todo
-            familyToggle = <div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                <span onClick={() => this.handleFilterFamilyClick('classic')} className={'family-select__button ' + this.getFamilyMenuClasses('classic')}>Classic</span>
-                {/* the below is actually a type, but because fontawesome treats it as a family, we moved it to the family bar */}
-                <span onClick={() => this.handleFilterStyleClick('brands')} className={'family-select__button ' + this.getFamilyMenuClasses('brands')}>{brandsTranslated}</span>
-            </div>
-        }
-
         // @todo needs adjusted
         let noIconWarning;
         if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
@@ -424,18 +399,19 @@ class FAPickerField extends Component {
                         </div>
                     </div>
 
-                    {familyToggle}
+                    {/* Family toggles */}
+                    {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
+                        {iconFamilies.map((icon, id) => {
+                            return(<span onClick={() => this.handleFilterFamilyClick(icon)} className={'family-select__button ' + this.getFamilyMenuClasses(icon)}>{icon}</span>);
+                        })}
+                    </div>)}
 
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        {/* <li onClick={() => this.handleFilterStyleClick('all')} class={this.getTypeMenuClasses('all')}>{allTranslated}</li>
-                        <li onClick={() => this.handleFilterStyleClick('solid')} class={this.getTypeMenuClasses('solid')}>{solidTranslated}</li>
-                        <li onClick={() => this.handleFilterStyleClick('regular')} class={this.getTypeMenuClasses('regular')}>{regularTranslated}</li>
-                        <li onClick={() => this.handleFilterStyleClick('light')} class={this.getTypeMenuClasses('light')}>{lightTranslated}</li>
-                        <li onClick={() => this.handleFilterStyleClick('thin')} class={this.getTypeMenuClasses('thin')}>{thinTranslated}</li>
-                        <li onClick={() => this.handleFilterStyleClick('duotone')} class={this.getTypeMenuClasses('duotone')}>{duotoneTranslated}</li> */}
+                        {/* @todo need to handle all */}
+                        <li onClick={() => this.handleFilterStyleClick('all')} class={this.getTypeMenuClasses('all')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
                             // @todo translations
-                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getTypeMenuClasses(icon)}>{icon}</li>);
+                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getTypeMenuClasses(icon)}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
                         })}
                     </ul>
 
