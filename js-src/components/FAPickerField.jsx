@@ -31,7 +31,7 @@ class FAPickerField extends Component {
             iconTotal: '',
             isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
             activeFilterType: "all",
-            activeFilterFamily: "classic",
+            activeFilterFamily: "",
             searchValue: null,
             pro: props.data.pro ? props.data.pro : false,
             iconHolderDisplay: "hide",
@@ -40,6 +40,8 @@ class FAPickerField extends Component {
             taskLink: props.data.taskLink ? props.data.taskLink : false,
             ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
             loadingIcons: true,
+            iconFamilies: [],
+            iconStyles: [],
         };
 
         this.handleChange = this.handleChange.bind(this);
@@ -215,7 +217,7 @@ class FAPickerField extends Component {
             if (value == 'classic') {
                 return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
             } else {
-                return icon.iconFamily.includes(value);
+                return (icon.iconFamily == value);
             }
         });
 
@@ -296,7 +298,7 @@ class FAPickerField extends Component {
     getFamilyMenuClasses(value) {
         let classes = '';
 
-        //should this be active?
+        // should this be active?
         if (this.state.activeFilterFamily == value && this.state.activeFilterType != 'brands') {
             classes = 'active-family';
         }
@@ -365,12 +367,19 @@ class FAPickerField extends Component {
                         iconTotal: data.iconAmount,
                         iconVersion: data.iconVersion,
                         loadingIcons: false,
+                        iconFamilies: Object.values(data.families),
+                        iconStyles: Object.values(data.styles),
                     });
+
+                    console.log(Object.values(data.families));
+                    console.log(Object.values(data.styles));
 
                     // update on the page
                     fullIconList = fullIconListArray;
                     iconAmount = data.iconAmount;
                     iconVersion = data.iconVersion;
+                    iconFamilies = Object.values(data.families);
+                    iconStyles = Object.values(data.styles);
                 })
                 .catch(error => {
                     console.error("Request failed:", error);
@@ -388,12 +397,14 @@ class FAPickerField extends Component {
                 iconTotal: iconAmount,
                 iconVersion: iconVersion,
                 loadingIcons: false,
+                iconFamilies: iconFamilies,
+                iconStyles: iconStyles,
             });
         }
     }
 
     render() {
-        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons} = this.state;
+        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons,iconFamilies,iconStyles} = this.state;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
@@ -416,12 +427,12 @@ class FAPickerField extends Component {
         let familyToggle;
         if (!this.state.isSharpDisabled && this.state.pro) {
             familyToggle = <div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                <span onClick={() => this.handleFilterFamilyClick('classic')} className={'family-select__button ' + this.getFamilyMenuClasses('classic')}>Classic</span>
-                <span onClick={() => this.handleFilterFamilyClick('sharp')} className={'family-select__button ' + this.getFamilyMenuClasses('sharp')}>Sharp</span>
-                {/* the below is actually a type, but because fontawesome treats it as a family, we moved it to the family bar */}
-                <span onClick={() => this.handleFilterTypeClick('brands')} className={'family-select__button ' + this.getFamilyMenuClasses('brands')}>{brandsTranslated}</span>
+                {iconFamilies.map((icon, id) => {
+                    return(<span onClick={() => this.handleFilterFamilyClick(icon)} className={'family-select__button ' + this.getFamilyMenuClasses(icon)}>{icon}</span>);
+                })}
             </div>
         } else {
+            // @todo
             familyToggle = <div className={classNames(iconHolderDisplay, 'family-select-holder')}>
                 <span onClick={() => this.handleFilterFamilyClick('classic')} className={'family-select__button ' + this.getFamilyMenuClasses('classic')}>Classic</span>
                 {/* the below is actually a type, but because fontawesome treats it as a family, we moved it to the family bar */}
@@ -456,12 +467,16 @@ class FAPickerField extends Component {
                     {familyToggle}
 
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        <li onClick={() => this.handleFilterTypeClick('all')} class={this.getTypeMenuClasses('all')}>{allTranslated}</li>
+                        {/* <li onClick={() => this.handleFilterTypeClick('all')} class={this.getTypeMenuClasses('all')}>{allTranslated}</li>
                         <li onClick={() => this.handleFilterTypeClick('solid')} class={this.getTypeMenuClasses('solid')}>{solidTranslated}</li>
                         <li onClick={() => this.handleFilterTypeClick('regular')} class={this.getTypeMenuClasses('regular')}>{regularTranslated}</li>
                         <li onClick={() => this.handleFilterTypeClick('light')} class={this.getTypeMenuClasses('light')}>{lightTranslated}</li>
                         <li onClick={() => this.handleFilterTypeClick('thin')} class={this.getTypeMenuClasses('thin')}>{thinTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('duotone')} class={this.getTypeMenuClasses('duotone')}>{duotoneTranslated}</li>
+                        <li onClick={() => this.handleFilterTypeClick('duotone')} class={this.getTypeMenuClasses('duotone')}>{duotoneTranslated}</li> */}
+                        {iconStyles.map((icon, id) => {
+                            // @todo translations
+                            return(<li onClick={() => this.handleFilterTypeClick(icon)} class={this.getTypeMenuClasses(icon)}>{icon}</li>);
+                        })}
                     </ul>
 
                     <div className={classNames(iconHolderDisplay, "fapicker-icons__holder")}>
@@ -473,7 +488,7 @@ class FAPickerField extends Component {
                                 renderList={(icons, key) => (
                                     icons.map((icon, id) => {
                                         const fullName = 'fa-' + icon.iconFamily + ' fa-' + icon.iconStyle + ' fa-' + icon.shortName;
-                                        return <FAPickerIcon className={(this.state.value == fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange}/>
+                                        return <FAPickerIcon className={(this.state.value == fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange}/>;
                                     })
                                 )}
                             />

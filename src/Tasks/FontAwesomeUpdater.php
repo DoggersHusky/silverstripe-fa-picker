@@ -85,6 +85,11 @@ class FontAwesomeUpdater extends BuildTask
                     continue;
                 }
 
+                // store families
+                $iconArray['families'][$familyStyle['family']] = $familyStyle['family'];
+                // store styles
+                $iconArray['styles'][$familyStyle['style']] = $familyStyle['style'];
+
                 array_push($iconArray['icons'], [
                     'iconStyle' => $familyStyle['style'],
                     'iconFamily' => $familyStyle['family'],

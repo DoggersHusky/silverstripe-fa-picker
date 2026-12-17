@@ -943,7 +943,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconTotal: '',
       isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
       activeFilterType: "all",
-      activeFilterFamily: "classic",
+      activeFilterFamily: "",
       searchValue: null,
       pro: props.data.pro ? props.data.pro : false,
       iconHolderDisplay: "hide",
@@ -951,7 +951,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentListHolderToggle: false,
       taskLink: props.data.taskLink ? props.data.taskLink : false,
       ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
-      loadingIcons: true
+      loadingIcons: true,
+      iconFamilies: [],
+      iconStyles: []
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleFilterTypeClick = this.handleFilterTypeClick.bind(this);
@@ -1070,7 +1072,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       if (value == 'classic') {
         return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
       } else {
-        return icon.iconFamily.includes(value);
+        return icon.iconFamily == value;
       }
     });
     return newList;
@@ -1164,11 +1166,17 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           }) : null,
           iconTotal: data.iconAmount,
           iconVersion: data.iconVersion,
-          loadingIcons: false
+          loadingIcons: false,
+          iconFamilies: Object.values(data.families),
+          iconStyles: Object.values(data.styles)
         });
+        console.log(Object.values(data.families));
+        console.log(Object.values(data.styles));
         fullIconList = fullIconListArray;
         iconAmount = data.iconAmount;
         iconVersion = data.iconVersion;
+        iconFamilies = Object.values(data.families);
+        iconStyles = Object.values(data.styles);
       }).catch(error => {
         console.error("Request failed:", error);
         this.setState({
@@ -1183,7 +1191,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         }) : null,
         iconTotal: iconAmount,
         iconVersion: iconVersion,
-        loadingIcons: false
+        loadingIcons: false,
+        iconFamilies: iconFamilies,
+        iconStyles: iconStyles
       });
     }
   }
@@ -1198,7 +1208,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentList,
       recentListHolderToggle,
       taskLink,
-      loadingIcons
+      loadingIcons,
+      iconFamilies,
+      iconStyles
     } = this.state;
     const {
       FieldGroup
@@ -1223,16 +1235,12 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     if (!this.state.isSharpDisabled && this.state.pro) {
       familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterFamilyClick('classic'),
-        className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
-      }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterFamilyClick('sharp'),
-        className: 'family-select__button ' + this.getFamilyMenuClasses('sharp')
-      }, "Sharp"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterTypeClick('brands'),
-        className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
-      }, brandsTranslated));
+      }, iconFamilies.map((icon, id) => {
+        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+          onClick: () => this.handleFilterFamilyClick(icon),
+          className: 'family-select__button ' + this.getFamilyMenuClasses(icon)
+        }, icon);
+      }));
     } else {
       familyToggle = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
@@ -1281,25 +1289,12 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
     }, recentIconRenderedList)), familyToggle, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
-    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('all'),
-      class: this.getTypeMenuClasses('all')
-    }, allTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('solid'),
-      class: this.getTypeMenuClasses('solid')
-    }, solidTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('regular'),
-      class: this.getTypeMenuClasses('regular')
-    }, regularTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('light'),
-      class: this.getTypeMenuClasses('light')
-    }, lightTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('thin'),
-      class: this.getTypeMenuClasses('thin')
-    }, thinTranslated), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterTypeClick('duotone'),
-      class: this.getTypeMenuClasses('duotone')
-    }, duotoneTranslated)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+    }, iconStyles.map((icon, id) => {
+      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+        onClick: () => this.handleFilterTypeClick(icon),
+        class: this.getTypeMenuClasses(icon)
+      }, icon);
+    })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_paginated_list__WEBPACK_IMPORTED_MODULE_5__.PaginatedList, {
       list: filteredList,
