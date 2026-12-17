@@ -19,17 +19,18 @@ class FocusPointPicker extends Component {
             });
         }
     }
-    
 
     render() {
         const {iconValue, className, tooltip, fullIconName} = this.props;
 
-        //if we have an iconvale property render this
+        // if we have an iconvale property render this
         if (iconValue) {
+            const fullName = 'fa-' + iconValue.iconFamily + ' fa-' + iconValue.iconStyle + ' fa-' + iconValue.shortName
+
             return (
                 <div class="fapicker-icons__holder__fullicon">
-                    <div className={classNames(className, "fapicker-icons__holder__icon")} title={tooltip} onClick={() => this.handleClick(iconValue.fullName)}>
-                        <i class={iconValue.fullName}></i>
+                    <div className={classNames(className, "fapicker-icons__holder__icon")} title={tooltip} onClick={() => this.handleClick(fullName)}>
+                        <i className={fullName}></i>
                     </div>
                     <div>
                         {iconValue.shortName}
@@ -45,7 +46,6 @@ class FocusPointPicker extends Component {
                 </div>
             )
         }
-        
     }
 }
 

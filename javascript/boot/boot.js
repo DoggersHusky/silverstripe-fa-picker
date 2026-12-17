@@ -1305,8 +1305,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       list: filteredList,
       itemsPerPage: 100,
       renderList: (icons, key) => icons.map((icon, id) => {
+        const fullName = 'fa-' + icon.iconFamily + ' fa-' + icon.iconStyle + ' fa-' + icon.shortName;
         return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          className: this.state.value == icon.fullName ? 'active' : null,
+          className: this.state.value == fullName ? 'active' : null,
           iconValue: icon,
           onChange: this.handleChange
         });
@@ -1383,14 +1384,15 @@ class FocusPointPicker extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       fullIconName
     } = this.props;
     if (iconValue) {
+      const fullName = 'fa-' + iconValue.iconFamily + ' fa-' + iconValue.iconStyle + ' fa-' + iconValue.shortName;
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         class: "fapicker-icons__holder__fullicon"
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
         className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(className, "fapicker-icons__holder__icon"),
         title: tooltip,
-        onClick: () => this.handleClick(iconValue.fullName)
+        onClick: () => this.handleClick(fullName)
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
-        class: iconValue.fullName
+        className: fullName
       })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, iconValue.shortName));
     } else {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {

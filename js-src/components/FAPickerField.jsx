@@ -472,7 +472,8 @@ class FAPickerField extends Component {
 
                                 renderList={(icons, key) => (
                                     icons.map((icon, id) => {
-                                        return <FAPickerIcon className={(this.state.value == icon.fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange}/>
+                                        const fullName = 'fa-' + icon.iconFamily + ' fa-' + icon.iconStyle + ' fa-' + icon.shortName;
+                                        return <FAPickerIcon className={(this.state.value == fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange}/>
                                     })
                                 )}
                             />
