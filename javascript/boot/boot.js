@@ -1034,48 +1034,16 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   filterByType(value) {
     let newList = "";
-    let activeFilterFamily = this.state.activeFilterFamily != 'classic' && value == 'brands' ? 'classic' : this.state.activeFilterFamily;
-    value = value == "all" && this.state.activeFilterType == 'brands' ? 'brands' : value;
-    this.setState({
-      activeFilterFamily: activeFilterFamily
+    newList = this.state.iconList.filter(icon => {
+      return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
     });
-    if (activeFilterFamily == 'sharp') {
-      newList = this.state.iconList.filter(icon => {
-        if (value == "all") {
-          return icon.iconFamily.includes('sharp');
-        } else {
-          return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
-        }
-      });
-    } else if (activeFilterFamily == 'duotone') {
-      newList = this.state.iconList.filter(icon => {
-        if (value == "all") {
-          return icon.iconFamily.includes('duotone');
-        } else {
-          return icon.iconStyle.includes(value);
-        }
-      });
-    } else {
-      newList = this.state.iconList.filter(icon => {
-        if (value == "all") {
-          return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-        } else {
-          return icon.iconStyle.includes(value) && !icon.iconFamily.includes('sharp');
-        }
-      });
-    }
     return newList;
   }
   filterByFamily(value) {
     let newList = "";
-    newList = this.state.iconList.filter(icon => {
-      if (value == 'classic') {
-        return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-      } else {
-        return icon.iconFamily == value;
-      }
+    return this.state.iconList.filter(icon => {
+      return icon.iconFamily == value;
     });
-    return newList;
   }
   searchIcons(value) {
     let newList = "";
@@ -1110,7 +1078,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }
     }
     if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-      if (this.state.activeFilterFamily == 'duotone' || this.state.activeFilterType == 'brands') {
+      if (this.state.activeFilterType == 'brands') {
         classes.push('disabled');
       }
     }

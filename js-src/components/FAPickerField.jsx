@@ -166,45 +166,50 @@ class FAPickerField extends Component {
     filterByType(value) {
         let newList = "";
         // account for brands
-        let activeFilterFamily = (this.state.activeFilterFamily != 'classic' && value == 'brands') ?  'classic' : this.state.activeFilterFamily;
+        // let activeFilterFamily = (this.state.activeFilterFamily != 'classic' && value == 'brands') ?  'classic' : this.state.activeFilterFamily;
         // account for brands
-        value = (value == "all" && this.state.activeFilterType == 'brands') ? 'brands' : value;
+        // value = (value == "all" && this.state.activeFilterType == 'brands') ? 'brands' : value;
 
         // set the state
-        this.setState({
-            activeFilterFamily: activeFilterFamily,
-        });
+        // this.setState({
+        //     activeFilterFamily: activeFilterFamily,
+        // });
 
         // determine if we should default back to the list
-        if (activeFilterFamily == 'sharp') {
-            // filter the new list to only show sharp icons and the type selected
-            newList = this.state.iconList.filter((icon) => {
-                if (value == "all") {
-                    return icon.iconFamily.includes('sharp');
-                } else {
-                    return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
-                }
-            });
-        } else if (activeFilterFamily == 'duotone') {
-            // filter the new list to only show duotone icons and the type selected
-            newList = this.state.iconList.filter((icon) => {
-                if (value == "all") {
-                    return icon.iconFamily.includes('duotone')
-                } else {
-                    return icon.iconStyle.includes(value)
-                }
-            });
-        } else {
-            //filter the new list to exclude sharp and return only classic icons
-            newList = this.state.iconList.filter((icon) => {
-                if (value == "all") {
-                    return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands')
-                } else {
-                    return icon.iconStyle.includes(value) && (!icon.iconFamily.includes('sharp'))
-                }
+        // if (activeFilterFamily == 'sharp') {
+        //     // filter the new list to only show sharp icons and the type selected
+        //     newList = this.state.iconList.filter((icon) => {
+        //         if (value == "all") {
+        //             return icon.iconFamily.includes('sharp');
+        //         } else {
+        //             return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
+        //         }
+        //     });
+        // } else if (activeFilterFamily == 'duotone') {
+        //     // filter the new list to only show duotone icons and the type selected
+        //     newList = this.state.iconList.filter((icon) => {
+        //         if (value == "all") {
+        //             return icon.iconFamily.includes('duotone')
+        //         } else {
+        //             return icon.iconStyle.includes(value)
+        //         }
+        //     });
+        // } else {
+        //     //filter the new list to exclude sharp and return only classic icons
+        //     newList = this.state.iconList.filter((icon) => {
+        //         if (value == "all") {
+        //             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands')
+        //         } else {
+        //             return icon.iconStyle.includes(value) && (!icon.iconFamily.includes('sharp'))
+        //         }
 
-            });
-        }
+        //     });
+        // }
+
+        // @todo if brands is selected reset everything
+        newList = this.state.iconList.filter((icon) => {
+            return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
+        });
 
         return newList;
     }
@@ -212,16 +217,9 @@ class FAPickerField extends Component {
     filterByFamily(value) {
         let newList = "";
 
-        // filter the new list
-        newList = this.state.iconList.filter((icon) => {
-            if (value == 'classic') {
-                return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-            } else {
-                return (icon.iconFamily == value);
-            }
+        return this.state.iconList.filter((icon) => {
+            return (icon.iconFamily == value);
         });
-
-        return newList;
     }
 
     /**
@@ -286,8 +284,9 @@ class FAPickerField extends Component {
         }
 
         // should this be disable for duotone?
+        // @todo wtf? lol
         if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-            if (this.state.activeFilterFamily == 'duotone' || this.state.activeFilterType == 'brands') {
+            if (this.state.activeFilterType == 'brands') {
                 classes.push('disabled');
             }
         }
