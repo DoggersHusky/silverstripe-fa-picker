@@ -86,19 +86,18 @@ class FontAwesomeUpdater extends BuildTask
                 }
 
                 // the full name of the icon
-                $fullName = 'fa-' . ($familyStyle['family'] === 'duotone' ? $familyStyle['family'] : $familyStyle['style']) . ' fa-' . str_replace(' ', '-', $key);
+                $fullName = 'fa-' . $familyStyle['family'] . ' fa-' . $familyStyle['style'] . ' fa-' . str_replace(' ', '-', $key);
 
                 // if we are dealing with the sharp family
+                // @todo need to account for this
                 if ($familyStyle['family'] === 'sharp') {
                     $fullName .= ' fa-sharp';
                 }
 
                 array_push($iconArray['icons'], [
-                    'iconStyle' => $familyStyle['family'] === 'duotone' ? $familyStyle['family'] : $familyStyle['style'],
+                    'iconStyle' => $familyStyle['style'],
                     'iconFamily' => $familyStyle['family'],
-                    'shortName' => $value['label'],
-                    'searchName' => mb_strtolower($value['label']),
-                    'fullName' => $fullName,
+                    'shortName' => $key,
                 ]);
             }
         }
