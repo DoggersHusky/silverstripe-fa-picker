@@ -63,6 +63,7 @@ class LeftAndMainExtension extends Extension
         //add the extra requirements if need be
         if ($extraCSSClasses = Config::inst()->get('FontawesomeIcons', 'extra_requirements_css')) {
             foreach ($extraCSSClasses as $css) {
+                // @todo duotone has to be included this way we should note it
                 Requirements::css(ModuleResourceLoader::resourceURL($loader->findThemedCSS($css), $themes));
             }
         }
