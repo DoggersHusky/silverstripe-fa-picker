@@ -302,31 +302,12 @@ class FAPickerField extends Component {
      * Toggle the icon holder
     */
    toggleIconHolder() {
-       let classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide";
-       let families = ['classic', 'sharp', 'brands'];
-       let activeIcon = this.state.value;
-       let activeFamily = null;
        const {ajaxLink} = this.state;
+       const classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide"; // @todo do i need this?
+       const activeIcon = this.state.value;
+       let activeFamily = '';
 
-        // if holder is being open
-        if (classname == 'show' && activeIcon) {
-            families.forEach(element => {
-                if (activeIcon.includes(element)) {
-                    activeFamily = element;
-                }
-            });
-        }
-
-        // if we have an active family already atempt to switch tabs
-        if (activeFamily) {
-            if (activeFamily == 'brands') {
-                this.handleFilterStyleClick(activeFamily)
-            } else {
-                this.handleFilterFamilyClick(activeFamily)
-            }
-        }
-
-        //set the state
+        // set the state
         this.setState({
             iconHolderDisplay: classname,
         });
@@ -356,15 +337,26 @@ class FAPickerField extends Component {
                         iconStyles: Object.values(data.styles),
                     });
 
-                    console.log(Object.values(data.families));
-                    console.log(Object.values(data.styles));
-
                     // update on the page
                     fullIconList = fullIconListArray;
                     iconAmount = data.iconAmount;
                     iconVersion = data.iconVersion;
                     iconFamilies = Object.values(data.families);
                     iconStyles = Object.values(data.styles);
+
+                    // determine the active family
+                    if (activeIcon) {
+                        iconFamilies.forEach(element => {
+                            if (activeIcon.includes(element)) {
+                                activeFamily = element;
+                            }
+                        });
+                    }
+
+                    // if we have an active family already atempt to switch tabs
+                    if (activeFamily) {
+                        this.handleFilterFamilyClick(activeFamily)
+                    }
                 })
                 .catch(error => {
                     console.error("Request failed:", error);

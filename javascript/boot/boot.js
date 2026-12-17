@@ -1118,27 +1118,12 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     return classes;
   }
   toggleIconHolder() {
-    let classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
-    let families = ['classic', 'sharp', 'brands'];
-    let activeIcon = this.state.value;
-    let activeFamily = null;
     const {
       ajaxLink
     } = this.state;
-    if (classname == 'show' && activeIcon) {
-      families.forEach(element => {
-        if (activeIcon.includes(element)) {
-          activeFamily = element;
-        }
-      });
-    }
-    if (activeFamily) {
-      if (activeFamily == 'brands') {
-        this.handleFilterStyleClick(activeFamily);
-      } else {
-        this.handleFilterFamilyClick(activeFamily);
-      }
-    }
+    const classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
+    const activeIcon = this.state.value;
+    let activeFamily = '';
     this.setState({
       iconHolderDisplay: classname
     });
@@ -1159,13 +1144,21 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           iconFamilies: Object.values(data.families),
           iconStyles: Object.values(data.styles)
         });
-        console.log(Object.values(data.families));
-        console.log(Object.values(data.styles));
         fullIconList = fullIconListArray;
         iconAmount = data.iconAmount;
         iconVersion = data.iconVersion;
         iconFamilies = Object.values(data.families);
         iconStyles = Object.values(data.styles);
+        if (activeIcon) {
+          iconFamilies.forEach(element => {
+            if (activeIcon.includes(element)) {
+              activeFamily = element;
+            }
+          });
+        }
+        if (activeFamily) {
+          this.handleFilterFamilyClick(activeFamily);
+        }
       }).catch(error => {
         console.error("Request failed:", error);
         this.setState({
