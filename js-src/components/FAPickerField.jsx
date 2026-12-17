@@ -31,7 +31,7 @@ class FAPickerField extends Component {
             iconTotal: '',
             isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
             activeFilterStyle: "all",
-            activeFilterFamily: "",
+            activeFilterFamily: "all",
             searchValue: null,
             pro: props.data.pro ? props.data.pro : false,
             iconHolderDisplay: "hide",
@@ -165,9 +165,19 @@ class FAPickerField extends Component {
         // @todo if brands is selected reset everything
         return this.state.iconList.filter((icon) => {
             if (value === 'all') {
-                return (icon.iconFamily == this.state.activeFilterFamily);
+                // if we have an activeFilterFamily set account for that
+                if (this.state.activeFilterFamily !== 'all') {
+                    return (icon.iconFamily == this.state.activeFilterFamily);
+                }
+
+                return true;
             } else {
-                return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
+                // if we have an activeFilterFamily set account for that
+                if (!this.state.activeFilterFamily === 'all') {
+                    return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
+                } else {
+                    return (icon.iconStyle == value);
+                }
             }
         });
 
@@ -401,6 +411,7 @@ class FAPickerField extends Component {
 
                     {/* Family toggles */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
+                        <span onClick={() => this.handleFilterFamilyClick('all')} className={'family-select__button ' + this.getFamilyMenuClasses('all')}>all</span>
                         {iconFamilies.map((icon, id) => {
                             return(<span onClick={() => this.handleFilterFamilyClick(icon)} className={'family-select__button ' + this.getFamilyMenuClasses(icon)}>{icon}</span>);
                         })}

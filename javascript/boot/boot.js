@@ -943,7 +943,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconTotal: '',
       isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
       activeFilterStyle: "all",
-      activeFilterFamily: "",
+      activeFilterFamily: "all",
       searchValue: null,
       pro: props.data.pro ? props.data.pro : false,
       iconHolderDisplay: "hide",
@@ -1034,9 +1034,16 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   filterByStyle(value) {
     return this.state.iconList.filter(icon => {
       if (value === 'all') {
-        return icon.iconFamily == this.state.activeFilterFamily;
+        if (this.state.activeFilterFamily !== 'all') {
+          return icon.iconFamily == this.state.activeFilterFamily;
+        }
+        return true;
       } else {
-        return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
+        if (!this.state.activeFilterFamily === 'all') {
+          return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
+        } else {
+          return icon.iconStyle == value;
+        }
       }
     });
   }
@@ -1233,7 +1240,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
     }, recentIconRenderedList)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
-    }, iconFamilies.map((icon, id) => {
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      onClick: () => this.handleFilterFamilyClick('all'),
+      className: 'family-select__button ' + this.getFamilyMenuClasses('all')
+    }, "all"), iconFamilies.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         onClick: () => this.handleFilterFamilyClick(icon),
         className: 'family-select__button ' + this.getFamilyMenuClasses(icon)
