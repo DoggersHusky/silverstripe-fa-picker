@@ -1026,7 +1026,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       this.setState({
         filteredList: this.filterByFamily(value),
         activeFilterFamily: value,
-        activeFilterStyle: this.state.iconStyles[0],
         searchValue: "",
         recentListHolderToggle: false
       });

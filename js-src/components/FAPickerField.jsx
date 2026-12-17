@@ -149,8 +149,6 @@ class FAPickerField extends Component {
             this.setState({
                 filteredList: this.filterByFamily(value),
                 activeFilterFamily: value,
-                // set filter stylesa to the first one in the icons styles
-                activeFilterStyle: this.state.iconStyles[0],
                 searchValue: "",
                 recentListHolderToggle: false,
             });
