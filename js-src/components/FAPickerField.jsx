@@ -149,8 +149,8 @@ class FAPickerField extends Component {
             this.setState({
                 filteredList: this.filterByFamily(value),
                 activeFilterFamily: value,
-                // set filter type to all
-                activeFilterType: 'all',
+                // set filter stylesa to the first one in the icons styles
+                activeFilterType: this.state.iconStyles[0],
                 searchValue: "",
                 recentListHolderToggle: false,
             });
@@ -164,7 +164,6 @@ class FAPickerField extends Component {
      * @returns {array} of new icons filter down by type
      */
     filterByType(value) {
-        let newList = "";
         // account for brands
         // let activeFilterFamily = (this.state.activeFilterFamily != 'classic' && value == 'brands') ?  'classic' : this.state.activeFilterFamily;
         // account for brands
@@ -207,18 +206,23 @@ class FAPickerField extends Component {
         // }
 
         // @todo if brands is selected reset everything
-        newList = this.state.iconList.filter((icon) => {
+        return this.state.iconList.filter((icon) => {
             return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
         });
 
-        return newList;
     }
 
     filterByFamily(value) {
         let newList = "";
 
+        console.log(this.state.activeFilterType);
+
         return this.state.iconList.filter((icon) => {
-            return (icon.iconFamily == value);
+            if (this.state.activeFilterType !== 'all') {
+                return (icon.iconFamily == value && icon.iconStyle == this.state.activeFilterType);
+            } else {
+                return (icon.iconFamily == value);
+            }
         });
     }
 

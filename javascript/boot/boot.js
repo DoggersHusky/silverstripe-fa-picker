@@ -1026,23 +1026,26 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       this.setState({
         filteredList: this.filterByFamily(value),
         activeFilterFamily: value,
-        activeFilterType: 'all',
+        activeFilterType: this.state.iconStyles[0],
         searchValue: "",
         recentListHolderToggle: false
       });
     });
   }
   filterByType(value) {
-    let newList = "";
-    newList = this.state.iconList.filter(icon => {
+    return this.state.iconList.filter(icon => {
       return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
     });
-    return newList;
   }
   filterByFamily(value) {
     let newList = "";
+    console.log(this.state.activeFilterType);
     return this.state.iconList.filter(icon => {
-      return icon.iconFamily == value;
+      if (this.state.activeFilterType !== 'all') {
+        return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterType;
+      } else {
+        return icon.iconFamily == value;
+      }
     });
   }
   searchIcons(value) {
