@@ -956,7 +956,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconStyles: []
     };
     this.handleChange = this.handleChange.bind(this);
-    this.handleFilterTypeClick = this.handleFilterTypeClick.bind(this);
+    this.handleFilterStyleClick = this.handleFilterStyleClick.bind(this);
     this.searchIcons = this.searchIcons.bind(this);
     this.toggleIconHolder = this.toggleIconHolder.bind(this);
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
@@ -1007,7 +1007,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentListHolderToggle: recentListHolderToggle == false ? true : false
     });
   }
-  handleFilterTypeClick(value) {
+  handleFilterStyleClick(value) {
     this.setState({
       filteredList: []
     }, () => {
@@ -1114,7 +1114,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
     if (activeFamily) {
       if (activeFamily == 'brands') {
-        this.handleFilterTypeClick(activeFamily);
+        this.handleFilterStyleClick(activeFamily);
       } else {
         this.handleFilterFamilyClick(activeFamily);
       }
@@ -1219,7 +1219,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         onClick: () => this.handleFilterFamilyClick('classic'),
         className: 'family-select__button ' + this.getFamilyMenuClasses('classic')
       }, "Classic"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterTypeClick('brands'),
+        onClick: () => this.handleFilterStyleClick('brands'),
         className: 'family-select__button ' + this.getFamilyMenuClasses('brands')
       }, brandsTranslated));
     }
@@ -1262,7 +1262,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
     }, iconStyles.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: () => this.handleFilterTypeClick(icon),
+        onClick: () => this.handleFilterStyleClick(icon),
         class: this.getTypeMenuClasses(icon)
       }, icon);
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {

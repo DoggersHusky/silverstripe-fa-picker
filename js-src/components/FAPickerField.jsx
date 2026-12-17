@@ -46,7 +46,7 @@ class FAPickerField extends Component {
 
         this.handleChange = this.handleChange.bind(this);
         //handle clicking on a filter all, bold, etc
-        this.handleFilterTypeClick = this.handleFilterTypeClick.bind(this);
+        this.handleFilterStyleClick = this.handleFilterStyleClick.bind(this);
         //handle search icons
         this.searchIcons = this.searchIcons.bind(this);
         //handle toggling icon holder
@@ -123,7 +123,7 @@ class FAPickerField extends Component {
      * handles filtering down the list
      * when all, bold, etc is clicked
      */
-    handleFilterTypeClick(value) {
+    handleFilterStyleClick(value) {
         this.setState({
             filteredList: [],
         },
@@ -295,7 +295,7 @@ class FAPickerField extends Component {
         // if we have an active family already atempt to switch tabs
         if (activeFamily) {
             if (activeFamily == 'brands') {
-                this.handleFilterTypeClick(activeFamily)
+                this.handleFilterStyleClick(activeFamily)
             } else {
                 this.handleFilterFamilyClick(activeFamily)
             }
@@ -398,7 +398,7 @@ class FAPickerField extends Component {
             familyToggle = <div className={classNames(iconHolderDisplay, 'family-select-holder')}>
                 <span onClick={() => this.handleFilterFamilyClick('classic')} className={'family-select__button ' + this.getFamilyMenuClasses('classic')}>Classic</span>
                 {/* the below is actually a type, but because fontawesome treats it as a family, we moved it to the family bar */}
-                <span onClick={() => this.handleFilterTypeClick('brands')} className={'family-select__button ' + this.getFamilyMenuClasses('brands')}>{brandsTranslated}</span>
+                <span onClick={() => this.handleFilterStyleClick('brands')} className={'family-select__button ' + this.getFamilyMenuClasses('brands')}>{brandsTranslated}</span>
             </div>
         }
 
@@ -429,15 +429,15 @@ class FAPickerField extends Component {
                     {familyToggle}
 
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        {/* <li onClick={() => this.handleFilterTypeClick('all')} class={this.getTypeMenuClasses('all')}>{allTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('solid')} class={this.getTypeMenuClasses('solid')}>{solidTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('regular')} class={this.getTypeMenuClasses('regular')}>{regularTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('light')} class={this.getTypeMenuClasses('light')}>{lightTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('thin')} class={this.getTypeMenuClasses('thin')}>{thinTranslated}</li>
-                        <li onClick={() => this.handleFilterTypeClick('duotone')} class={this.getTypeMenuClasses('duotone')}>{duotoneTranslated}</li> */}
+                        {/* <li onClick={() => this.handleFilterStyleClick('all')} class={this.getTypeMenuClasses('all')}>{allTranslated}</li>
+                        <li onClick={() => this.handleFilterStyleClick('solid')} class={this.getTypeMenuClasses('solid')}>{solidTranslated}</li>
+                        <li onClick={() => this.handleFilterStyleClick('regular')} class={this.getTypeMenuClasses('regular')}>{regularTranslated}</li>
+                        <li onClick={() => this.handleFilterStyleClick('light')} class={this.getTypeMenuClasses('light')}>{lightTranslated}</li>
+                        <li onClick={() => this.handleFilterStyleClick('thin')} class={this.getTypeMenuClasses('thin')}>{thinTranslated}</li>
+                        <li onClick={() => this.handleFilterStyleClick('duotone')} class={this.getTypeMenuClasses('duotone')}>{duotoneTranslated}</li> */}
                         {iconStyles.map((icon, id) => {
                             // @todo translations
-                            return(<li onClick={() => this.handleFilterTypeClick(icon)} class={this.getTypeMenuClasses(icon)}>{icon}</li>);
+                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getTypeMenuClasses(icon)}>{icon}</li>);
                         })}
                     </ul>
 
