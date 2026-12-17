@@ -942,7 +942,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconVersion: '',
       iconTotal: '',
       isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
-      activeFilterType: "all",
+      activeFilterStyle: "all",
       activeFilterFamily: "",
       searchValue: null,
       pro: props.data.pro ? props.data.pro : false,
@@ -1013,7 +1013,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }, () => {
       this.setState({
         filteredList: this.filterByStyle(value),
-        activeFilterType: value,
+        activeFilterStyle: value,
         searchValue: "",
         recentListHolderToggle: false
       });
@@ -1026,7 +1026,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       this.setState({
         filteredList: this.filterByFamily(value),
         activeFilterFamily: value,
-        activeFilterType: this.state.iconStyles[0],
+        activeFilterStyle: this.state.iconStyles[0],
         searchValue: "",
         recentListHolderToggle: false
       });
@@ -1039,10 +1039,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   filterByFamily(value) {
     let newList = "";
-    console.log(this.state.activeFilterType);
+    console.log(this.state.activeFilterStyle);
     return this.state.iconList.filter(icon => {
-      if (this.state.activeFilterType !== 'all') {
-        return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterType;
+      if (this.state.activeFilterStyle !== 'all') {
+        return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle;
       } else {
         return icon.iconFamily == value;
       }
@@ -1051,11 +1051,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   searchIcons(value) {
     let newList = "";
     if (value === "") {
-      newList = this.filterByStyle(this.state.activeFilterType);
+      newList = this.filterByStyle(this.state.activeFilterStyle);
     } else if (this.state.activeFilterFamily !== 'classic') {
       newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
     } else {
-      newList = this.filterByStyle(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
+      newList = this.filterByStyle(this.state.activeFilterStyle).filter(icon => icon.searchName.includes(value));
     }
     this.setState({
       filteredList: newList,
@@ -1064,10 +1064,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   getTypeMenuClasses(value) {
     let classes = [];
-    if (this.state.activeFilterType == value) {
+    if (this.state.activeFilterStyle == value) {
       classes.push('active');
     }
-    if (this.state.activeFilterType == 'brands' && this.state.activeFilterFamily == 'classic') {
+    if (this.state.activeFilterStyle == 'brands' && this.state.activeFilterFamily == 'classic') {
       classes.push('active');
     }
     if (value == 'light' || value == 'duotone' || value == 'thin') {
@@ -1081,7 +1081,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }
     }
     if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-      if (this.state.activeFilterType == 'brands') {
+      if (this.state.activeFilterStyle == 'brands') {
         classes.push('disabled');
       }
     }
@@ -1089,10 +1089,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   getFamilyMenuClasses(value) {
     let classes = '';
-    if (this.state.activeFilterFamily == value && this.state.activeFilterType != 'brands') {
+    if (this.state.activeFilterFamily == value && this.state.activeFilterStyle != 'brands') {
       classes = 'active-family';
     }
-    if (this.state.activeFilterType == 'brands' && value == 'brands') {
+    if (this.state.activeFilterStyle == 'brands' && value == 'brands') {
       classes = 'active-family';
     }
     return classes;
