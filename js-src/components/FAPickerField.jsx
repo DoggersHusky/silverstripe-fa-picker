@@ -164,47 +164,6 @@ class FAPickerField extends Component {
      * @returns {array} of new icons filter down by type
      */
     filterByType(value) {
-        // account for brands
-        // let activeFilterFamily = (this.state.activeFilterFamily != 'classic' && value == 'brands') ?  'classic' : this.state.activeFilterFamily;
-        // account for brands
-        // value = (value == "all" && this.state.activeFilterType == 'brands') ? 'brands' : value;
-
-        // set the state
-        // this.setState({
-        //     activeFilterFamily: activeFilterFamily,
-        // });
-
-        // determine if we should default back to the list
-        // if (activeFilterFamily == 'sharp') {
-        //     // filter the new list to only show sharp icons and the type selected
-        //     newList = this.state.iconList.filter((icon) => {
-        //         if (value == "all") {
-        //             return icon.iconFamily.includes('sharp');
-        //         } else {
-        //             return icon.iconStyle.includes(value) && icon.iconFamily.includes('sharp');
-        //         }
-        //     });
-        // } else if (activeFilterFamily == 'duotone') {
-        //     // filter the new list to only show duotone icons and the type selected
-        //     newList = this.state.iconList.filter((icon) => {
-        //         if (value == "all") {
-        //             return icon.iconFamily.includes('duotone')
-        //         } else {
-        //             return icon.iconStyle.includes(value)
-        //         }
-        //     });
-        // } else {
-        //     //filter the new list to exclude sharp and return only classic icons
-        //     newList = this.state.iconList.filter((icon) => {
-        //         if (value == "all") {
-        //             return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands')
-        //         } else {
-        //             return icon.iconStyle.includes(value) && (!icon.iconFamily.includes('sharp'))
-        //         }
-
-        //     });
-        // }
-
         // @todo if brands is selected reset everything
         return this.state.iconList.filter((icon) => {
             return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
