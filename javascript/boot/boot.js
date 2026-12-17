@@ -1012,7 +1012,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       filteredList: []
     }, () => {
       this.setState({
-        filteredList: this.filterByType(value),
+        filteredList: this.filterByStyle(value),
         activeFilterType: value,
         searchValue: "",
         recentListHolderToggle: false
@@ -1032,7 +1032,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       });
     });
   }
-  filterByType(value) {
+  filterByStyle(value) {
     return this.state.iconList.filter(icon => {
       return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
     });
@@ -1051,11 +1051,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   searchIcons(value) {
     let newList = "";
     if (value === "") {
-      newList = this.filterByType(this.state.activeFilterType);
+      newList = this.filterByStyle(this.state.activeFilterType);
     } else if (this.state.activeFilterFamily !== 'classic') {
       newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
     } else {
-      newList = this.filterByType(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
+      newList = this.filterByStyle(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
     }
     this.setState({
       filteredList: newList,

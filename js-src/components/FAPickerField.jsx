@@ -131,7 +131,7 @@ class FAPickerField extends Component {
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: this.filterByType(value),
+                filteredList: this.filterByStyle(value),
                 activeFilterType: value,
                 searchValue: "",
                 recentListHolderToggle: false,
@@ -163,7 +163,7 @@ class FAPickerField extends Component {
      * @param {string} value the type to filter too
      * @returns {array} of new icons filter down by type
      */
-    filterByType(value) {
+    filterByStyle(value) {
         // @todo if brands is selected reset everything
         return this.state.iconList.filter((icon) => {
             return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
@@ -196,14 +196,14 @@ class FAPickerField extends Component {
         //check to see if we have a value to filter by
         if (value === "") {
             //filter list by active filter
-            newList = this.filterByType(this.state.activeFilterType);
+            newList = this.filterByStyle(this.state.activeFilterType);
         } else if (this.state.activeFilterFamily !== 'classic') {
             newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
         } else {
             // filter the filterlist by the searchName as we don't want far,fab to be
             // determining factors
             // this is filtering by type
-            newList = this.filterByType(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
+            newList = this.filterByStyle(this.state.activeFilterType).filter(icon => icon.searchName.includes(value));
         }
 
         //update the filtered list as we want to always have a reference to the full list
