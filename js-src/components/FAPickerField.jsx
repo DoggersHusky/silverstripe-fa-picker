@@ -57,6 +57,13 @@ class FAPickerField extends Component {
         this.handleFilterFamilyClick = this.handleFilterFamilyClick.bind(this);
     }
 
+
+    componentDidUpdate(prevProps, prevState) {
+        if (prevState.filteredList !== this.state.filteredList) {
+            ReactTooltip.rebuild();
+        }
+    }
+
     /**
      * handle when a new icon is selected
      * the icon click event passes to this handler
@@ -441,7 +448,11 @@ class FAPickerField extends Component {
                                 renderList={(icons, key) => (
                                     icons.map((icon, id) => {
                                         const fullName = 'fa-' + icon.iconFamily + ' fa-' + icon.iconStyle + ' fa-' + icon.shortName;
-                                        return <FAPickerIcon className={(this.state.value == fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange}/>;
+                                        return (
+                                            <div data-tip={fullName}>
+                                                <FAPickerIcon className={(this.state.value == fullName ? 'active' : null)} iconValue={icon} onChange={this.handleChange} />
+                                            </div>
+                                        );
                                     })
                                 )}
                             />

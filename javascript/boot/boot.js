@@ -962,6 +962,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
     this.handleFilterFamilyClick = this.handleFilterFamilyClick.bind(this);
   }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.filteredList !== this.state.filteredList) {
+      react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"].rebuild();
+    }
+  }
   handleChange(_ref) {
     let {
       value
@@ -1270,11 +1275,13 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       itemsPerPage: 100,
       renderList: (icons, key) => icons.map((icon, id) => {
         const fullName = 'fa-' + icon.iconFamily + ' fa-' + icon.iconStyle + ' fa-' + icon.shortName;
-        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+          "data-tip": fullName
+        }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
           className: this.state.value == fullName ? 'active' : null,
           iconValue: icon,
           onChange: this.handleChange
-        });
+        }));
       })
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       class: "loader"
