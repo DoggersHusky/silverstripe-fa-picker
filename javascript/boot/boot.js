@@ -1063,7 +1063,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       searchValue: value
     });
   }
-  getTypeMenuClasses(value) {
+  getStyleMenuClasses(value) {
     let classes = [];
     if (this.state.activeFilterStyle == value) {
       classes.push('active');
@@ -1242,11 +1242,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
       onClick: () => this.handleFilterStyleClick('all'),
-      class: this.getTypeMenuClasses('all')
+      class: this.getStyleMenuClasses('all')
     }, ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')), iconStyles.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
         onClick: () => this.handleFilterStyleClick(icon),
-        class: this.getTypeMenuClasses(icon)
+        class: this.getStyleMenuClasses(icon)
       }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")

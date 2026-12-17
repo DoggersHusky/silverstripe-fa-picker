@@ -217,7 +217,7 @@ class FAPickerField extends Component {
      * @param {string} value the class to check
      * @returns {string} of classes
      */
-    getTypeMenuClasses(value) {
+    getStyleMenuClasses(value) {
         let classes = [];
 
         // should this be active?
@@ -408,10 +408,10 @@ class FAPickerField extends Component {
 
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
                         {/* @todo need to handle all */}
-                        <li onClick={() => this.handleFilterStyleClick('all')} class={this.getTypeMenuClasses('all')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
+                        <li onClick={() => this.handleFilterStyleClick('all')} class={this.getStyleMenuClasses('all')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
                             // @todo translations
-                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getTypeMenuClasses(icon)}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
+                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getStyleMenuClasses(icon)}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
                         })}
                     </ul>
 
