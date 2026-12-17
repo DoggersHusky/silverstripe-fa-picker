@@ -1039,7 +1039,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         }
         return true;
       } else {
-        if (!this.state.activeFilterFamily === 'all') {
+        if (this.state.activeFilterFamily !== 'all') {
           return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
         } else {
           return icon.iconStyle == value;
@@ -1050,9 +1050,16 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   filterByFamily(value) {
     return this.state.iconList.filter(icon => {
       if (this.state.activeFilterStyle !== 'all') {
-        return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle;
+        if (value === 'all') {
+          return icon.iconStyle == this.state.activeFilterStyle;
+        } else {
+          return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle;
+        }
       } else {
-        return icon.iconFamily == value;
+        if (this.state.activeFilterStyle !== 'all') {
+          return icon.iconFamily == value;
+        }
+        return true;
       }
     });
   }
@@ -1140,9 +1147,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
         this.setState({
           iconList: fullIconListArray,
-          filteredList: fullIconListArray ? fullIconListArray.filter(icon => {
-            return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-          }) : null,
+          filteredList: fullIconListArray,
           iconTotal: data.iconAmount,
           iconVersion: data.iconVersion,
           loadingIcons: false,

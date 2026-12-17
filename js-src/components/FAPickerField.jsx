@@ -173,7 +173,7 @@ class FAPickerField extends Component {
                 return true;
             } else {
                 // if we have an activeFilterFamily set account for that
-                if (!this.state.activeFilterFamily === 'all') {
+                if (this.state.activeFilterFamily !== 'all') {
                     return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
                 } else {
                     return (icon.iconStyle == value);
@@ -186,9 +186,17 @@ class FAPickerField extends Component {
     filterByFamily(value) {
         return this.state.iconList.filter((icon) => {
             if (this.state.activeFilterStyle !== 'all') {
-                return (icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle);
+                if (value === 'all') {
+                    return (icon.iconStyle == this.state.activeFilterStyle);
+                } else {
+                    return (icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle);
+                }
             } else {
-                return (icon.iconFamily == value);
+                if (this.state.activeFilterStyle !== 'all') {
+                    return (icon.iconFamily == value);
+                }
+
+                return true;
             }
         });
     }
@@ -331,9 +339,7 @@ class FAPickerField extends Component {
                     // @todo this should move filtered list to a handle
                     this.setState({
                         iconList: fullIconListArray,
-                        filteredList: fullIconListArray ? fullIconListArray.filter((icon) => {
-                            return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-                        }) : null,
+                        filteredList: fullIconListArray,
                         iconTotal: data.iconAmount,
                         iconVersion: data.iconVersion,
                         loadingIcons: false,
