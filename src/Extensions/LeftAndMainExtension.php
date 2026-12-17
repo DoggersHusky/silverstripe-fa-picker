@@ -27,10 +27,10 @@ class LeftAndMainExtension extends Extension
         );
 
         // if we are using the proversion get the pro version css from theme
+        $loader = ThemeResourceLoader::inst();
+        //get a list of themes
+        $themes = Config::inst()->get(SSViewer::class, 'themes');
         if ($this->getIsProVersion()) {
-            $loader = ThemeResourceLoader::inst();
-            //get a list of themes
-            $themes = Config::inst()->get(SSViewer::class, 'themes');
             //load the requirements
             Requirements::css(ModuleResourceLoader::resourceURL($loader->findThemedCSS($this->getProVersionCss()), $themes));
 
@@ -63,7 +63,7 @@ class LeftAndMainExtension extends Extension
         //add the extra requirements if need be
         if ($extraCSSClasses = Config::inst()->get('FontawesomeIcons', 'extra_requirements_css')) {
             foreach ($extraCSSClasses as $css) {
-                Requirements::css($css);
+                Requirements::css(ModuleResourceLoader::resourceURL($loader->findThemedCSS($css), $themes));
             }
         }
     }
