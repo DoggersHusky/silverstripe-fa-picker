@@ -192,18 +192,20 @@ class FAPickerField extends Component {
 
     filterByFamily(value) {
         return this.state.iconList.filter((icon) => {
-            if (this.state.activeFilterStyle !== 'all') {
-                if (value === 'all') {
-                    return (icon.iconStyle == this.state.activeFilterStyle);
-                } else {
-                    return (icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle);
-                }
-            } else {
+            if (value === 'all') {
+                // if we have an activeFilterFamily set account for that
                 if (this.state.activeFilterStyle !== 'all') {
-                    return (icon.iconFamily == value);
+                    return (icon.iconStyle == this.state.activeFilterStyle);
                 }
 
                 return true;
+            } else {
+                // if we have an activeFilterFamily set account for that
+                if (this.state.activeFilterStyle !== 'all') {
+                    return (icon.iconStyle == this.state.activeFilterStyle && icon.iconFamily == value);
+                } else {
+                    return (icon.iconFamily == value);
+                }
             }
         });
     }

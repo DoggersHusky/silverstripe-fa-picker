@@ -1054,17 +1054,17 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   filterByFamily(value) {
     return this.state.iconList.filter(icon => {
-      if (this.state.activeFilterStyle !== 'all') {
-        if (value === 'all') {
-          return icon.iconStyle == this.state.activeFilterStyle;
-        } else {
-          return icon.iconFamily == value && icon.iconStyle == this.state.activeFilterStyle;
-        }
-      } else {
+      if (value === 'all') {
         if (this.state.activeFilterStyle !== 'all') {
-          return icon.iconFamily == value;
+          return icon.iconStyle == this.state.activeFilterStyle;
         }
         return true;
+      } else {
+        if (this.state.activeFilterStyle !== 'all') {
+          return icon.iconStyle == this.state.activeFilterStyle && icon.iconFamily == value;
+        } else {
+          return icon.iconFamily == value;
+        }
       }
     });
   }
