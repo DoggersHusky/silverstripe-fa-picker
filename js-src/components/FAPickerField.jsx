@@ -194,26 +194,19 @@ class FAPickerField extends Component {
 
     /**
      * Search the icons for the desired icons
-     *
      * @param {string} value the value to filter the icons by
      */
     searchIcons(value) {
-        let newList = [];
+        let newList = this.state.filteredList;
 
-        // @todo
-
-        //check to see if we have a value to filter by
-        // if (value === "") {
-        //     //filter list by active filter
-        //     newList = this.filterByStyle(this.state.activeFilterStyle);
-        // } else if (this.state.activeFilterFamily !== 'classic') {
-        //     newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
-        // } else {
-        //     // filter the filterlist by the searchName as we don't want far,fab to be
-        //     // determining factors
-        //     // this is filtering by type
-        //     newList = this.filterByStyle(this.state.activeFilterStyle).filter(icon => icon.searchName.includes(value));
-        // }
+        // if we have nothing filter the list to family and style
+        if (value === "") {
+            newList = this.filterByFamilyAndOrStyle();
+        } else {
+            newList = newList.filter((icon) => {
+                return (icon.shortName.includes(value));
+            });
+        }
 
         //update the filtered list as we want to always have a reference to the full list
         this.setState({
@@ -224,12 +217,13 @@ class FAPickerField extends Component {
 
     /**
      * Adds disabled to the type menu item if it needs to be disbaled
-     *
      * @param {string} value the class to check
      * @returns {string} of classes
      */
     getStyleMenuClasses(value) {
         let classes = [];
+
+        // @todo wtf?
 
         // should this be active?
         if (this.state.activeFilterStyle == value) {

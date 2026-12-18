@@ -1055,7 +1055,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     return list;
   }
   searchIcons(value) {
-    let newList = [];
+    let newList = this.state.filteredList;
+    if (value === "") {
+      newList = this.filterByFamilyAndOrStyle();
+    } else {
+      newList = newList.filter(icon => {
+        return icon.shortName.includes(value);
+      });
+    }
     this.setState({
       filteredList: newList,
       searchValue: value
