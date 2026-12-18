@@ -81,7 +81,7 @@ class FontAwesomeUpdater extends BuildTask
 
             // loop through each license and get family and style
             foreach ($familyStylesByLicense as $familyStyle) {
-                if ($familyStyle['family'] === 'sharp' && self::getIsSharpIconsDisabled()) {
+                if (str_contains($familyStyle['family'], 'sharp') && self::getIsSharpIconsDisabled()) {
                     continue;
                 }
 
