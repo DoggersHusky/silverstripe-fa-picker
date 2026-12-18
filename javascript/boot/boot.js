@@ -928,25 +928,18 @@ __webpack_require__.r(__webpack_exports__);
 
 class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   constructor(props) {
+    var _localStorage$getItem;
     super(props);
-    let recentIconList;
-    if (localStorage.getItem("ss-fa-picker-recent") === null) {
-      recentIconList = [];
-    } else {
-      recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
-    }
     this.state = {
       value: props.value ? props.value : "",
       filteredList: [],
       iconVersion: '',
       iconTotal: '',
-      isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
       activeFilterStyle: "all",
       activeFilterFamily: "all",
       searchValue: null,
-      pro: props.data.pro ? props.data.pro : false,
       iconHolderDisplay: "hide",
-      recentList: recentIconList,
+      recentList: JSON.parse((_localStorage$getItem = localStorage.getItem("ss-fa-picker-recent")) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : '[]'),
       recentListHolderToggle: false,
       taskLink: props.data.taskLink ? props.data.taskLink : false,
       ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,

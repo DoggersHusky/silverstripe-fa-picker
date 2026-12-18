@@ -13,28 +13,16 @@ class FAPickerField extends Component {
     constructor(props) {
         super(props);
 
-        //for recent list
-        let recentIconList;
-
-        //create or get the array for favorites
-        if (localStorage.getItem("ss-fa-picker-recent") === null) {
-            recentIconList = [];
-        }else{
-            recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
-        }
-
         this.state = {
             value: props.value ? props.value : "",
             filteredList: [],
-            iconVersion: '',
-            iconTotal: '',
-            isSharpDisabled: props.data.isSharpDisabled ? props.data.isSharpDisabled : false,
+            iconVersion: '', // @todo does this really need to be in state?
+            iconTotal: '', // @todo does this really need to be in state?
             activeFilterStyle: "all",
             activeFilterFamily: "all",
             searchValue: null,
-            pro: props.data.pro ? props.data.pro : false,
             iconHolderDisplay: "hide",
-            recentList: recentIconList,
+            recentList: JSON.parse(localStorage.getItem("ss-fa-picker-recent") ?? '[]'),
             recentListHolderToggle: false,
             taskLink: props.data.taskLink ? props.data.taskLink : false,
             ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
