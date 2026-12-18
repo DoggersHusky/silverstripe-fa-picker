@@ -93,7 +93,7 @@ class FontAwesomeUpdater extends BuildTask
                 array_push($iconArray['icons'], [
                     'iconStyle' => $familyStyle['style'],
                     'iconFamily' => $familyStyle['family'],
-                    'shortName' => $key,
+                    'shortName' => '' . $key,
                 ]);
             }
         }
