@@ -928,24 +928,24 @@ __webpack_require__.r(__webpack_exports__);
 
 class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   constructor(props) {
-    var _localStorage$getItem;
+    var _localStorage$getItem, _props$data$taskLink, _props$data$iconAjax;
     super(props);
     this.state = {
       value: props.value ? props.value : "",
       filteredList: [],
       iconVersion: '',
       iconTotal: '',
+      iconFamilies: [],
+      iconStyles: [],
       activeFilterStyle: "all",
       activeFilterFamily: "all",
-      searchValue: null,
-      iconHolderDisplay: "hide",
       recentList: JSON.parse((_localStorage$getItem = localStorage.getItem("ss-fa-picker-recent")) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : '[]'),
-      recentListHolderToggle: false,
-      taskLink: props.data.taskLink ? props.data.taskLink : false,
-      ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
+      taskLink: (_props$data$taskLink = props.data.taskLink) !== null && _props$data$taskLink !== void 0 ? _props$data$taskLink : false,
+      ajaxLink: (_props$data$iconAjax = props.data.iconAjax) !== null && _props$data$iconAjax !== void 0 ? _props$data$iconAjax : false,
       loadingIcons: true,
-      iconFamilies: [],
-      iconStyles: []
+      iconHolderDisplay: "hide",
+      recentListHolderToggle: false,
+      searchValue: null
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleFilterFamilyAndOrStyleClick = this.handleFilterFamilyAndOrStyleClick.bind(this);

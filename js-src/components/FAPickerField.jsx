@@ -18,17 +18,19 @@ class FAPickerField extends Component {
             filteredList: [],
             iconVersion: '', // @todo does this really need to be in state?
             iconTotal: '', // @todo does this really need to be in state?
+            iconFamilies: [], // @todo does this really need to be in state?
+            iconStyles: [], // @todo does this really need to be in state?
             activeFilterStyle: "all",
             activeFilterFamily: "all",
-            searchValue: null,
-            iconHolderDisplay: "hide",
             recentList: JSON.parse(localStorage.getItem("ss-fa-picker-recent") ?? '[]'),
-            recentListHolderToggle: false,
-            taskLink: props.data.taskLink ? props.data.taskLink : false,
-            ajaxLink: props.data.iconAjax ? props.data.iconAjax : false,
+            taskLink: (props.data.taskLink ?? false),
+            ajaxLink: (props.data.iconAjax ?? false),
+            // toggles
             loadingIcons: true,
-            iconFamilies: [],
-            iconStyles: [],
+            iconHolderDisplay: "hide",
+            recentListHolderToggle: false,
+            // search
+            searchValue: null,
         };
 
         this.handleChange = this.handleChange.bind(this);
