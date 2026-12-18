@@ -300,7 +300,6 @@ class FAPickerField extends Component {
             className: classNames('fapicker-field')
           };
 
-        // @todo needs adjusted
         let noIconWarning;
         if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) || (filteredList.length == 0 && (iconVersion || iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
@@ -311,14 +310,14 @@ class FAPickerField extends Component {
         return (
             <FieldGroup {...newProps}>
                 <ReactTooltip />
-                <div className={classNames(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : "")}>
+                <div className={classNames(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", (loadingIcons ? "loading" : ''))}>
                     <div class="fapicker-icons__search-holder">
                         <span class="fapicker-icons__holder__icon">
                             <FAPickerRemove currentValue={value} onChange={this.handleChange} />
                             <i class={value} data-tip={value}></i>
                         </span>
-                        <input type="text" value={searchValue} className={classNames(iconHolderDisplay, "text")} placeholder="Filter..." onChange={(e) => this.searchIcons(e.target.value)}/>
-                        <span className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip="Recently used icons" onClick={() => this.handleClickRecentList()}><i class="fas fa-redo"></i></span>
+                        <input type="text" value={searchValue} className={classNames(iconHolderDisplay, "text")} placeholder={ss.i18n._t('FontAwesomeIconPicker.FILTER_TEXT', '_Filter...')} onChange={(e) => this.searchIcons(e.target.value)}/>
+                        <span className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip={ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons')} onClick={() => this.handleClickRecentList()}><i class="fas fa-redo"></i></span>
                         <div className={classNames(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")}>
                             {recentList.map((icon) =>
                                 <FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>
@@ -328,9 +327,9 @@ class FAPickerField extends Component {
 
                     {/* Family toggles */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>all</span>
+                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}</span>
                         {iconFamilies.map((icon, id) => {
-                            return(<span onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)} className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}>{icon}</span>);
+                            return(<span onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)} className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}</span>);
                         })}
                     </div>)}
 
@@ -339,10 +338,11 @@ class FAPickerField extends Component {
                         <li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, 'all')} class={(activeFilterStyle == 'all' ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
                             // @todo translations
-                            return(<li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)} class={(activeFilterStyle == icon ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
+                            return(<li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)} class={(activeFilterStyle == icon ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}</li>);
                         })}
                     </ul>
 
+                    {/* Holder for icons */}
                     <div className={classNames(iconHolderDisplay, "fapicker-icons__holder")}>
                         <div>
                             <PaginatedList
@@ -365,8 +365,8 @@ class FAPickerField extends Component {
                     </div>
 
                     <div class="fapicker-icons__bottom">
-                        <span className={classNames(iconHolderDisplay, "small version")}>Version <strong>{iconVersion}</strong></span>
-                        <span className={classNames(iconHolderDisplay, "small icons")}><strong>{iconAmount}</strong> Icons</span>
+                        <span className={classNames(iconHolderDisplay, "small version")}>{ss.i18n._t('FontAwesomeIconPicker.VERSION', '_Version')} <strong>{iconVersion}</strong></span>
+                        <span className={classNames(iconHolderDisplay, "small icons")}><strong>{iconAmount}</strong> {ss.i18n._t('FontAwesomeIconPicker.ICONS', '_Icons')}</span>
                         <FAPickerExpand toggleIconHolder={this.toggleIconHolder} currentValue={iconHolderDisplay} />
                     </div>
                 </div>

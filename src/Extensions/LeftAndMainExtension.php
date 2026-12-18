@@ -15,10 +15,18 @@ class LeftAndMainExtension extends Extension
     /**
      * @inheritDoc
      */
+    public function onAfterInit()
+    {
+        // load the requirements
+        Requirements::add_i18n_javascript('buckleshusky/fontawesomeiconpicker:javascript/lang');
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function onBeforeInit()
     {
         // load the requirements
-        Requirements::add_i18n_javascript('buckleshusky/fontawesomeiconpicker: javascript/lang');
         Requirements::customScript(<<<JS
             let fullIconList = '';
             let iconAmount = '';

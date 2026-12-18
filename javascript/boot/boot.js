@@ -876,7 +876,7 @@ class FAPickerExpand extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       class: "expand-button",
       onClick: () => this.handleClick(),
-      "data-tip": "Expand or collapse this field."
+      "data-tip": ss.i18n._t('FontAwesomeIconPicker.EXPAND_OR_COLLAPSE', '_Expand or collapse this field')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_1__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
       class: icon
     }));
@@ -1147,7 +1147,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }, "task"), " to generate the data for the field."));
     }
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : "")
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : '')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       class: "fapicker-icons__search-holder"
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
@@ -1162,11 +1162,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       type: "text",
       value: searchValue,
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "text"),
-      placeholder: "Filter...",
+      placeholder: ss.i18n._t('FontAwesomeIconPicker.FILTER_TEXT', '_Filter...'),
       onChange: e => this.searchIcons(e.target.value)
     }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__recent-icon-button"),
-      "data-tip": "Recently used icons",
+      "data-tip": ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons'),
       onClick: () => this.handleClickRecentList()
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
       class: "fas fa-redo"
@@ -1181,11 +1181,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       onClick: () => this.handleFilterFamilyAndOrStyleClick('all'),
       className: 'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')
-    }, "all"), iconFamilies.map((icon, id) => {
+    }, ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')), iconFamilies.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         onClick: () => this.handleFilterFamilyAndOrStyleClick(icon),
         className: 'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')
-      }, icon);
+      }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
@@ -1195,7 +1195,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
         onClick: () => this.handleFilterFamilyAndOrStyleClick(null, icon),
         class: activeFilterStyle == icon ? 'active' : ''
-      }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon));
+      }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_paginated_list__WEBPACK_IMPORTED_MODULE_5__.PaginatedList, {
@@ -1219,9 +1219,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       class: "fapicker-icons__bottom"
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small version")
-    }, "Version ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconVersion)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+    }, ss.i18n._t('FontAwesomeIconPicker.VERSION', '_Version'), " ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconVersion)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small icons")
-    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconAmount), " Icons"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconAmount), " ", ss.i18n._t('FontAwesomeIconPicker.ICONS', '_Icons')), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
       toggleIconHolder: this.toggleIconHolder,
       currentValue: iconHolderDisplay
     }))), noIconWarning);
@@ -1353,7 +1353,7 @@ class FAPickerRemove extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(toggleShow, "fapicker-icons__holder--remove"),
       onClick: () => this.handleClick(),
-      "data-tip": "Remove Icon"
+      "data-tip": ss.i18n._t('FontAwesomeIconPicker.REMOVE_ICON', '_Remove icon')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
       class: "fas fa-minus-circle"
     }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_2__["default"], null));

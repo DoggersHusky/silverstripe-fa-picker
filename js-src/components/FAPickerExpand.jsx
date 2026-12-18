@@ -16,13 +16,13 @@ class FAPickerExpand extends Component {
             this.props.toggleIconHolder();
         }
     }
-    
+
     render() {
         const {currentValue} = this.props;
         let icon = currentValue !== "hide" ? "fas fa-angle-double-up" : "fas fa-angle-double-down";
 
         return (
-            <span class="expand-button" onClick={() => this.handleClick()} data-tip="Expand or collapse this field."><ReactTooltip /><i class={icon}></i></span>
+            <span class="expand-button" onClick={() => this.handleClick()} data-tip={ss.i18n._t('FontAwesomeIconPicker.EXPAND_OR_COLLAPSE', '_Expand or collapse this field')}><ReactTooltip /><i class={icon}></i></span>
         )
     }
 }
