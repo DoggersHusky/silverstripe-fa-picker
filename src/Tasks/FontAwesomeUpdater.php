@@ -81,8 +81,27 @@ class FontAwesomeUpdater extends BuildTask
 
             // loop through each license and get family and style
             foreach ($familyStylesByLicense as $familyStyle) {
+                // if sharp is disabled exclude it
+                // @todo legacy should be removed in a major version
                 if (str_contains($familyStyle['family'], 'sharp') && self::getIsSharpIconsDisabled()) {
                     continue;
+                }
+
+                // allow the end user to disable any family that they want
+                // @todo document this
+                if ($disabledIconFamilies = Config::inst()->get('FontawesomeIcons', 'disabled_icon_families')) {
+                    $skip = false;
+                    foreach ($disabledIconFamilies as $disabledIconFamily) {
+                        if ($familyStyle['family'] === $disabledIconFamily) {
+                            $skip = true;
+                            break;
+                        }
+                    }
+
+                    if ($skip) {
+                        unset($skip, $disabledIconFamilies);
+                        continue;
+                    }
                 }
 
                 // store families

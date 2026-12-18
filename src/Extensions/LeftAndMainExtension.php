@@ -70,7 +70,7 @@ class LeftAndMainExtension extends Extension
             Requirements::css('https://use.fontawesome.com/releases/v' . $this->getIsFreeVersion() . '/css/all.css');
         }
 
-        //add the extra requirements if need be
+        // add the extra requirements if need be
         if ($extraCSSClasses = Config::inst()->get('FontawesomeIcons', 'extra_requirements_css')) {
             foreach ($extraCSSClasses as $css) {
                 // @todo duotone has to be included this way we should note it
@@ -81,7 +81,6 @@ class LeftAndMainExtension extends Extension
 
     /**
      * Get the version to pull from the CDN
-     *
      * @return string
      */
     public function getIsFreeVersion()
