@@ -34,11 +34,9 @@ class FAPickerField extends TextField implements Flushable
         if (Director::is_ajax() && Security::getCurrentUser()) {
             $icons = $this->getIcons();
 
-            $response = (new HTTPResponse(
+            return (new HTTPResponse(
                 json_encode($icons),
             ))->addHeader('Content-Type', 'application/json');
-
-            return $response;
         }
 
         // nope
@@ -132,12 +130,13 @@ class FAPickerField extends TextField implements Flushable
                 'taskLink' => Controller::join_links([
                     Director::absoluteBaseURL(),
                     'dev/tasks/',
-                    str_replace('\\', '-', FontAwesomeUpdater::class)
+                    str_replace('\\', '-', FontAwesomeUpdater::class),
+                    '?ajax=1',
                 ]),
                 'iconAjax' => Controller::join_links([
                     Director::absoluteBaseURL(),
                     $this->Link('icons'),
-                    '?ajax=1'
+                    '?ajax=1',
                 ]),
             ]
         ];

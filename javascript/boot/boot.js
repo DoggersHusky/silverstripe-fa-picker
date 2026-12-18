@@ -946,6 +946,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.searchIcons = this.searchIcons.bind(this);
     this.toggleIconHolder = this.toggleIconHolder.bind(this);
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
+    this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
   }
   componentDidUpdate(prevProps, prevState) {
     if (prevState.filteredList !== this.state.filteredList) {
@@ -1115,6 +1116,29 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }
     }
   }
+  handleClickUpdateTaskLink() {
+    const {
+      taskLink
+    } = this.props.data;
+    console.log('test');
+    this.setState({
+      loadingIcons: true
+    });
+    fetch(taskLink).then(response => {
+      if (!response.ok) {
+        throw new Error("HTTP error: ".concat(response.status));
+      }
+    }).then(data => {
+      console.log('done loading task');
+      this.setState({
+        loadingIcons: false
+      });
+    }).catch(error => {
+      this.setState({
+        loadingIcons: false
+      });
+    });
+  }
   render() {
     const {
       value,
@@ -1138,11 +1162,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
     };
     let noIconWarning;
-    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons || filteredList.length == 0 && (iconVersion || iconAmount) && !loadingIcons) {
+    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && iconHolderDisplay == 'show' || filteredList.length == 0 && (iconVersion || iconAmount) && iconHolderDisplay == 'show') {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
-        href: taskLink,
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
+        onClick: () => this.handleClickUpdateTaskLink(),
         target: "_blank"
       }, "task"), " to generate the data for the field."));
     }

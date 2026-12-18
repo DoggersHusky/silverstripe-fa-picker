@@ -39,6 +39,8 @@ class FAPickerField extends Component {
         this.toggleIconHolder = this.toggleIconHolder.bind(this);
         // handle clicking on recent icon list button
         this.handleClickRecentList = this.handleClickRecentList.bind(this);
+
+        this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
     }
 
 
@@ -281,6 +283,36 @@ class FAPickerField extends Component {
         }
     }
 
+    handleClickUpdateTaskLink() {
+        const {taskLink} = this.props.data;
+        console.log('test');
+
+        // load from var
+        this.setState({
+            loadingIcons: true,
+        });
+
+        // @todo the task needs to be converted to return json if the request is json
+        fetch(taskLink)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error: ${response.status}`);
+                }
+            })
+            .then(data => {
+                console.log('done loading task');
+                // @todo should refresh the icons
+                this.setState({
+                    loadingIcons: false,
+                });
+            })
+            .catch(error => {
+                this.setState({
+                    loadingIcons: false,
+                });
+            });
+    }
+
     render() {
         const {
             value,
@@ -301,9 +333,10 @@ class FAPickerField extends Component {
           };
 
         let noIconWarning;
-        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) || (filteredList.length == 0 && (iconVersion || iconAmount) && !loadingIcons)) {
+        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && iconHolderDisplay == 'show') || (filteredList.length == 0 && (iconVersion || iconAmount) && iconHolderDisplay == 'show')) {
             noIconWarning = <p className='alert alert-warning'>
-                <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
+                {/* @todo button should be disabled if it is loading */}
+                <span>Please run the following <button onClick={() => this.handleClickUpdateTaskLink()} target="_blank">task</button> to generate the data for the field.</span>
             </p>;
         }
 
