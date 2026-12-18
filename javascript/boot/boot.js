@@ -928,7 +928,7 @@ __webpack_require__.r(__webpack_exports__);
 
 class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   constructor(props) {
-    var _localStorage$getItem, _props$data$taskLink, _props$data$iconAjax;
+    var _localStorage$getItem;
     super(props);
     this.state = {
       value: props.value ? props.value : "",
@@ -940,8 +940,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       activeFilterStyle: "all",
       activeFilterFamily: "all",
       recentList: JSON.parse((_localStorage$getItem = localStorage.getItem("ss-fa-picker-recent")) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : '[]'),
-      taskLink: (_props$data$taskLink = props.data.taskLink) !== null && _props$data$taskLink !== void 0 ? _props$data$taskLink : false,
-      ajaxLink: (_props$data$iconAjax = props.data.iconAjax) !== null && _props$data$iconAjax !== void 0 ? _props$data$iconAjax : false,
       loadingIcons: true,
       iconHolderDisplay: "hide",
       recentListHolderToggle: false,
@@ -1054,8 +1052,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   toggleIconHolder() {
     const {
-      ajaxLink
-    } = this.state;
+      iconAjax
+    } = this.props.data;
     const activeIcon = this.state.value;
     let activeFamily = '';
     let activeStyle = '';
@@ -1063,7 +1061,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay: this.state.iconHolderDisplay === "hide" ? "show" : "hide"
     });
     if (fullIconList.length == 0) {
-      fetch(ajaxLink).then(response => {
+      fetch(iconAjax).then(response => {
         if (!response.ok) {
           throw new Error("HTTP error: ".concat(response.status));
         }
@@ -1139,13 +1137,15 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay,
       recentList,
       recentListHolderToggle,
-      taskLink,
       loadingIcons,
       iconFamilies,
       iconStyles,
       activeFilterStyle,
       activeFilterFamily
     } = this.state;
+    const {
+      taskLink
+    } = this.props.data;
     const {
       FieldGroup
     } = this.props;

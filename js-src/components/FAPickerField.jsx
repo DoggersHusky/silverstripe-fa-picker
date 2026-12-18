@@ -23,8 +23,6 @@ class FAPickerField extends Component {
             activeFilterStyle: "all",
             activeFilterFamily: "all",
             recentList: JSON.parse(localStorage.getItem("ss-fa-picker-recent") ?? '[]'),
-            taskLink: (props.data.taskLink ?? false),
-            ajaxLink: (props.data.iconAjax ?? false),
             // toggles
             loadingIcons: true,
             iconHolderDisplay: "hide",
@@ -190,7 +188,7 @@ class FAPickerField extends Component {
      * Toggle the icon holder
     */
    toggleIconHolder() {
-       const {ajaxLink} = this.state;
+       const {iconAjax} = this.props.data;
        const activeIcon = this.state.value;
        let activeFamily = '';
        let activeStyle = '';
@@ -202,7 +200,7 @@ class FAPickerField extends Component {
 
         if (fullIconList.length == 0) {
             // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
-            fetch(ajaxLink)
+            fetch(iconAjax)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error: ${response.status}`);
@@ -291,7 +289,8 @@ class FAPickerField extends Component {
     }
 
     render() {
-        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons,iconFamilies,iconStyles,activeFilterStyle,activeFilterFamily} = this.state;
+        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,loadingIcons,iconFamilies,iconStyles,activeFilterStyle,activeFilterFamily} = this.state;
+        const {taskLink} = this.props.data;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
