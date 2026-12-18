@@ -132,29 +132,20 @@ class FontAwesomeUpdater extends BuildTask
 
     /**
      * Determine if the iconpicker should use the pro version of fontawesome
-     *
      * @return boolean
      */
     private static function getIsProVersion()
     {
-        if (Config::inst()->get('FontawesomeIcons', 'unlock_pro_mode')) {
-            return true;
-        }
-
-        return false;
+        return boolval(Config::inst()->get('FontawesomeIcons', 'unlock_pro_mode'));
     }
 
     /**
      * Determine if sharp icons are disabled
-     *
      * @return boolean
      */
     private static function getIsSharpIconsDisabled()
     {
-        if (Config::inst()->get('FontawesomeIcons', 'disable_sharp_icons')) {
-            return true;
-        }
-        return false;
+        return boolval(Config::inst()->get('FontawesomeIcons', 'disable_sharp_icons'));
     }
 
     /**
