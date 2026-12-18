@@ -201,14 +201,13 @@ class FAPickerField extends Component {
     */
    toggleIconHolder() {
        const {ajaxLink} = this.state;
-       const classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide"; // @todo do i need this?
        const activeIcon = this.state.value;
        let activeFamily = '';
        let activeStyle = '';
 
         // set the state
         this.setState({
-            iconHolderDisplay: classname,
+            iconHolderDisplay: (this.state.iconHolderDisplay === "hide" ? "show" : "hide"),
         });
 
         if (fullIconList.length == 0) {
@@ -258,13 +257,9 @@ class FAPickerField extends Component {
                     }
 
                     // if we have an active family already atempt to switch tabs
-                    // if (activeFamily) {
-                    //     this.handleFilterFamilyClick(activeFamily)
-                    // }
-
-                    // if (activeStyle) {
-                    //     this.handleFilterStyleClick(activeStyle)
-                    // }
+                    if (activeFamily) {
+                        this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
+                    }
                 })
                 .catch(error => {
                     this.setState({
@@ -274,9 +269,7 @@ class FAPickerField extends Component {
         } else {
             // load from var
             this.setState({
-                filteredList: fullIconList ? fullIconList.filter((icon) => {
-                    return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-                }) : null,
+                filteredList: fullIconList,
                 iconTotal: iconAmount,
                 iconVersion: iconVersion,
                 loadingIcons: false,
@@ -301,13 +294,9 @@ class FAPickerField extends Component {
             }
 
             // if we have an active family already atempt to switch tabs
-            // if (activeFamily) {
-            //     this.handleFilterFamilyClick(activeFamily)
-            // }
-
-            // if (activeStyle) {
-            //     this.handleFilterStyleClick(activeStyle)
-            // }
+            if (activeFamily) {
+                this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
+            }
         }
     }
 

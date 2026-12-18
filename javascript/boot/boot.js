@@ -1063,12 +1063,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     const {
       ajaxLink
     } = this.state;
-    const classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
     const activeIcon = this.state.value;
     let activeFamily = '';
     let activeStyle = '';
     this.setState({
-      iconHolderDisplay: classname
+      iconHolderDisplay: this.state.iconHolderDisplay === "hide" ? "show" : "hide"
     });
     if (fullIconList.length == 0) {
       fetch(ajaxLink).then(response => {
@@ -1103,6 +1102,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             }
           });
         }
+        if (activeFamily) {
+          this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
+        }
       }).catch(error => {
         this.setState({
           loadingIcons: false
@@ -1110,9 +1112,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       });
     } else {
       this.setState({
-        filteredList: fullIconList ? fullIconList.filter(icon => {
-          return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
-        }) : null,
+        filteredList: fullIconList,
         iconTotal: iconAmount,
         iconVersion: iconVersion,
         loadingIcons: false,
@@ -1130,6 +1130,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             activeStyle = element;
           }
         });
+      }
+      if (activeFamily) {
+        this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
       }
     }
   }
