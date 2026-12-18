@@ -290,7 +290,6 @@ class FAPickerField extends Component {
             iconHolderDisplay: classname,
         });
 
-
         if (fullIconList.length == 0) {
             // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
             fetch(ajaxLink)
@@ -337,7 +336,6 @@ class FAPickerField extends Component {
                     }
                 })
                 .catch(error => {
-                    console.error("Request failed:", error);
                     this.setState({
                         loadingIcons: false,
                     });

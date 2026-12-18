@@ -1146,7 +1146,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           this.handleFilterFamilyClick(activeFamily);
         }
       }).catch(error => {
-        console.error("Request failed:", error);
         this.setState({
           loadingIcons: false
         });
