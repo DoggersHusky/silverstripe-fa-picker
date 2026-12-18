@@ -14,10 +14,14 @@ class FAPickerField extends Component {
         super(props);
 
         this.state = {
+            // the selected icon
             value: (props.value ?? ""),
+            // filtered list of icons
             filteredList: [],
+            // active filters
             activeFilterStyle: "all",
             activeFilterFamily: "all",
+            // recent list
             recentList: JSON.parse(localStorage.getItem("ss-fa-picker-recent") ?? '[]'),
             // toggles
             loadingIcons: true,
