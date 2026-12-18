@@ -302,7 +302,7 @@ class FAPickerField extends Component {
 
         // @todo needs adjusted
         let noIconWarning;
-        if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
+        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) || (filteredList.length == 0 && (iconVersion || iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
                 <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
             </p>;
