@@ -1017,7 +1017,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       filteredList: []
     }, () => {
       this.setState({
-        filteredList: this.filterByStyle(value),
+        filteredList: this.filterByFamilyAndOrStyle(null, value),
         activeFilterStyle: value,
         searchValue: "",
         recentListHolderToggle: false
@@ -1029,54 +1029,33 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       filteredList: []
     }, () => {
       this.setState({
-        filteredList: this.filterByFamily(value),
+        filteredList: this.filterByFamilyAndOrStyle(value),
         activeFilterFamily: value,
         searchValue: "",
         recentListHolderToggle: false
       });
     });
   }
-  filterByStyle(value) {
-    return this.state.iconList.filter(icon => {
-      if (value === 'all') {
-        if (this.state.activeFilterFamily !== 'all') {
-          return icon.iconFamily == this.state.activeFilterFamily;
-        }
-        return true;
-      } else {
-        if (this.state.activeFilterFamily !== 'all') {
-          return icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily;
-        } else {
-          return icon.iconStyle == value;
-        }
-      }
-    });
-  }
-  filterByFamily(value) {
-    return this.state.iconList.filter(icon => {
-      if (value === 'all') {
-        if (this.state.activeFilterStyle !== 'all') {
-          return icon.iconStyle == this.state.activeFilterStyle;
-        }
-        return true;
-      } else {
-        if (this.state.activeFilterStyle !== 'all') {
-          return icon.iconStyle == this.state.activeFilterStyle && icon.iconFamily == value;
-        } else {
-          return icon.iconFamily == value;
-        }
-      }
-    });
+  filterByFamilyAndOrStyle() {
+    let family = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    let style = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+    let list = this.state.iconList;
+    family = family ? family : this.state.activeFilterFamily;
+    style = style ? style : this.state.activeFilterStyle;
+    if (family && family !== 'all') {
+      list = list.filter(icon => {
+        return icon.iconFamily == family;
+      });
+    }
+    if (style && style !== 'all') {
+      list = list.filter(icon => {
+        return icon.iconStyle == style;
+      });
+    }
+    return list;
   }
   searchIcons(value) {
-    let newList = "";
-    if (value === "") {
-      newList = this.filterByStyle(this.state.activeFilterStyle);
-    } else if (this.state.activeFilterFamily !== 'classic') {
-      newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
-    } else {
-      newList = this.filterByStyle(this.state.activeFilterStyle).filter(icon => icon.searchName.includes(value));
-    }
+    let newList = [];
     this.setState({
       filteredList: newList,
       searchValue: value

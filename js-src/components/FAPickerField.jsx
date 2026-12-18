@@ -138,7 +138,7 @@ class FAPickerField extends Component {
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: this.filterByStyle(value),
+                filteredList: this.filterByFamilyAndOrStyle(null, value),
                 activeFilterStyle: value,
                 searchValue: "",
                 recentListHolderToggle: false,
@@ -154,7 +154,7 @@ class FAPickerField extends Component {
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: this.filterByFamily(value),
+                filteredList: this.filterByFamilyAndOrStyle(value),
                 activeFilterFamily: value,
                 searchValue: "",
                 recentListHolderToggle: false,
@@ -163,51 +163,33 @@ class FAPickerField extends Component {
     }
 
     /**
-     * Filter down the list based on the selected type
-     *
-     * @param {string} value the type to filter too
-     * @returns {array} of new icons filter down by type
+     * Filters the the icons by family and or style
+     * @param {string} family
+     * @param {string} style
+     * @returns {array} filtered array of icons
      */
-    filterByStyle(value) {
-        // @todo if brands is selected reset everything
-        return this.state.iconList.filter((icon) => {
-            if (value === 'all') {
-                // if we have an activeFilterFamily set account for that
-                if (this.state.activeFilterFamily !== 'all') {
-                    return (icon.iconFamily == this.state.activeFilterFamily);
-                }
+    filterByFamilyAndOrStyle(family = null, style = null) {
+        let list = this.state.iconList;
 
-                return true;
-            } else {
-                // if we have an activeFilterFamily set account for that
-                if (this.state.activeFilterFamily !== 'all') {
-                    return (icon.iconStyle == value && icon.iconFamily == this.state.activeFilterFamily);
-                } else {
-                    return (icon.iconStyle == value);
-                }
-            }
-        });
+        // what should we use to filter
+        family = (family ? family : this.state.activeFilterFamily);
+        style = (style ? style : this.state.activeFilterStyle);
 
-    }
+        // filter the family
+        if (family && family !== 'all') {
+            list = list.filter((icon) => {
+                return (icon.iconFamily == family);
+            });
+        }
 
-    filterByFamily(value) {
-        return this.state.iconList.filter((icon) => {
-            if (value === 'all') {
-                // if we have an activeFilterFamily set account for that
-                if (this.state.activeFilterStyle !== 'all') {
-                    return (icon.iconStyle == this.state.activeFilterStyle);
-                }
+        // filter the style
+        if (style && style !== 'all') {
+            list = list.filter((icon) => {
+                return (icon.iconStyle == style);
+            });
+        }
 
-                return true;
-            } else {
-                // if we have an activeFilterFamily set account for that
-                if (this.state.activeFilterStyle !== 'all') {
-                    return (icon.iconStyle == this.state.activeFilterStyle && icon.iconFamily == value);
-                } else {
-                    return (icon.iconFamily == value);
-                }
-            }
-        });
+        return list;
     }
 
     /**
@@ -216,20 +198,22 @@ class FAPickerField extends Component {
      * @param {string} value the value to filter the icons by
      */
     searchIcons(value) {
-        let newList = "";
+        let newList = [];
+
+        // @todo
 
         //check to see if we have a value to filter by
-        if (value === "") {
-            //filter list by active filter
-            newList = this.filterByStyle(this.state.activeFilterStyle);
-        } else if (this.state.activeFilterFamily !== 'classic') {
-            newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
-        } else {
-            // filter the filterlist by the searchName as we don't want far,fab to be
-            // determining factors
-            // this is filtering by type
-            newList = this.filterByStyle(this.state.activeFilterStyle).filter(icon => icon.searchName.includes(value));
-        }
+        // if (value === "") {
+        //     //filter list by active filter
+        //     newList = this.filterByStyle(this.state.activeFilterStyle);
+        // } else if (this.state.activeFilterFamily !== 'classic') {
+        //     newList = this.filterByFamily(this.state.activeFilterFamily).filter(icon => icon.searchName.includes(value));
+        // } else {
+        //     // filter the filterlist by the searchName as we don't want far,fab to be
+        //     // determining factors
+        //     // this is filtering by type
+        //     newList = this.filterByStyle(this.state.activeFilterStyle).filter(icon => icon.searchName.includes(value));
+        // }
 
         //update the filtered list as we want to always have a reference to the full list
         this.setState({
