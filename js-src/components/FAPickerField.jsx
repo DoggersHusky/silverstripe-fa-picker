@@ -44,16 +44,13 @@ class FAPickerField extends Component {
         };
 
         this.handleChange = this.handleChange.bind(this);
-        //handle clicking on a filter all, bold, etc
-        this.handleFilterStyleClick = this.handleFilterStyleClick.bind(this);
-        //handle search icons
+        this.handleFilterFamilyAndOrStyleClick = this.handleFilterFamilyAndOrStyleClick.bind(this);
+        // handle search icons
         this.searchIcons = this.searchIcons.bind(this);
-        //handle toggling icon holder
+        // handle toggling icon holder
         this.toggleIconHolder = this.toggleIconHolder.bind(this);
-        //handle clicking on recent icon list button
+        // handle clicking on recent icon list button
         this.handleClickRecentList = this.handleClickRecentList.bind(this);
-        // handle clicking on the family type
-        this.handleFilterFamilyClick = this.handleFilterFamilyClick.bind(this);
     }
 
 
@@ -125,27 +122,11 @@ class FAPickerField extends Component {
         });
     }
 
-    /**
-     * handles filtering down the list
-     * when all, bold, etc is clicked
-     */
-    handleFilterStyleClick(value) {
-        this.setState({
-            filteredList: [],
-        },
-        () => {
-            // update the filtered list as we want to always have a reference to the full list
-            // also clear the search field
-            this.setState({
-                filteredList: this.filterByFamilyAndOrStyle(null, value),
-                activeFilterStyle: value,
-                searchValue: "",
-                recentListHolderToggle: false,
-            })
-        });
-    }
+    handleFilterFamilyAndOrStyleClick(family = null, style = null) {
+        // what should we use to filter
+        family = (family ? family : this.state.activeFilterFamily);
+        style = (style ? style : this.state.activeFilterStyle);
 
-    handleFilterFamilyClick(value) {
         this.setState({
             filteredList: [],
         },
@@ -153,8 +134,9 @@ class FAPickerField extends Component {
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: this.filterByFamilyAndOrStyle(value),
-                activeFilterFamily: value,
+                filteredList: this.filterByFamilyAndOrStyle(family, style),
+                activeFilterFamily: family,
+                activeFilterStyle: style,
                 searchValue: "",
                 recentListHolderToggle: false,
             });
@@ -215,33 +197,6 @@ class FAPickerField extends Component {
     }
 
     /**
-     * Adds disabled to the type menu item if it needs to be disbaled
-     * @param {string} value the class to check
-     * @returns {string} of classes
-     */
-    getStyleMenuClasses(value) {
-        let classes = [];
-
-        // should this be active?
-        if (this.state.activeFilterStyle == value) {
-            classes.push('active');
-        }
-
-        return classes.join(' ');
-    }
-
-    getFamilyMenuClasses(value) {
-        let classes = '';
-
-        // should this be active?
-        if (this.state.activeFilterFamily == value) {
-            classes = 'active-family';
-        }
-
-        return classes;
-    }
-
-    /**
      * Toggle the icon holder
     */
    toggleIconHolder() {
@@ -287,7 +242,7 @@ class FAPickerField extends Component {
                     iconStyles = Object.values(data.styles);
 
                     // determine the active family
-                    // @todo reduce duplicate code
+                    // @todo reduce duplicate code rewrtie
                     if (activeIcon) {
                         iconFamilies.forEach(element => {
                             if (activeIcon.includes(element)) {
@@ -303,13 +258,13 @@ class FAPickerField extends Component {
                     }
 
                     // if we have an active family already atempt to switch tabs
-                    if (activeFamily) {
-                        this.handleFilterFamilyClick(activeFamily)
-                    }
+                    // if (activeFamily) {
+                    //     this.handleFilterFamilyClick(activeFamily)
+                    // }
 
-                    if (activeStyle) {
-                        this.handleFilterStyleClick(activeStyle)
-                    }
+                    // if (activeStyle) {
+                    //     this.handleFilterStyleClick(activeStyle)
+                    // }
                 })
                 .catch(error => {
                     this.setState({
@@ -346,18 +301,18 @@ class FAPickerField extends Component {
             }
 
             // if we have an active family already atempt to switch tabs
-            if (activeFamily) {
-                this.handleFilterFamilyClick(activeFamily)
-            }
+            // if (activeFamily) {
+            //     this.handleFilterFamilyClick(activeFamily)
+            // }
 
-            if (activeStyle) {
-                this.handleFilterStyleClick(activeStyle)
-            }
+            // if (activeStyle) {
+            //     this.handleFilterStyleClick(activeStyle)
+            // }
         }
     }
 
     render() {
-        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons,iconFamilies,iconStyles} = this.state;
+        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,taskLink,loadingIcons,iconFamilies,iconStyles,activeFilterStyle,activeFilterFamily} = this.state;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
@@ -394,17 +349,18 @@ class FAPickerField extends Component {
 
                     {/* Family toggles */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                        <span onClick={() => this.handleFilterFamilyClick('all')} className={'family-select__button ' + this.getFamilyMenuClasses('all')}>all</span>
+                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>all</span>
                         {iconFamilies.map((icon, id) => {
-                            return(<span onClick={() => this.handleFilterFamilyClick(icon)} className={'family-select__button ' + this.getFamilyMenuClasses(icon)}>{icon}</span>);
+                            return(<span onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)} className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}>{icon}</span>);
                         })}
                     </div>)}
 
+                    {/* Style toggles */}
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        <li onClick={() => this.handleFilterStyleClick('all')} class={this.getStyleMenuClasses('all')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
+                        <li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, 'all')} class={(activeFilterStyle == 'all' ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
                             // @todo translations
-                            return(<li onClick={() => this.handleFilterStyleClick(icon)} class={this.getStyleMenuClasses(icon)}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
+                            return(<li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)} class={(activeFilterStyle == icon ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon)}</li>);
                         })}
                     </ul>
 

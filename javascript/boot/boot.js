@@ -955,11 +955,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconStyles: []
     };
     this.handleChange = this.handleChange.bind(this);
-    this.handleFilterStyleClick = this.handleFilterStyleClick.bind(this);
+    this.handleFilterFamilyAndOrStyleClick = this.handleFilterFamilyAndOrStyleClick.bind(this);
     this.searchIcons = this.searchIcons.bind(this);
     this.toggleIconHolder = this.toggleIconHolder.bind(this);
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
-    this.handleFilterFamilyClick = this.handleFilterFamilyClick.bind(this);
   }
   componentDidUpdate(prevProps, prevState) {
     if (prevState.filteredList !== this.state.filteredList) {
@@ -1011,25 +1010,18 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentListHolderToggle: recentListHolderToggle == false ? true : false
     });
   }
-  handleFilterStyleClick(value) {
+  handleFilterFamilyAndOrStyleClick() {
+    let family = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    let style = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+    family = family ? family : this.state.activeFilterFamily;
+    style = style ? style : this.state.activeFilterStyle;
     this.setState({
       filteredList: []
     }, () => {
       this.setState({
-        filteredList: this.filterByFamilyAndOrStyle(null, value),
-        activeFilterStyle: value,
-        searchValue: "",
-        recentListHolderToggle: false
-      });
-    });
-  }
-  handleFilterFamilyClick(value) {
-    this.setState({
-      filteredList: []
-    }, () => {
-      this.setState({
-        filteredList: this.filterByFamilyAndOrStyle(value),
-        activeFilterFamily: value,
+        filteredList: this.filterByFamilyAndOrStyle(family, style),
+        activeFilterFamily: family,
+        activeFilterStyle: style,
         searchValue: "",
         recentListHolderToggle: false
       });
@@ -1066,20 +1058,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       filteredList: newList,
       searchValue: value
     });
-  }
-  getStyleMenuClasses(value) {
-    let classes = [];
-    if (this.state.activeFilterStyle == value) {
-      classes.push('active');
-    }
-    return classes.join(' ');
-  }
-  getFamilyMenuClasses(value) {
-    let classes = '';
-    if (this.state.activeFilterFamily == value) {
-      classes = 'active-family';
-    }
-    return classes;
   }
   toggleIconHolder() {
     const {
@@ -1125,12 +1103,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             }
           });
         }
-        if (activeFamily) {
-          this.handleFilterFamilyClick(activeFamily);
-        }
-        if (activeStyle) {
-          this.handleFilterStyleClick(activeStyle);
-        }
       }).catch(error => {
         this.setState({
           loadingIcons: false
@@ -1159,12 +1131,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           }
         });
       }
-      if (activeFamily) {
-        this.handleFilterFamilyClick(activeFamily);
-      }
-      if (activeStyle) {
-        this.handleFilterStyleClick(activeStyle);
-      }
     }
   }
   render() {
@@ -1180,7 +1146,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       taskLink,
       loadingIcons,
       iconFamilies,
-      iconStyles
+      iconStyles,
+      activeFilterStyle,
+      activeFilterFamily
     } = this.state;
     const {
       FieldGroup
@@ -1232,22 +1200,22 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }, recentIconRenderedList)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-      onClick: () => this.handleFilterFamilyClick('all'),
-      className: 'family-select__button ' + this.getFamilyMenuClasses('all')
+      onClick: () => this.handleFilterFamilyAndOrStyleClick('all'),
+      className: 'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')
     }, "all"), iconFamilies.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
-        onClick: () => this.handleFilterFamilyClick(icon),
-        className: 'family-select__button ' + this.getFamilyMenuClasses(icon)
+        onClick: () => this.handleFilterFamilyAndOrStyleClick(icon),
+        className: 'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')
       }, icon);
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-      onClick: () => this.handleFilterStyleClick('all'),
-      class: this.getStyleMenuClasses('all')
+      onClick: () => this.handleFilterFamilyAndOrStyleClick(null, 'all'),
+      class: activeFilterStyle == 'all' ? 'active' : ''
     }, ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')), iconStyles.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
-        onClick: () => this.handleFilterStyleClick(icon),
-        class: this.getStyleMenuClasses(icon)
+        onClick: () => this.handleFilterFamilyAndOrStyleClick(null, icon),
+        class: activeFilterStyle == icon ? 'active' : ''
       }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
