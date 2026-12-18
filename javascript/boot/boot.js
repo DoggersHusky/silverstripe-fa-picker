@@ -933,8 +933,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.state = {
       value: (_props$value = props.value) !== null && _props$value !== void 0 ? _props$value : "",
       filteredList: [],
-      iconVersion: '',
-      iconTotal: '',
       iconFamilies: [],
       iconStyles: [],
       activeFilterStyle: "all",
@@ -1068,19 +1066,17 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         return response.json();
       }).then(data => {
         const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
-        this.setState({
-          filteredList: fullIconListArray,
-          iconTotal: data.iconAmount,
-          iconVersion: data.iconVersion,
-          loadingIcons: false,
-          iconFamilies: Object.values(data.families),
-          iconStyles: Object.values(data.styles)
-        });
         fullIconList = fullIconListArray;
         iconAmount = data.iconAmount;
         iconVersion = data.iconVersion;
         iconFamilies = Object.values(data.families);
         iconStyles = Object.values(data.styles);
+        this.setState({
+          filteredList: fullIconList,
+          iconFamilies: iconFamilies,
+          iconStyles: iconStyles,
+          loadingIcons: false
+        });
         if (activeIcon) {
           iconFamilies.forEach(element => {
             if (activeIcon.includes(element)) {
@@ -1104,11 +1100,9 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     } else {
       this.setState({
         filteredList: fullIconList,
-        iconTotal: iconAmount,
-        iconVersion: iconVersion,
-        loadingIcons: false,
         iconFamilies: iconFamilies,
-        iconStyles: iconStyles
+        iconStyles: iconStyles,
+        loadingIcons: false
       });
       if (activeIcon) {
         iconFamilies.forEach(element => {
@@ -1131,8 +1125,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     const {
       value,
       filteredList,
-      iconVersion,
-      iconTotal,
       searchValue,
       iconHolderDisplay,
       recentList,
@@ -1154,7 +1146,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
     };
     let noIconWarning;
-    if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
+    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("a", {
@@ -1237,7 +1229,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small version")
     }, "Version ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconVersion)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "small icons")
-    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconTotal), " Icons"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("strong", null, iconAmount), " Icons"), react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerExpand_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
       toggleIconHolder: this.toggleIconHolder,
       currentValue: iconHolderDisplay
     }))), noIconWarning);

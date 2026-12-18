@@ -16,8 +16,6 @@ class FAPickerField extends Component {
         this.state = {
             value: (props.value ?? ""),
             filteredList: [],
-            iconVersion: '', // @todo does this really need to be in state?
-            iconTotal: '', // @todo does this really need to be in state?
             iconFamilies: [], // @todo does this really need to be in state?
             iconStyles: [], // @todo does this really need to be in state?
             activeFilterStyle: "all",
@@ -211,22 +209,21 @@ class FAPickerField extends Component {
                 .then(data => {
                     const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
 
-                    // @todo this should move filtered list to a handle
-                    this.setState({
-                        filteredList: fullIconListArray,
-                        iconTotal: data.iconAmount,
-                        iconVersion: data.iconVersion,
-                        loadingIcons: false,
-                        iconFamilies: Object.values(data.families),
-                        iconStyles: Object.values(data.styles),
-                    });
-
                     // update on the page
                     fullIconList = fullIconListArray;
                     iconAmount = data.iconAmount;
                     iconVersion = data.iconVersion;
                     iconFamilies = Object.values(data.families);
                     iconStyles = Object.values(data.styles);
+
+                    // @todo this should move filtered list to a handle
+                    this.setState({
+                        filteredList: fullIconList,
+                        iconFamilies: iconFamilies,
+                        iconStyles: iconStyles,
+                        loadingIcons: false,
+                    });
+
 
                     // determine the active family
                     // @todo reduce duplicate code rewrtie
@@ -258,11 +255,9 @@ class FAPickerField extends Component {
             // load from var
             this.setState({
                 filteredList: fullIconList,
-                iconTotal: iconAmount,
-                iconVersion: iconVersion,
-                loadingIcons: false,
                 iconFamilies: iconFamilies,
                 iconStyles: iconStyles,
+                loadingIcons: false,
             });
 
             // determine the active family
@@ -292,8 +287,6 @@ class FAPickerField extends Component {
         const {
             value,
             filteredList,
-            iconVersion,
-            iconTotal,
             searchValue,
             iconHolderDisplay,
             recentList,
@@ -313,7 +306,7 @@ class FAPickerField extends Component {
 
         // @todo needs adjusted
         let noIconWarning;
-        if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
+        if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
             noIconWarning = <p className='alert alert-warning'>
                 <span>Please run the following <a href={taskLink} target="_blank">task</a> to generate the data for the field.</span>
             </p>;
@@ -377,7 +370,7 @@ class FAPickerField extends Component {
 
                     <div class="fapicker-icons__bottom">
                         <span className={classNames(iconHolderDisplay, "small version")}>Version <strong>{iconVersion}</strong></span>
-                        <span className={classNames(iconHolderDisplay, "small icons")}><strong>{iconTotal}</strong> Icons</span>
+                        <span className={classNames(iconHolderDisplay, "small icons")}><strong>{iconAmount}</strong> Icons</span>
                         <FAPickerExpand toggleIconHolder={this.toggleIconHolder} currentValue={iconHolderDisplay} />
                     </div>
                 </div>
