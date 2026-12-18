@@ -1072,32 +1072,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     if (this.state.activeFilterStyle == value) {
       classes.push('active');
     }
-    if (this.state.activeFilterStyle == 'brands' && this.state.activeFilterFamily == 'classic') {
-      classes.push('active');
-    }
-    if (value == 'light' || value == 'duotone' || value == 'thin') {
-      if (this.state.pro !== true) {
-        classes.push('disabled');
-      }
-    }
-    if (value == 'brands' || value == 'duotone') {
-      if (this.state.activeFilterFamily == 'sharp') {
-        classes.push('disabled');
-      }
-    }
-    if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-      if (this.state.activeFilterStyle == 'brands') {
-        classes.push('disabled');
-      }
-    }
     return classes.join(' ');
   }
   getFamilyMenuClasses(value) {
     let classes = '';
-    if (this.state.activeFilterFamily == value && this.state.activeFilterStyle != 'brands') {
-      classes = 'active-family';
-    }
-    if (this.state.activeFilterStyle == 'brands' && value == 'brands') {
+    if (this.state.activeFilterFamily == value) {
       classes = 'active-family';
     }
     return classes;
@@ -1109,6 +1088,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     const classname = this.state.iconHolderDisplay === "hide" ? "show" : "hide";
     const activeIcon = this.state.value;
     let activeFamily = '';
+    let activeStyle = '';
     this.setState({
       iconHolderDisplay: classname
     });
@@ -1139,9 +1119,17 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
               activeFamily = element;
             }
           });
+          iconStyles.forEach(element => {
+            if (activeIcon.includes(element)) {
+              activeStyle = element;
+            }
+          });
         }
         if (activeFamily) {
           this.handleFilterFamilyClick(activeFamily);
+        }
+        if (activeStyle) {
+          this.handleFilterStyleClick(activeStyle);
         }
       }).catch(error => {
         this.setState({
@@ -1159,6 +1147,24 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         iconFamilies: iconFamilies,
         iconStyles: iconStyles
       });
+      if (activeIcon) {
+        iconFamilies.forEach(element => {
+          if (activeIcon.includes(element)) {
+            activeFamily = element;
+          }
+        });
+        iconStyles.forEach(element => {
+          if (activeIcon.includes(element)) {
+            activeStyle = element;
+          }
+        });
+      }
+      if (activeFamily) {
+        this.handleFilterFamilyClick(activeFamily);
+      }
+      if (activeStyle) {
+        this.handleFilterStyleClick(activeStyle);
+      }
     }
   }
   render() {

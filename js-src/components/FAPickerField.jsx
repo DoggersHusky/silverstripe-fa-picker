@@ -222,38 +222,9 @@ class FAPickerField extends Component {
     getStyleMenuClasses(value) {
         let classes = [];
 
-        // @todo wtf?
-
         // should this be active?
         if (this.state.activeFilterStyle == value) {
             classes.push('active');
-        }
-
-        // account for brands
-        if (this.state.activeFilterStyle == 'brands' && this.state.activeFilterFamily == 'classic') {
-            classes.push('active');
-        }
-
-        // should pro classes be disabled
-        if (value == 'light' || value == 'duotone' || value == 'thin') {
-            if (this.state.pro !== true) {
-                classes.push('disabled');
-            }
-        }
-
-        // should this be disable for sharp?
-        if (value == 'brands' || value == 'duotone') {
-            if (this.state.activeFilterFamily == 'sharp') {
-                classes.push('disabled');
-            }
-        }
-
-        // should this be disable for duotone?
-        // @todo wtf? lol
-        if (value == 'regular' || value == 'light' || value == 'thin' || value == 'brands' || value == 'solid' || value == 'all' || value == 'duotone') {
-            if (this.state.activeFilterStyle == 'brands') {
-                classes.push('disabled');
-            }
         }
 
         return classes.join(' ');
@@ -263,12 +234,7 @@ class FAPickerField extends Component {
         let classes = '';
 
         // should this be active?
-        if (this.state.activeFilterFamily == value && this.state.activeFilterStyle != 'brands') {
-            classes = 'active-family';
-        }
-
-        // if we have brands click, which is not a family but being treated as one, activate button
-        if (this.state.activeFilterStyle == 'brands' && value == 'brands') {
+        if (this.state.activeFilterFamily == value) {
             classes = 'active-family';
         }
 
@@ -283,6 +249,7 @@ class FAPickerField extends Component {
        const classname = (this.state.iconHolderDisplay === "hide") ? "show" : "hide"; // @todo do i need this?
        const activeIcon = this.state.value;
        let activeFamily = '';
+       let activeStyle = '';
 
         // set the state
         this.setState({
@@ -320,10 +287,17 @@ class FAPickerField extends Component {
                     iconStyles = Object.values(data.styles);
 
                     // determine the active family
+                    // @todo reduce duplicate code
                     if (activeIcon) {
                         iconFamilies.forEach(element => {
                             if (activeIcon.includes(element)) {
                                 activeFamily = element;
+                            }
+                        });
+
+                        iconStyles.forEach(element => {
+                            if (activeIcon.includes(element)) {
+                                activeStyle = element;
                             }
                         });
                     }
@@ -331,6 +305,10 @@ class FAPickerField extends Component {
                     // if we have an active family already atempt to switch tabs
                     if (activeFamily) {
                         this.handleFilterFamilyClick(activeFamily)
+                    }
+
+                    if (activeStyle) {
+                        this.handleFilterStyleClick(activeStyle)
                     }
                 })
                 .catch(error => {
@@ -350,6 +328,31 @@ class FAPickerField extends Component {
                 iconFamilies: iconFamilies,
                 iconStyles: iconStyles,
             });
+
+            // determine the active family
+            // @todo reduce duplicate code
+            if (activeIcon) {
+                iconFamilies.forEach(element => {
+                    if (activeIcon.includes(element)) {
+                        activeFamily = element;
+                    }
+                });
+
+                iconStyles.forEach(element => {
+                    if (activeIcon.includes(element)) {
+                        activeStyle = element;
+                    }
+                });
+            }
+
+            // if we have an active family already atempt to switch tabs
+            if (activeFamily) {
+                this.handleFilterFamilyClick(activeFamily)
+            }
+
+            if (activeStyle) {
+                this.handleFilterStyleClick(activeStyle)
+            }
         }
     }
 
@@ -398,7 +401,6 @@ class FAPickerField extends Component {
                     </div>)}
 
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        {/* @todo need to handle all */}
                         <li onClick={() => this.handleFilterStyleClick('all')} class={this.getStyleMenuClasses('all')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
                             // @todo translations
