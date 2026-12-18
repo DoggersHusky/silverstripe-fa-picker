@@ -933,8 +933,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.state = {
       value: (_props$value = props.value) !== null && _props$value !== void 0 ? _props$value : "",
       filteredList: [],
-      iconFamilies: [],
-      iconStyles: [],
       activeFilterStyle: "all",
       activeFilterFamily: "all",
       recentList: JSON.parse((_localStorage$getItem = localStorage.getItem("ss-fa-picker-recent")) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : '[]'),
@@ -1073,8 +1071,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         iconStyles = Object.values(data.styles);
         this.setState({
           filteredList: fullIconList,
-          iconFamilies: iconFamilies,
-          iconStyles: iconStyles,
           loadingIcons: false
         });
         if (activeIcon) {
@@ -1100,8 +1096,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     } else {
       this.setState({
         filteredList: fullIconList,
-        iconFamilies: iconFamilies,
-        iconStyles: iconStyles,
         loadingIcons: false
       });
       if (activeIcon) {
@@ -1130,8 +1124,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentList,
       recentListHolderToggle,
       loadingIcons,
-      iconFamilies,
-      iconStyles,
       activeFilterStyle,
       activeFilterFamily
     } = this.state;

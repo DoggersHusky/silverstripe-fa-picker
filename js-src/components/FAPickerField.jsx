@@ -16,8 +16,6 @@ class FAPickerField extends Component {
         this.state = {
             value: (props.value ?? ""),
             filteredList: [],
-            iconFamilies: [], // @todo does this really need to be in state?
-            iconStyles: [], // @todo does this really need to be in state?
             activeFilterStyle: "all",
             activeFilterFamily: "all",
             recentList: JSON.parse(localStorage.getItem("ss-fa-picker-recent") ?? '[]'),
@@ -219,8 +217,6 @@ class FAPickerField extends Component {
                     // @todo this should move filtered list to a handle
                     this.setState({
                         filteredList: fullIconList,
-                        iconFamilies: iconFamilies,
-                        iconStyles: iconStyles,
                         loadingIcons: false,
                     });
 
@@ -255,8 +251,6 @@ class FAPickerField extends Component {
             // load from var
             this.setState({
                 filteredList: fullIconList,
-                iconFamilies: iconFamilies,
-                iconStyles: iconStyles,
                 loadingIcons: false,
             });
 
@@ -292,8 +286,6 @@ class FAPickerField extends Component {
             recentList,
             recentListHolderToggle,
             loadingIcons,
-            iconFamilies,
-            iconStyles,
             activeFilterStyle,
             activeFilterFamily
         } = this.state;

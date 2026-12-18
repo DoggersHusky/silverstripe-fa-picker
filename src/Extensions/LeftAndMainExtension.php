@@ -23,8 +23,8 @@ class LeftAndMainExtension extends Extension
             let fullIconList = '';
             let iconAmount = '';
             let iconVersion = '';
-            let iconFamilies = '';
-            let iconStyles = '';
+            let iconFamilies = [];
+            let iconStyles = [];
         JS
         );
 
