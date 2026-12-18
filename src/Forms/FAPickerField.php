@@ -12,6 +12,7 @@ use SilverStripe\Core\Environment;
 use SilverStripe\Core\Flushable;
 use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\TextField;
+use SilverStripe\Security\Security;
 
 class FAPickerField extends TextField implements Flushable
 {
@@ -30,7 +31,7 @@ class FAPickerField extends TextField implements Flushable
      */
     public function icons(HTTPRequest $request)
     {
-        if (Director::is_ajax()) {
+        if (Director::is_ajax() && Security::getCurrentUser()) {
             $icons = $this->getIcons();
 
             $response = (new HTTPResponse(
@@ -123,14 +124,11 @@ class FAPickerField extends TextField implements Flushable
 
     /**
      * @inheritDoc
-     *
      * */
     public function getAttributes()
     {
         $defaults = [
             'data' => [
-                'pro' => $this->getIsProVersion(),
-                'isSharpDisabled' => $this->getIsSharpIconsDisabled(),
                 'taskLink' => Controller::join_links([
                     Director::absoluteBaseURL(),
                     'dev/tasks/',
@@ -149,7 +147,7 @@ class FAPickerField extends TextField implements Flushable
             'id' => $this->ID(),
             'name' => $this->getName(),
             'value' => $this->getValue(),
-            'data-schema' => json_encode($defaults),//$this->getSchemaData()
+            'data-schema' => json_encode($defaults),
             'data-state' => json_encode($this->getSchemaState()),
         );
 
