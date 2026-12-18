@@ -25,7 +25,6 @@ class FAPickerField extends Component {
 
         this.state = {
             value: props.value ? props.value : "",
-            iconList: [],
             filteredList: [],
             iconVersion: '',
             iconTotal: '',
@@ -169,7 +168,7 @@ class FAPickerField extends Component {
      * @returns {array} filtered array of icons
      */
     filterByFamilyAndOrStyle(family = null, style = null) {
-        let list = this.state.iconList;
+        let list = fullIconList;
 
         // what should we use to filter
         family = (family ? family : this.state.activeFilterFamily);
@@ -305,7 +304,6 @@ class FAPickerField extends Component {
 
                     // @todo this should move filtered list to a handle
                     this.setState({
-                        iconList: fullIconListArray,
                         filteredList: fullIconListArray,
                         iconTotal: data.iconAmount,
                         iconVersion: data.iconVersion,
@@ -343,7 +341,6 @@ class FAPickerField extends Component {
         } else {
             // load from var
             this.setState({
-                iconList: fullIconList,
                 filteredList: fullIconList ? fullIconList.filter((icon) => {
                     return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
                 }) : null,

@@ -937,7 +937,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
     this.state = {
       value: props.value ? props.value : "",
-      iconList: [],
       filteredList: [],
       iconVersion: '',
       iconTotal: '',
@@ -1039,7 +1038,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   filterByFamilyAndOrStyle() {
     let family = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
     let style = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-    let list = this.state.iconList;
+    let list = fullIconList;
     family = family ? family : this.state.activeFilterFamily;
     style = style ? style : this.state.activeFilterStyle;
     if (family && family !== 'all') {
@@ -1122,7 +1121,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }).then(data => {
         const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
         this.setState({
-          iconList: fullIconListArray,
           filteredList: fullIconListArray,
           iconTotal: data.iconAmount,
           iconVersion: data.iconVersion,
@@ -1152,7 +1150,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       });
     } else {
       this.setState({
-        iconList: fullIconList,
         filteredList: fullIconList ? fullIconList.filter(icon => {
           return !icon.iconFamily.includes('sharp') && !icon.iconStyle.includes('brands');
         }) : null,
