@@ -928,10 +928,10 @@ __webpack_require__.r(__webpack_exports__);
 
 class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   constructor(props) {
-    var _localStorage$getItem;
+    var _props$value, _localStorage$getItem;
     super(props);
     this.state = {
-      value: props.value ? props.value : "",
+      value: (_props$value = props.value) !== null && _props$value !== void 0 ? _props$value : "",
       filteredList: [],
       iconVersion: '',
       iconTotal: '',
@@ -1153,11 +1153,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       ...this.props,
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
     };
-    const recentIconRenderedList = recentList.map(icon => react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      className: this.state.value == icon ? 'active' : null,
-      fullIconName: icon,
-      onChange: this.handleChange
-    }));
     let noIconWarning;
     if (filteredList.length == 0 && (!iconVersion || !iconTotal) && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
@@ -1193,7 +1188,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       class: "fas fa-redo"
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
-    }, recentIconRenderedList)), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+    }, recentList.map(icon => react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      className: this.state.value == icon ? 'active' : null,
+      fullIconName: icon,
+      onChange: this.handleChange
+    })))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       onClick: () => this.handleFilterFamilyAndOrStyleClick('all'),

@@ -14,7 +14,7 @@ class FAPickerField extends Component {
         super(props);
 
         this.state = {
-            value: props.value ? props.value : "",
+            value: (props.value ?? ""),
             filteredList: [],
             iconVersion: '', // @todo does this really need to be in state?
             iconTotal: '', // @todo does this really need to be in state?
@@ -289,17 +289,27 @@ class FAPickerField extends Component {
     }
 
     render() {
-        const {value,filteredList,iconVersion,iconTotal,searchValue,iconHolderDisplay,recentList,recentListHolderToggle,loadingIcons,iconFamilies,iconStyles,activeFilterStyle,activeFilterFamily} = this.state;
+        const {
+            value,
+            filteredList,
+            iconVersion,
+            iconTotal,
+            searchValue,
+            iconHolderDisplay,
+            recentList,
+            recentListHolderToggle,
+            loadingIcons,
+            iconFamilies,
+            iconStyles,
+            activeFilterStyle,
+            activeFilterFamily
+        } = this.state;
         const {taskLink} = this.props.data;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
             className: classNames('fapicker-field')
           };
-
-        const recentIconRenderedList = recentList.map((icon) =>
-            <FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>
-        );
 
         // @todo needs adjusted
         let noIconWarning;
@@ -321,7 +331,9 @@ class FAPickerField extends Component {
                         <input type="text" value={searchValue} className={classNames(iconHolderDisplay, "text")} placeholder="Filter..." onChange={(e) => this.searchIcons(e.target.value)}/>
                         <span className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip="Recently used icons" onClick={() => this.handleClickRecentList()}><i class="fas fa-redo"></i></span>
                         <div className={classNames(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")}>
-                            {recentIconRenderedList}
+                            {recentList.map((icon) =>
+                                <FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>
+                            )}
                         </div>
                     </div>
 
