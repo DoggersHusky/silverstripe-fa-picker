@@ -1047,16 +1047,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       searchValue: value
     });
   }
-  toggleIconHolder() {
+  getTheIcons() {
     const {
       iconAjax
     } = this.props.data;
-    const activeIcon = this.state.value;
-    let activeFamily = '';
-    let activeStyle = '';
-    this.setState({
-      iconHolderDisplay: this.state.iconHolderDisplay === "hide" ? "show" : "hide"
-    });
     if (fullIconList.length == 0) {
       fetch(iconAjax).then(response => {
         if (!response.ok) {
@@ -1074,21 +1068,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
           filteredList: fullIconList,
           loadingIcons: false
         });
-        if (activeIcon) {
-          iconFamilies.forEach(element => {
-            if (activeIcon.includes(element)) {
-              activeFamily = element;
-            }
-          });
-          iconStyles.forEach(element => {
-            if (activeIcon.includes(element)) {
-              activeStyle = element;
-            }
-          });
-        }
-        if (activeFamily) {
-          this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
-        }
+        this.doUpdateActiveFamilyAndStyleFromIcon();
       }).catch(error => {
         this.setState({
           loadingIcons: false
@@ -1099,28 +1079,39 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         filteredList: fullIconList,
         loadingIcons: false
       });
-      if (activeIcon) {
-        iconFamilies.forEach(element => {
-          if (activeIcon.includes(element)) {
-            activeFamily = element;
-          }
-        });
-        iconStyles.forEach(element => {
-          if (activeIcon.includes(element)) {
-            activeStyle = element;
-          }
-        });
-      }
-      if (activeFamily) {
+      this.doUpdateActiveFamilyAndStyleFromIcon();
+    }
+  }
+  doUpdateActiveFamilyAndStyleFromIcon() {
+    const activeIcon = this.state.value;
+    let activeFamily = '';
+    let activeStyle = '';
+    if (activeIcon) {
+      iconFamilies.forEach(element => {
+        if (activeIcon.includes(element)) {
+          activeFamily = element;
+        }
+      });
+      iconStyles.forEach(element => {
+        if (activeIcon.includes(element)) {
+          activeStyle = element;
+        }
+      });
+      if (activeFamily || activeStyle) {
         this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
       }
     }
+  }
+  toggleIconHolder() {
+    this.setState({
+      iconHolderDisplay: this.state.iconHolderDisplay === "hide" ? "show" : "hide"
+    });
+    this.getTheIcons();
   }
   handleClickUpdateTaskLink() {
     const {
       taskLink
     } = this.props.data;
-    console.log('test');
     this.setState({
       loadingIcons: true
     });
@@ -1129,10 +1120,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         throw new Error("HTTP error: ".concat(response.status));
       }
     }).then(data => {
-      console.log('done loading task');
-      this.setState({
-        loadingIcons: false
-      });
+      this.getTheIcons();
     }).catch(error => {
       this.setState({
         loadingIcons: false
@@ -1152,9 +1140,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       activeFilterFamily
     } = this.state;
     const {
-      taskLink
-    } = this.props.data;
-    const {
       FieldGroup
     } = this.props;
     const newProps = {
@@ -1162,7 +1147,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
     };
     let noIconWarning;
-    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && iconHolderDisplay == 'show' || filteredList.length == 0 && (iconVersion || iconAmount) && iconHolderDisplay == 'show') {
+    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {

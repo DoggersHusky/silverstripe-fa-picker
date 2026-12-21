@@ -112,6 +112,11 @@ class FAPickerField extends Component {
         });
     }
 
+    /**
+     * Handle when a filter (Family/Style) is clicked
+     * @param {string} family
+     * @param {string} style
+     */
     handleFilterFamilyAndOrStyleClick(family = null, style = null) {
         // what should we use to filter
         family = (family ? family : this.state.activeFilterFamily);
@@ -187,18 +192,10 @@ class FAPickerField extends Component {
     }
 
     /**
-     * Toggle the icon holder
-    */
-   toggleIconHolder() {
-       const {iconAjax} = this.props.data;
-       const activeIcon = this.state.value;
-       let activeFamily = '';
-       let activeStyle = '';
-
-        // set the state
-        this.setState({
-            iconHolderDisplay: (this.state.iconHolderDisplay === "hide" ? "show" : "hide"),
-        });
+     * Get the icons via ajax
+     */
+    getTheIcons() {
+        const {iconAjax} = this.props.data;
 
         if (fullIconList.length == 0) {
             // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
@@ -211,7 +208,7 @@ class FAPickerField extends Component {
                     return response.json();
                 })
                 .then(data => {
-                    const fullIconListArray = Array.isArray(data.icons) ? data.icons : Object.values(data.icons);
+                    const fullIconListArray = (Array.isArray(data.icons) ? data.icons : Object.values(data.icons));
 
                     // update on the page
                     fullIconList = fullIconListArray;
@@ -227,26 +224,8 @@ class FAPickerField extends Component {
                     });
 
 
-                    // determine the active family
-                    // @todo reduce duplicate code rewrtie
-                    if (activeIcon) {
-                        iconFamilies.forEach(element => {
-                            if (activeIcon.includes(element)) {
-                                activeFamily = element;
-                            }
-                        });
-
-                        iconStyles.forEach(element => {
-                            if (activeIcon.includes(element)) {
-                                activeStyle = element;
-                            }
-                        });
-                    }
-
-                    // if we have an active family already atempt to switch tabs
-                    if (activeFamily) {
-                        this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
-                    }
+                    // update active style/family based on selected icon
+                    this.doUpdateActiveFamilyAndStyleFromIcon();
                 })
                 .catch(error => {
                     this.setState({
@@ -260,32 +239,58 @@ class FAPickerField extends Component {
                 loadingIcons: false,
             });
 
-            // determine the active family
-            // @todo reduce duplicate code
-            if (activeIcon) {
-                iconFamilies.forEach(element => {
-                    if (activeIcon.includes(element)) {
-                        activeFamily = element;
-                    }
-                });
+            // update active style/family based on selected icon
+            this.doUpdateActiveFamilyAndStyleFromIcon();
+        }
+    }
 
-                iconStyles.forEach(element => {
-                    if (activeIcon.includes(element)) {
-                        activeStyle = element;
-                    }
-                });
-            }
+    /**
+     * Update the active family and style from the selected icon
+     */
+    doUpdateActiveFamilyAndStyleFromIcon() {
+        const activeIcon = this.state.value;
+        let activeFamily = '';
+        let activeStyle = '';
 
-            // if we have an active family already atempt to switch tabs
-            if (activeFamily) {
+        // determine the active family and style
+        if (activeIcon) {
+            iconFamilies.forEach(element => {
+                if (activeIcon.includes(element)) {
+                    activeFamily = element;
+                }
+            });
+
+            iconStyles.forEach(element => {
+                if (activeIcon.includes(element)) {
+                    activeStyle = element;
+                }
+            });
+
+            // update the active family/style
+            if (activeFamily || activeStyle) {
                 this.handleFilterFamilyAndOrStyleClick(activeFamily, activeStyle);
             }
         }
     }
 
+    /**
+     * Toggle the icon holder
+    */
+   toggleIconHolder() {
+        // set the state
+        this.setState({
+            iconHolderDisplay: (this.state.iconHolderDisplay === "hide" ? "show" : "hide"),
+        });
+
+        // get the icons
+        this.getTheIcons();
+    }
+
+    /**
+     * Handle when the update tasl link is clicked
+     */
     handleClickUpdateTaskLink() {
         const {taskLink} = this.props.data;
-        console.log('test');
 
         // load from var
         this.setState({
@@ -300,11 +305,8 @@ class FAPickerField extends Component {
                 }
             })
             .then(data => {
-                console.log('done loading task');
-                // @todo should refresh the icons
-                this.setState({
-                    loadingIcons: false,
-                });
+                // get the icons
+                this.getTheIcons();
             })
             .catch(error => {
                 this.setState({
@@ -325,7 +327,6 @@ class FAPickerField extends Component {
             activeFilterStyle,
             activeFilterFamily
         } = this.state;
-        const {taskLink} = this.props.data;
         const {FieldGroup} = this.props;
         const newProps = {
             ...this.props,
@@ -333,7 +334,7 @@ class FAPickerField extends Component {
           };
 
         let noIconWarning;
-        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && iconHolderDisplay == 'show') || (filteredList.length == 0 && (iconVersion || iconAmount) && iconHolderDisplay == 'show')) {
+        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
                 {/* @todo button should be disabled if it is loading */}
                 <span>Please run the following <button onClick={() => this.handleClickUpdateTaskLink()} target="_blank">task</button> to generate the data for the field.</span>
