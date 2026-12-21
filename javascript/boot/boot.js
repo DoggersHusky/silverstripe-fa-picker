@@ -1047,12 +1047,12 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       searchValue: value
     });
   }
-  getTheIcons() {
+  async getTheIcons() {
     const {
       iconAjax
     } = this.props.data;
     if (fullIconList.length == 0) {
-      fetch(iconAjax).then(response => {
+      await fetch(iconAjax).then(response => {
         if (!response.ok) {
           throw new Error("HTTP error: ".concat(response.status));
         }
@@ -1108,14 +1108,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     });
     this.getTheIcons();
   }
-  handleClickUpdateTaskLink() {
+  async handleClickUpdateTaskLink() {
     const {
       taskLink
     } = this.props.data;
     this.setState({
       loadingIcons: true
     });
-    fetch(taskLink).then(response => {
+    await fetch(taskLink).then(response => {
       if (!response.ok) {
         throw new Error("HTTP error: ".concat(response.status));
       }

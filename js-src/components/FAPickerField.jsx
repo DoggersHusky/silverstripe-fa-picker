@@ -194,12 +194,12 @@ class FAPickerField extends Component {
     /**
      * Get the icons via ajax
      */
-    getTheIcons() {
+    async getTheIcons() {
         const {iconAjax} = this.props.data;
 
         if (fullIconList.length == 0) {
             // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
-            fetch(iconAjax)
+            await fetch(iconAjax)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error: ${response.status}`);
@@ -289,7 +289,7 @@ class FAPickerField extends Component {
     /**
      * Handle when the update tasl link is clicked
      */
-    handleClickUpdateTaskLink() {
+    async handleClickUpdateTaskLink() {
         const {taskLink} = this.props.data;
 
         // load from var
@@ -297,8 +297,7 @@ class FAPickerField extends Component {
             loadingIcons: true,
         });
 
-        // @todo the task needs to be converted to return json if the request is json
-        fetch(taskLink)
+        await fetch(taskLink)
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`HTTP error: ${response.status}`);
