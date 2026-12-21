@@ -1182,19 +1182,21 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       class: "fas fa-redo"
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
-    }, recentList.map(icon => react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      className: this.state.value == icon ? 'active' : null,
-      fullIconName: icon,
-      onChange: this.handleChange
-    })))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+    }, recentList.map(icon => {
+      return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        className: this.state.value == icon ? 'active' : null,
+        fullIconName: icon,
+        onChange: this.handleChange
+      });
+    }))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
       onClick: () => this.handleFilterFamilyAndOrStyleClick('all'),
       className: 'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')
-    }, ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')), iconFamilies.map((icon, id) => {
+    }, ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')), iconFamilies.map((icon, index) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
         onClick: () => this.handleFilterFamilyAndOrStyleClick(icon),
-        className: 'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')
+        className: 'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '', index > 3 ? 'stacked' : '')
       }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")

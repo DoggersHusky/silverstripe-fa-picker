@@ -253,13 +253,18 @@ span.fapicker-icons__holder__icon:hover {
   justify-content: center;
 }
 .fapicker-icons .family-select__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 50%;
+  min-width: 150px;
+  max-width: 150px;
   border: 1px solid;
   border-color: #dbe0e9 #ced5e1;
-  text-align: center;
   background-color: #f7f7f7;
   cursor: pointer;
   padding: 5px;
+  text-align: center;
 }
 .fapicker-icons .family-select__button:hover {
   background-color: #d8e4eb;
@@ -267,6 +272,9 @@ span.fapicker-icons__holder__icon:hover {
 .fapicker-icons .family-select__button.active-family {
   background-color: #d8e4eb;
   cursor: default;
+}
+.fapicker-icons .family-select__button.stacked {
+  display: none;
 }
 
 .fa-holder .pagination {
