@@ -198,7 +198,6 @@ class FAPickerField extends Component {
         const {iconAjax} = this.props.data;
 
         if (fullIconList.length == 0) {
-            // @todo should only happen once per component - maybe even have it stored as a var and check to see if it's set before doing this?
             await fetch(iconAjax)
                 .then(response => {
                     if (!response.ok) {
@@ -335,7 +334,6 @@ class FAPickerField extends Component {
         let noIconWarning;
         if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
-                {/* @todo button should be disabled if it is loading */}
                 <span>Please run the following <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">task</button> to generate the data for the field.</span>
             </p>;
         }
@@ -370,7 +368,6 @@ class FAPickerField extends Component {
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
                         <li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, 'all')} class={(activeFilterStyle == 'all' ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
                         {iconStyles.map((icon, id) => {
-                            // @todo translations
                             return(<li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)} class={(activeFilterStyle == icon ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}</li>);
                         })}
                     </ul>
