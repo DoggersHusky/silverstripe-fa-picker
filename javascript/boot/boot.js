@@ -1151,6 +1151,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
+        class: "btn-task-link btn action btn-outline-primary",
         onClick: () => this.handleClickUpdateTaskLink(),
         target: "_blank"
       }, "task"), " to generate the data for the field."));

@@ -298,4 +298,8 @@ span.fapicker-icons__holder__icon:hover {
   font-size: 40px;
 }
 
+.fa-holder .btn-task-link {
+  margin-right: 0 !important;
+}
+
 /*# sourceMappingURL=styles.css.map*/
