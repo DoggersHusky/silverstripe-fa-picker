@@ -292,6 +292,7 @@ span.fapicker-icons__holder__icon:hover {
         text-overflow: ellipsis;
         overflow: hidden;
         color: #5589a7;
+        position: relative;
 
         &:hover {
             background-color: #d8e4eb;
@@ -301,6 +302,11 @@ span.fapicker-icons__holder__icon:hover {
             background-color: #d8e4eb;
             cursor: default;
         }
+    }
+
+    .select__button--indicator {
+        position: absolute;
+        right: 5px;
     }
 
     .family-select-overflow {

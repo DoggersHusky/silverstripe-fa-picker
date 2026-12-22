@@ -65,7 +65,8 @@ class FAPickerField extends Component {
     }
 
     handleClickOutside(event) {
-        if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target) && event.target.className !== 'family-select__button') {
+        const target = this.familySelectRef.current;
+        if (target && !target.contains(event.target) && event.target.className !== 'family-select__button') {
             this.setState({ showOverflow: false });
         }
     }
@@ -399,11 +400,10 @@ class FAPickerField extends Component {
 
                     {/* Family toggles */}
                     {/* @todo span should be switched to button */}
-                    {/* @todo button text color should be: #5589a7 */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
                         <button
                             onClick={() => this.handleFilterFamilyAndOrStyleClick('all', 'all')}
-                            className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}
+                            className={classNames('family-select__button', (activeFilterFamily == 'all' ? 'active-family' : ''))}
                         >
                             {ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}
                         </button>
@@ -424,11 +424,22 @@ class FAPickerField extends Component {
                         {iconFamilies.length > 4 && (
                             <>
                                 <button
-                                    className="family-select__button"
+                                    className={classNames("family-select__button", (iconFamilies.slice(4).includes(activeFilterFamily) ? 'active-family' : ''))}
                                     data-tip={this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
                                     onClick={() => this.setState({ showOverflow: !this.state.showOverflow })}
                                 >
-                                    {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
+                                    {
+                                        (() => {
+                                            if (activeFilterFamily && iconFamilies.slice(4).includes(activeFilterFamily)) {
+                                                return ss.i18n._t('FontAwesomeIconPicker.' + activeFilterFamily.toUpperCase(), '_' + activeFilterFamily);
+                                            } else {
+                                                return this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')
+                                            }
+                                        })()
+                                    }
+                                    <span class="select__button--indicator">
+                                        <i class="fa-solid fa-chevrons-right"></i>
+                                    </span>
                                 </button>
 
                                 <div

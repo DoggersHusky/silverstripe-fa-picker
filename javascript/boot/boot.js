@@ -964,7 +964,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     document.removeEventListener('mousedown', this.handleClickOutside);
   }
   handleClickOutside(event) {
-    if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target) && event.target.className !== 'family-select__button') {
+    const target = this.familySelectRef.current;
+    if (target && !target.contains(event.target) && event.target.className !== 'family-select__button') {
       this.setState({
         showOverflow: false
       });
@@ -1222,7 +1223,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, 'family-select-holder')
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
       onClick: () => this.handleFilterFamilyAndOrStyleClick('all', 'all'),
-      className: 'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('family-select__button', activeFilterFamily == 'all' ? 'active-family' : '')
     }, ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')), iconFamilies.slice(0, 4).map(icon => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
         key: icon,
@@ -1231,12 +1232,22 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         className: 'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')
       }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon));
     }), iconFamilies.length > 4 && react__WEBPACK_IMPORTED_MODULE_0___default().createElement((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
-      className: "family-select__button",
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()("family-select__button", iconFamilies.slice(4).includes(activeFilterFamily) ? 'active-family' : ''),
       "data-tip": this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more'),
       onClick: () => this.setState({
         showOverflow: !this.state.showOverflow
       })
-    }, this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+    }, (() => {
+      if (activeFilterFamily && iconFamilies.slice(4).includes(activeFilterFamily)) {
+        return ss.i18n._t('FontAwesomeIconPicker.' + activeFilterFamily.toUpperCase(), '_' + activeFilterFamily);
+      } else {
+        return this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more');
+      }
+    })(), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+      class: "select__button--indicator"
+    }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
+      class: "fa-solid fa-chevrons-right"
+    }))), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       ref: this.familySelectRef,
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('family-select-overflow', this.state.showOverflow ? '' : 'hide')
     }, iconFamilies.slice(4).map(icon => {
