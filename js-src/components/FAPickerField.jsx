@@ -75,10 +75,8 @@ class FAPickerField extends Component {
      */
     handleClickOutsideSelectFamilyOverflow(event) {
         const target = this.familySelectRef.current;
-        // const eventClasses = event.target.className;
         const eventTarget = event.target.closest('.family-select__button');
 
-        // if (target && !target.contains(event.target) && !eventClasses.includes('family-select__button')) {
         if (target && !target.contains(event.target) && !eventTarget) {
             this.setState({ showOverflow: false });
         }
@@ -91,10 +89,9 @@ class FAPickerField extends Component {
     handleClickOutsideRecentList(event) {
         const target = this.familySelectRef.current;
         // const eventClasses = event.target.className;
-        const eventTarget = event.target.closest('.fapicker-icons__recent-icon-button');
+        const eventTarget = (!event.target.closest('.fapicker-icons__recent-icon-button') && !event.target.closest('.fapicker-icons__recent-icon-list'));
 
-        // if (target && !target.contains(event.target) && !eventClasses.includes('fapicker-icons__recent-icon-button')) {
-        if (target && !target.contains(event.target) && !eventTarget) {
+        if (target && !target.contains(event.target) && eventTarget) {
             this.setState({ recentListHolderToggle: false });
         }
     }
@@ -104,6 +101,7 @@ class FAPickerField extends Component {
      * the icon click event passes to this handler
      */
     handleChange({value}) {
+        console.log(value);
         const { onAutofill, name } = this.props;
         let {recentList} = this.state;
         let recentIndex = -1;

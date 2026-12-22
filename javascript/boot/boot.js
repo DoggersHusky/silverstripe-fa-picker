@@ -978,8 +978,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   }
   handleClickOutsideRecentList(event) {
     const target = this.familySelectRef.current;
-    const eventTarget = event.target.closest('.fapicker-icons__recent-icon-button');
-    if (target && !target.contains(event.target) && !eventTarget) {
+    const eventTarget = !event.target.closest('.fapicker-icons__recent-icon-button') && !event.target.closest('.fapicker-icons__recent-icon-list');
+    if (target && !target.contains(event.target) && eventTarget) {
       this.setState({
         recentListHolderToggle: false
       });
@@ -989,6 +989,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     let {
       value
     } = _ref;
+    console.log(value);
     const {
       onAutofill,
       name
