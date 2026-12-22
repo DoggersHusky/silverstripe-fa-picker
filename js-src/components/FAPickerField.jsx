@@ -334,7 +334,15 @@ class FAPickerField extends Component {
         let noIconWarning;
         if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
-                <span>Please run the following <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">task</button> to generate the data for the field.</span>
+                {/* should use rocket button */}
+                <span>
+                    Please run the following
+                    <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">
+                        <span aria-hidden="true" class="btn__icon font-icon-rocket"></span>
+                        task
+                    </button>
+                    to generate the data for the field.
+                </span>
             </p>;
         }
 

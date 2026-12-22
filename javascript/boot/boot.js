@@ -1150,11 +1150,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
-      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following ", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, "Please run the following", react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
         class: "btn-task-link btn action btn-outline-primary",
         onClick: () => this.handleClickUpdateTaskLink(),
         target: "_blank"
-      }, "task"), " to generate the data for the field."));
+      }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+        "aria-hidden": "true",
+        class: "btn__icon font-icon-rocket"
+      }), "task"), "to generate the data for the field."));
     }
     return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(FieldGroup, newProps, react__WEBPACK_IMPORTED_MODULE_0___default().createElement(react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"], null), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay == "hide" ? "" : "expand", "fapicker-icons", loadingIcons ? "loading" : '')
