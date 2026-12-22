@@ -147,31 +147,14 @@ class FAPickerField extends Component {
             filteredList: [],
         },
         () => {
-            const newFilteredList = this.filterByFamilyAndOrStyle(family, style);
-
-            // get the available styles for the active family
-            let activeFamilyAvailableStyles = [];
-            for (let i = 0; i < iconStyles.length; i++) {
-                if (newFilteredList.some(item => item.iconStyle === iconStyles[i])) {
-                    activeFamilyAvailableStyles.push(iconStyles[i]);
-                }
-            }
-
-            if (activeFamilyAvailableStyles.length == 1) {
-                activeFamilyAvailableStyles = [];
-            }
-
-            console.log('Active family\'s styles', activeFamilyAvailableStyles);
-
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: newFilteredList,
+                filteredList: this.filterByFamilyAndOrStyle(family, style),
                 activeFilterFamily: family,
                 activeFilterStyle: style,
                 searchValue: "",
                 recentListHolderToggle: false,
-                activeFamilyAvailableStyles: activeFamilyAvailableStyles,
             });
         });
     }
@@ -195,6 +178,23 @@ class FAPickerField extends Component {
                 return (icon.iconFamily == family);
             });
         }
+
+        // get the available styles for the active family
+        let activeFamilyAvailableStyles = [];
+        for (let i = 0; i < iconStyles.length; i++) {
+            if (list.some(item => item.iconStyle === iconStyles[i])) {
+                activeFamilyAvailableStyles.push(iconStyles[i]);
+            }
+        }
+
+        // if we only have one available style, just show the all button
+        if (activeFamilyAvailableStyles.length == 1) {
+            activeFamilyAvailableStyles = [];
+        }
+
+        this.setState({
+            activeFamilyAvailableStyles: activeFamilyAvailableStyles,
+        })
 
         // filter the style
         if (style && style !== 'all') {

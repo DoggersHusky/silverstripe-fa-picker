@@ -1023,24 +1023,12 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.setState({
       filteredList: []
     }, () => {
-      const newFilteredList = this.filterByFamilyAndOrStyle(family, style);
-      let activeFamilyAvailableStyles = [];
-      for (let i = 0; i < iconStyles.length; i++) {
-        if (newFilteredList.some(item => item.iconStyle === iconStyles[i])) {
-          activeFamilyAvailableStyles.push(iconStyles[i]);
-        }
-      }
-      if (activeFamilyAvailableStyles.length == 1) {
-        activeFamilyAvailableStyles = [];
-      }
-      console.log('Active family\'s styles', activeFamilyAvailableStyles);
       this.setState({
-        filteredList: newFilteredList,
+        filteredList: this.filterByFamilyAndOrStyle(family, style),
         activeFilterFamily: family,
         activeFilterStyle: style,
         searchValue: "",
-        recentListHolderToggle: false,
-        activeFamilyAvailableStyles: activeFamilyAvailableStyles
+        recentListHolderToggle: false
       });
     });
   }
@@ -1055,6 +1043,18 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         return icon.iconFamily == family;
       });
     }
+    let activeFamilyAvailableStyles = [];
+    for (let i = 0; i < iconStyles.length; i++) {
+      if (list.some(item => item.iconStyle === iconStyles[i])) {
+        activeFamilyAvailableStyles.push(iconStyles[i]);
+      }
+    }
+    if (activeFamilyAvailableStyles.length == 1) {
+      activeFamilyAvailableStyles = [];
+    }
+    this.setState({
+      activeFamilyAvailableStyles: activeFamilyAvailableStyles
+    });
     if (style && style !== 'all') {
       list = list.filter(icon => {
         return icon.iconStyle == style;
