@@ -45,8 +45,11 @@ class FAPickerField extends Component {
         // handle clicking the task update link
         this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
         // handle clicking outisde the family overflow
-        this.handleClickOutside = this.handleClickOutside.bind(this);
+        this.handleClickOutsideSelectFamilyOverflow = this.handleClickOutsideSelectFamilyOverflow.bind(this);
         this.familySelectRef = React.createRef();
+        // handle clicking outside of the recent list
+        this.handleClickOutsideRecentList = this.handleClickOutsideRecentList.bind(this);
+        this.recentListRef = React.createRef();
     }
 
 
@@ -57,19 +60,42 @@ class FAPickerField extends Component {
     }
 
     componentDidMount() {
-        document.addEventListener('mousedown', this.handleClickOutside);
+        document.addEventListener('mousedown', this.handleClickOutsideSelectFamilyOverflow);
+        document.addEventListener('mousedown', this.handleClickOutsideRecentList);
     }
 
     componentWillUnmount() {
-        document.removeEventListener('mousedown', this.handleClickOutside);
+        document.removeEventListener('mousedown', this.handleClickOutsideSelectFamilyOverflow);
+        document.removeEventListener('mousedown', this.handleClickOutsideRecentList);
     }
 
-    handleClickOutside(event) {
+    /**
+     * Handles when you click outside of the family overflow
+     * @param {*} event
+     */
+    handleClickOutsideSelectFamilyOverflow(event) {
         const target = this.familySelectRef.current;
-        const eventClasses = event.target.className;
+        // const eventClasses = event.target.className;
+        const eventTarget = event.target.closest('.family-select__button');
 
-        if (target && !target.contains(event.target) && !eventClasses.includes('family-select__button')) {
+        // if (target && !target.contains(event.target) && !eventClasses.includes('family-select__button')) {
+        if (target && !target.contains(event.target) && !eventTarget) {
             this.setState({ showOverflow: false });
+        }
+    }
+
+    /**
+     * Handles when you click outside of the family overflow
+     * @param {*} event
+     */
+    handleClickOutsideRecentList(event) {
+        const target = this.familySelectRef.current;
+        // const eventClasses = event.target.className;
+        const eventTarget = event.target.closest('.fapicker-icons__recent-icon-button');
+
+        // if (target && !target.contains(event.target) && !eventClasses.includes('fapicker-icons__recent-icon-button')) {
+        if (target && !target.contains(event.target) && !eventTarget) {
+            this.setState({ recentListHolderToggle: false });
         }
     }
 
@@ -391,9 +417,13 @@ class FAPickerField extends Component {
                             <i class={value} data-tip={value}></i>
                         </span>
                         <input type="text" value={searchValue} className={classNames(iconHolderDisplay, "text")} placeholder={ss.i18n._t('FontAwesomeIconPicker.FILTER_TEXT', '_Filter...')} onChange={(e) => this.searchIcons(e.target.value)}/>
-                        <span className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip={ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons')} onClick={() => this.handleClickRecentList()}><i class="fas fa-redo"></i></span>
-                        {/* @todo should close when clicked outside of */}
-                        <div className={classNames(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")}>
+                        <button className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip={ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons')} onClick={() => this.handleClickRecentList()}>
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <div
+                            ref={this.recentListRef}
+                            className={classNames(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")}
+                        >
                             {recentList.map((icon) => {
                                 return (<FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>);
                             })}

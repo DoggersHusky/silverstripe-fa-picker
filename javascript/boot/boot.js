@@ -949,8 +949,10 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.toggleIconHolder = this.toggleIconHolder.bind(this);
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
     this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
-    this.handleClickOutside = this.handleClickOutside.bind(this);
+    this.handleClickOutsideSelectFamilyOverflow = this.handleClickOutsideSelectFamilyOverflow.bind(this);
     this.familySelectRef = react__WEBPACK_IMPORTED_MODULE_0___default().createRef();
+    this.handleClickOutsideRecentList = this.handleClickOutsideRecentList.bind(this);
+    this.recentListRef = react__WEBPACK_IMPORTED_MODULE_0___default().createRef();
   }
   componentDidUpdate(prevProps, prevState) {
     if (prevState.filteredList !== this.state.filteredList) {
@@ -958,17 +960,28 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
   }
   componentDidMount() {
-    document.addEventListener('mousedown', this.handleClickOutside);
+    document.addEventListener('mousedown', this.handleClickOutsideSelectFamilyOverflow);
+    document.addEventListener('mousedown', this.handleClickOutsideRecentList);
   }
   componentWillUnmount() {
-    document.removeEventListener('mousedown', this.handleClickOutside);
+    document.removeEventListener('mousedown', this.handleClickOutsideSelectFamilyOverflow);
+    document.removeEventListener('mousedown', this.handleClickOutsideRecentList);
   }
-  handleClickOutside(event) {
+  handleClickOutsideSelectFamilyOverflow(event) {
     const target = this.familySelectRef.current;
-    const eventClasses = event.target.className;
-    if (target && !target.contains(event.target) && !eventClasses.includes('family-select__button')) {
+    const eventTarget = event.target.closest('.family-select__button');
+    if (target && !target.contains(event.target) && !eventTarget) {
       this.setState({
         showOverflow: false
+      });
+    }
+  }
+  handleClickOutsideRecentList(event) {
+    const target = this.familySelectRef.current;
+    const eventTarget = event.target.closest('.fapicker-icons__recent-icon-button');
+    if (target && !target.contains(event.target) && !eventTarget) {
+      this.setState({
+        recentListHolderToggle: false
       });
     }
   }
@@ -1206,13 +1219,14 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "text"),
       placeholder: ss.i18n._t('FontAwesomeIconPicker.FILTER_TEXT', '_Filter...'),
       onChange: e => this.searchIcons(e.target.value)
-    }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
+    }), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__recent-icon-button"),
       "data-tip": ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons'),
       onClick: () => this.handleClickRecentList()
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("i", {
       class: "fas fa-redo"
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      ref: this.recentListRef,
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")
     }, recentList.map(icon => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement(_components_FAPickerIcon_jsx__WEBPACK_IMPORTED_MODULE_4__["default"], {

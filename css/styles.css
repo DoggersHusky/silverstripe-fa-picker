@@ -208,6 +208,8 @@ span.fapicker-icons__holder__icon:hover {
 .fapicker-icons .fapicker-icons__recent-icon-button {
   display: inline-block;
   margin-left: 20px;
+  border: none !important;
+  background-color: transparent;
   cursor: pointer;
 }
 .fapicker-icons .fapicker-icons__recent-icon-button i {
