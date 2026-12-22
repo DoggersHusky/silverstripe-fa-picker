@@ -234,7 +234,6 @@ class FAPickerField extends Component {
                     iconFamilies = Object.values(data.families);
                     iconStyles = Object.values(data.styles);
 
-                    // @todo this should move filtered list to a handle
                     this.setState({
                         filteredList: fullIconList,
                         loadingIcons: false,
@@ -352,7 +351,7 @@ class FAPickerField extends Component {
         let noIconWarning;
         if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
-                {/* should use rocket button */}
+                {/* @todo needs translations */}
                 <span>
                     Please run the following
                     <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">
@@ -385,13 +384,13 @@ class FAPickerField extends Component {
 
                     {/* Family toggles */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}</span>
+                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all', 'all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}</span>
 
                         {iconFamilies.slice(0, 4).map((icon) => {
                             return(
                                 <span
                                     key={icon}
-                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(icon, 'all')}
                                     data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
                                     className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
                                 >
@@ -400,9 +399,7 @@ class FAPickerField extends Component {
                             );
                         })}
 
-                        {/* @todo should show tooltip */}
                         {/* @todo span should be switched to button */}
-                        {/* @todo when select a family - style should default to all */}
                         {iconFamilies.length > 4 && (
                             <>
                                 <span
@@ -421,7 +418,7 @@ class FAPickerField extends Component {
                                         return (
                                             <span
                                                 key={icon}
-                                                onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                                onClick={() => this.handleFilterFamilyAndOrStyleClick(icon, 'all')}
                                                 data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
                                                 className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
                                             >
