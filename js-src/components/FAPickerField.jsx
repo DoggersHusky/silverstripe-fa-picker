@@ -40,9 +40,9 @@ class FAPickerField extends Component {
         this.toggleIconHolder = this.toggleIconHolder.bind(this);
         // handle clicking on recent icon list button
         this.handleClickRecentList = this.handleClickRecentList.bind(this);
-
+        // handle clicking the task update link
         this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
-
+        // handle clicking outisde the family overflow
         this.handleClickOutside = this.handleClickOutside.bind(this);
         this.familySelectRef = React.createRef();
     }
@@ -63,7 +63,7 @@ class FAPickerField extends Component {
     }
 
     handleClickOutside(event) {
-        if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target)) {
+        if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target) && event.target.className !== 'family-select__button') {
             this.setState({ showOverflow: false });
         }
     }
@@ -392,6 +392,7 @@ class FAPickerField extends Component {
                                 <span
                                     key={icon}
                                     onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                    data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
                                     className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
                                 >
                                     {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
@@ -406,26 +407,29 @@ class FAPickerField extends Component {
                             <>
                                 <span
                                     className="family-select__button"
+                                    data-tip={this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')}
                                     onClick={() => this.setState({ showOverflow: !this.state.showOverflow })}
                                 >
                                     {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')}
                                 </span>
 
-                                {this.state.showOverflow && (
-                                    <div ref={this.familySelectRef} className="family-select-overflow">
-                                        {iconFamilies.slice(4).map((icon) => {
-                                            return (
-                                                <span
-                                                    key={icon}
-                                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
-                                                    className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
-                                                >
-                                                    {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
-                                                </span>
-                                            );
-                                        })}
-                                    </div>
-                                )}
+                                <div
+                                    ref={this.familySelectRef}
+                                    className={classNames('family-select-overflow', (this.state.showOverflow ? '' : 'hide'))}
+                                >
+                                    {iconFamilies.slice(4).map((icon) => {
+                                        return (
+                                            <span
+                                                key={icon}
+                                                onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                                data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
+                                                className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
+                                            >
+                                                {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
+                                            </span>
+                                        );
+                                    })}
+                                </div>
                             </>
                         )}
                     </div>)}
