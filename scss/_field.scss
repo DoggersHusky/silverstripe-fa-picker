@@ -291,6 +291,7 @@ span.fapicker-icons__holder__icon:hover {
         text-wrap: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
+        color: #5589a7;
 
         &:hover {
             background-color: #d8e4eb;
@@ -312,6 +313,7 @@ span.fapicker-icons__holder__icon:hover {
         display: flex;
         flex-direction: column;
         min-height: 401px;
+        background-color: #f7f7f7;
     }
 }
 
