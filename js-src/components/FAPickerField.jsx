@@ -429,7 +429,6 @@ class FAPickerField extends Component {
                     </div>
 
                     {/* Family toggles */}
-                    {/* @todo span should be switched to button */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
                         <button
                             onClick={() => this.handleFilterFamilyAndOrStyleClick('all', 'all')}
