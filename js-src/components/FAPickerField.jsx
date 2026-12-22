@@ -27,6 +27,7 @@ class FAPickerField extends Component {
             loadingIcons: true,
             iconHolderDisplay: "hide",
             recentListHolderToggle: false,
+            showOverflow: false,
             // search
             searchValue: null,
         };
@@ -367,9 +368,48 @@ class FAPickerField extends Component {
                     {/* Family toggles */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
                         <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}</span>
-                        {iconFamilies.map((icon, index) => {
-                            return(<span onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)} className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '', (index > 3 ? 'stacked' : ''))}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}</span>);
+
+                        {iconFamilies.slice(0, 4).map((icon) => {
+                            return(
+                                <span
+                                    key={icon}
+                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                    className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
+                                >
+                                    {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
+                                </span>
+                            );
                         })}
+
+                        {/* @todo max height should be 32px and have elipis - should show tooltip */}
+                        {/* @todo span should be switched to button */}
+                        {/* @todo when select a family - style should default to all */}
+                        {iconFamilies.length > 4 && (
+                            <>
+                                <span
+                                    className="family-select__button"
+                                    onClick={() => this.setState({ showOverflow: !this.state.showOverflow })}
+                                >
+                                    {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')}
+                                </span>
+
+                                {this.state.showOverflow && (
+                                    <div className="family-select-overflow">
+                                        {iconFamilies.slice(4).map((icon) => {
+                                            return (
+                                                <span
+                                                    key={icon}
+                                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(icon)}
+                                                    className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
+                                                >
+                                                    {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
+                                                </span>
+                                            );
+                                        })}
+                                    </div>
+                                )}
+                            </>
+                        )}
                     </div>)}
 
                     {/* Style toggles */}

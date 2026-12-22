@@ -251,11 +251,9 @@ span.fapicker-icons__holder__icon:hover {
   padding-bottom: 20px;
   display: flex;
   justify-content: center;
+  position: relative;
 }
 .fapicker-icons .family-select__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 50%;
   min-width: 150px;
   max-width: 150px;
@@ -265,6 +263,11 @@ span.fapicker-icons__holder__icon:hover {
   cursor: pointer;
   padding: 5px;
   text-align: center;
+  min-height: 32px;
+  max-height: 32px;
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 .fapicker-icons .family-select__button:hover {
   background-color: #d8e4eb;
@@ -273,8 +276,16 @@ span.fapicker-icons__holder__icon:hover {
   background-color: #d8e4eb;
   cursor: default;
 }
-.fapicker-icons .family-select__button.stacked {
-  display: none;
+.fapicker-icons .family-select-overflow {
+  position: absolute;
+  z-index: 10;
+  right: 17px;
+  top: 32px;
+  height: 401px;
+  overflow: scroll;
+  display: flex;
+  flex-direction: column;
+  min-height: 401px;
 }
 
 .fa-holder .pagination {
