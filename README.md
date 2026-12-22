@@ -11,6 +11,9 @@ Expands to allow you to seach for your desired icon:
 ![Overview of Image Cropper Field](screenshots/screenshot2.PNG)
 A list of your recently toggled icons:
 ![Overview of Image Cropper Field](screenshots/screenshot3.PNG)
+Support for Fontawesome Pro+
+![Overview of Image Cropper Field](screenshots/screenshot6.png)
+
 
 ### With the Pro version of Font Awesome
 Everything that you can do in the free version, you can do in the pro version. The pro version however comes with more options.
