@@ -66,7 +66,9 @@ class FAPickerField extends Component {
 
     handleClickOutside(event) {
         const target = this.familySelectRef.current;
-        if (target && !target.contains(event.target) && event.target.className !== 'family-select__button') {
+        const eventClasses = event.target.className;
+
+        if (target && !target.contains(event.target) && !eventClasses.includes('family-select__button')) {
             this.setState({ showOverflow: false });
         }
     }
