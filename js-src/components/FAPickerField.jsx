@@ -30,6 +30,8 @@ class FAPickerField extends Component {
             showOverflow: false,
             // search
             searchValue: null,
+
+            activeFamilyAvailableStyles: [],
         };
 
         this.handleChange = this.handleChange.bind(this);
@@ -140,18 +142,36 @@ class FAPickerField extends Component {
         family = (family ? family : this.state.activeFilterFamily);
         style = (style ? style : this.state.activeFilterStyle);
 
+
         this.setState({
             filteredList: [],
         },
         () => {
+            const newFilteredList = this.filterByFamilyAndOrStyle(family, style);
+
+            // get the available styles for the active family
+            let activeFamilyAvailableStyles = [];
+            for (let i = 0; i < iconStyles.length; i++) {
+                if (newFilteredList.some(item => item.iconStyle === iconStyles[i])) {
+                    activeFamilyAvailableStyles.push(iconStyles[i]);
+                }
+            }
+
+            if (activeFamilyAvailableStyles.length == 1) {
+                activeFamilyAvailableStyles = [];
+            }
+
+            console.log('Active family\'s styles', activeFamilyAvailableStyles);
+
             // update the filtered list as we want to always have a reference to the full list
             // also clear the search field
             this.setState({
-                filteredList: this.filterByFamilyAndOrStyle(family, style),
+                filteredList: newFilteredList,
                 activeFilterFamily: family,
                 activeFilterStyle: style,
                 searchValue: "",
                 recentListHolderToggle: false,
+                activeFamilyAvailableStyles: activeFamilyAvailableStyles,
             });
         });
     }
@@ -340,7 +360,8 @@ class FAPickerField extends Component {
             recentListHolderToggle,
             loadingIcons,
             activeFilterStyle,
-            activeFilterFamily
+            activeFilterFamily,
+            activeFamilyAvailableStyles
         } = this.state;
         const {FieldGroup} = this.props;
         const newProps = {
@@ -437,9 +458,21 @@ class FAPickerField extends Component {
 
                     {/* Style toggles */}
                     <ul className={classNames(iconHolderDisplay, "fapicker-icons__type-selector")}>
-                        <li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, 'all')} class={(activeFilterStyle == 'all' ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')}</li>
+                        <li
+                            onClick={() => this.handleFilterFamilyAndOrStyleClick(null, 'all')}
+                            className={classNames(activeFilterStyle == 'all' ? 'active' : '')}
+                        >
+                            {ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')
+                        }</li>
                         {iconStyles.map((icon, id) => {
-                            return(<li onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)} class={(activeFilterStyle == icon ? 'active' : '')}>{ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}</li>);
+                            return(
+                                <li
+                                    onClick={() => this.handleFilterFamilyAndOrStyleClick(null, icon)}
+                                    className={ classNames((activeFilterStyle == icon ? 'active' : ''), (activeFamilyAvailableStyles.includes(icon) ? '' : 'hide')) }
+                                >
+                                    {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
+                                </li>
+                            );
                         })}
                     </ul>
 

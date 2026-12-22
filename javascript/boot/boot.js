@@ -940,7 +940,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       iconHolderDisplay: "hide",
       recentListHolderToggle: false,
       showOverflow: false,
-      searchValue: null
+      searchValue: null,
+      activeFamilyAvailableStyles: []
     };
     this.handleChange = this.handleChange.bind(this);
     this.handleFilterFamilyAndOrStyleClick = this.handleFilterFamilyAndOrStyleClick.bind(this);
@@ -1022,12 +1023,24 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.setState({
       filteredList: []
     }, () => {
+      const newFilteredList = this.filterByFamilyAndOrStyle(family, style);
+      let activeFamilyAvailableStyles = [];
+      for (let i = 0; i < iconStyles.length; i++) {
+        if (newFilteredList.some(item => item.iconStyle === iconStyles[i])) {
+          activeFamilyAvailableStyles.push(iconStyles[i]);
+        }
+      }
+      if (activeFamilyAvailableStyles.length == 1) {
+        activeFamilyAvailableStyles = [];
+      }
+      console.log('Active family\'s styles', activeFamilyAvailableStyles);
       this.setState({
-        filteredList: this.filterByFamilyAndOrStyle(family, style),
+        filteredList: newFilteredList,
         activeFilterFamily: family,
         activeFilterStyle: style,
         searchValue: "",
-        recentListHolderToggle: false
+        recentListHolderToggle: false,
+        activeFamilyAvailableStyles: activeFamilyAvailableStyles
       });
     });
   }
@@ -1153,7 +1166,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       recentListHolderToggle,
       loadingIcons,
       activeFilterStyle,
-      activeFilterFamily
+      activeFilterFamily,
+      activeFamilyAvailableStyles
     } = this.state;
     const {
       FieldGroup
@@ -1239,11 +1253,11 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__type-selector")
     }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
       onClick: () => this.handleFilterFamilyAndOrStyleClick(null, 'all'),
-      class: activeFilterStyle == 'all' ? 'active' : ''
+      className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(activeFilterStyle == 'all' ? 'active' : '')
     }, ss.i18n._t('FontAwesomeIconPicker.ALL', 'all')), iconStyles.map((icon, id) => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
         onClick: () => this.handleFilterFamilyAndOrStyleClick(null, icon),
-        class: activeFilterStyle == icon ? 'active' : ''
+        className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(activeFilterStyle == icon ? 'active' : '', activeFamilyAvailableStyles.includes(icon) ? '' : 'hide')
       }, ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon));
     })), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()(iconHolderDisplay, "fapicker-icons__holder")
