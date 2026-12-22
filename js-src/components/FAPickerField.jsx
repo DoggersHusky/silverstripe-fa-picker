@@ -187,13 +187,9 @@ class FAPickerField extends Component {
             }
         }
 
-        // if we only have one available style, just show the all button
-        if (activeFamilyAvailableStyles.length == 1) {
-            activeFamilyAvailableStyles = [];
-        }
-
+        // set state, but if we only have one available style, just show the all button
         this.setState({
-            activeFamilyAvailableStyles: activeFamilyAvailableStyles,
+            activeFamilyAvailableStyles: (activeFamilyAvailableStyles.length == 1 ? [] : activeFamilyAvailableStyles),
         })
 
         // filter the style

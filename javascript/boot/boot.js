@@ -1049,11 +1049,8 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         activeFamilyAvailableStyles.push(iconStyles[i]);
       }
     }
-    if (activeFamilyAvailableStyles.length == 1) {
-      activeFamilyAvailableStyles = [];
-    }
     this.setState({
-      activeFamilyAvailableStyles: activeFamilyAvailableStyles
+      activeFamilyAvailableStyles: activeFamilyAvailableStyles.length == 1 ? [] : activeFamilyAvailableStyles
     });
     if (style && style !== 'all') {
       list = list.filter(icon => {
