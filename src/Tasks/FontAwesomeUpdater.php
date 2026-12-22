@@ -8,7 +8,6 @@ use SilverStripe\Core\Environment;
 use SilverStripe\Core\Manifest\ModuleResourceLoader;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
-use SilverStripe\View\ThemeResourceLoader;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Yaml\Yaml;
 
@@ -45,7 +44,6 @@ class FontAwesomeUpdater extends BuildTask
         $iconArray['icons'] = [];
         $version = '';
         $icons = '';
-        $loader = ThemeResourceLoader::inst();
         $destPath = null;
 
         // Get destination of app folder
@@ -141,6 +139,7 @@ class FontAwesomeUpdater extends BuildTask
 
     /**
      * Determine if sharp icons are disabled
+     * @todo legacy - should be remove in major version
      * @return boolean
      */
     private static function getIsSharpIconsDisabled()

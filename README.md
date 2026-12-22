@@ -23,7 +23,7 @@ Sharp icons, by default, are enabled when you switch to pro:
 
 ## Requirements
 
--   SilverStripe 4.x or 5.x
+-   SilverStripe 4.x, 5.x or 6.x
 
 ## Installation
 
@@ -116,9 +116,9 @@ FontawesomeIcons:
 | pro_css              | the name of the PRO version css file                                                                                                                                              | string                          |         |
 | pro_sharp_css        | the name of the PRO version sharp css file. This should be a combined css file containing the sharp-solid, sharp-regular, sharp-light. Example: ``                                | string                          |         |
 | pro_sharp_css_folder | the name of the folder that contains the css files that start with sharp-. Using this, it will scan through the folder and load all css files that start with sharp-. Example: `` | string                          |         |
-| icon_yml_location                 | This is the location of the icon-families.yml file in your theme.                                                                                                                 | string                          |         |
-| disable_generate_on_build              | This will disable generating icons on dev/build. If you don't feel you'll update your icons, you can set this to disabled                                                         | true/false                      | false   |
-
+| icon_yml_location | This is the location of the icon-families.yml file in your theme. | string | |
+| disable_generate_on_build | This will disable generating icons on dev/build. If you don't feel you'll update your icons, you can set this to disabled | true/false | false |
+| disabled_icon_families | This allows you to set multiple familes to disable if you so desire | array | |
 
 **How to setup the PRO version of fontawesome?**
 - You will need to download a kit from the [fontawesome site](https://fontawesome.com/sessions/sign-in?next=%2F).
@@ -154,17 +154,16 @@ FontawesomeIcons:
     - follow the steps above for **How to setup the PRO version of fontawesome?**
 
 ### What's New
-- switched to use **FontawesomeIconsListCustom** yml config to prevent duplicate icons
-- clicking sharp now allows you to select type
-- when you click a family, the type buttons are filtered down to only show you what's available
-- added support for display logic
-- added support for all sharp icons not just sharp solid
-- pagination no longer remembers the page when choose a family/type
-- when you expand the field, it will get the family and switch to the proper tab
-- updated documentation
+- Added support for Fontawesome pro+
+- Reworked how the icons are first rendered
+- Reworked it so the families and styles are dynamically pulled in based off what is in the `icon-families.yml`
+- If no icons are found, a button to run the task is displayed. When task is done, icons should display
+- Fix translations not being setup right.
+- Clicking outside of the recent list/family overflow list closes them.
+- Added tooltips to a few places.
+- If upgrading from an older version, the field should promt the admin to run the task
+
 
 ### Future
-- add back in removing icons
-    - removed for now to clean this up and get it released
-- add documentation for adding your own icons
-- dynamic generating of style types
+- Remove `disable_sharp_icons` yml config as it is now handled via `disabled_icon_families`.
+- Remove `disable_generate_on_build` as the field now will do this for the admin.
