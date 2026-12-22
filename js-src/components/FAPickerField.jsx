@@ -353,12 +353,11 @@ class FAPickerField extends Component {
             noIconWarning = <p className='alert alert-warning'>
                 {/* @todo needs translations */}
                 <span>
-                    Please run the following
+                    {ss.i18n._t('FontAwesomeIconPicker.RUN_TASK_MESSAGE', '_Please run the following task to generate the data for the field:')}
                     <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">
                         <span aria-hidden="true" class="btn__icon font-icon-rocket"></span>
                         task
                     </button>
-                    to generate the data for the field.
                 </span>
             </p>;
         }
@@ -404,10 +403,10 @@ class FAPickerField extends Component {
                             <>
                                 <span
                                     className="family-select__button"
-                                    data-tip={this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')}
+                                    data-tip={this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
                                     onClick={() => this.setState({ showOverflow: !this.state.showOverflow })}
                                 >
-                                    {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')}
+                                    {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
                                 </span>
 
                                 <div
