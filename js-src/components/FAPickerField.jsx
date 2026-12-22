@@ -42,12 +42,29 @@ class FAPickerField extends Component {
         this.handleClickRecentList = this.handleClickRecentList.bind(this);
 
         this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
+
+        this.handleClickOutside = this.handleClickOutside.bind(this);
+        this.familySelectRef = React.createRef();
     }
 
 
     componentDidUpdate(prevProps, prevState) {
         if (prevState.filteredList !== this.state.filteredList) {
             ReactTooltip.rebuild();
+        }
+    }
+
+    componentDidMount() {
+        document.addEventListener('mousedown', this.handleClickOutside);
+    }
+
+    componentWillUnmount() {
+        document.removeEventListener('mousedown', this.handleClickOutside);
+    }
+
+    handleClickOutside(event) {
+        if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target)) {
+            this.setState({ showOverflow: false });
         }
     }
 
@@ -358,6 +375,7 @@ class FAPickerField extends Component {
                         </span>
                         <input type="text" value={searchValue} className={classNames(iconHolderDisplay, "text")} placeholder={ss.i18n._t('FontAwesomeIconPicker.FILTER_TEXT', '_Filter...')} onChange={(e) => this.searchIcons(e.target.value)}/>
                         <span className={classNames(iconHolderDisplay, "fapicker-icons__recent-icon-button")} data-tip={ss.i18n._t('FontAwesomeIconPicker.RECENTLY_USED_ICONS', '_Recently used icons')} onClick={() => this.handleClickRecentList()}><i class="fas fa-redo"></i></span>
+                        {/* @todo should close when clicked outside of */}
                         <div className={classNames(recentListHolderToggle == true ? "list-open" : "hide", iconHolderDisplay, "fapicker-icons__recent-icon-list")}>
                             {recentList.map((icon) => {
                                 return (<FAPickerIcon className={this.state.value == icon ? 'active' : null} fullIconName={icon} onChange={this.handleChange}/>);
@@ -381,7 +399,7 @@ class FAPickerField extends Component {
                             );
                         })}
 
-                        {/* @todo max height should be 32px and have elipis - should show tooltip */}
+                        {/* @todo should show tooltip */}
                         {/* @todo span should be switched to button */}
                         {/* @todo when select a family - style should default to all */}
                         {iconFamilies.length > 4 && (
@@ -394,7 +412,7 @@ class FAPickerField extends Component {
                                 </span>
 
                                 {this.state.showOverflow && (
-                                    <div className="family-select-overflow">
+                                    <div ref={this.familySelectRef} className="family-select-overflow">
                                         {iconFamilies.slice(4).map((icon) => {
                                             return (
                                                 <span

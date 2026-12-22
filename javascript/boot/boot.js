@@ -948,10 +948,25 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     this.toggleIconHolder = this.toggleIconHolder.bind(this);
     this.handleClickRecentList = this.handleClickRecentList.bind(this);
     this.handleClickUpdateTaskLink = this.handleClickUpdateTaskLink.bind(this);
+    this.handleClickOutside = this.handleClickOutside.bind(this);
+    this.familySelectRef = react__WEBPACK_IMPORTED_MODULE_0___default().createRef();
   }
   componentDidUpdate(prevProps, prevState) {
     if (prevState.filteredList !== this.state.filteredList) {
       react_tooltip__WEBPACK_IMPORTED_MODULE_8__["default"].rebuild();
+    }
+  }
+  componentDidMount() {
+    document.addEventListener('mousedown', this.handleClickOutside);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('mousedown', this.handleClickOutside);
+  }
+  handleClickOutside(event) {
+    if (this.familySelectRef.current && !this.familySelectRef.current.contains(event.target)) {
+      this.setState({
+        showOverflow: false
+      });
     }
   }
   handleChange(_ref) {
@@ -1209,6 +1224,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         showOverflow: !this.state.showOverflow
       })
     }, this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.MORE', '_More')), this.state.showOverflow && react__WEBPACK_IMPORTED_MODULE_0___default().createElement("div", {
+      ref: this.familySelectRef,
       className: "family-select-overflow"
     }, iconFamilies.slice(4).map(icon => {
       return react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", {
