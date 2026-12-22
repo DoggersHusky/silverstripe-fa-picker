@@ -351,7 +351,6 @@ class FAPickerField extends Component {
         let noIconWarning;
         if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
-                {/* @todo needs translations */}
                 <span>
                     {ss.i18n._t('FontAwesomeIconPicker.RUN_TASK_MESSAGE', '_Please run the following task to generate the data for the field:')}
                     <button class="btn-task-link btn action btn-outline-primary" onClick={() => this.handleClickUpdateTaskLink()} target="_blank">
@@ -382,32 +381,38 @@ class FAPickerField extends Component {
                     </div>
 
                     {/* Family toggles */}
+                    {/* @todo span should be switched to button */}
+                    {/* @todo button text color should be: #5589a7 */}
                     {(<div className={classNames(iconHolderDisplay, 'family-select-holder')}>
-                        <span onClick={() => this.handleFilterFamilyAndOrStyleClick('all', 'all')} className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}>{ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}</span>
+                        <button
+                            onClick={() => this.handleFilterFamilyAndOrStyleClick('all', 'all')}
+                            className={'family-select__button ' + (activeFilterFamily == 'all' ? 'active-family' : '')}
+                        >
+                            {ss.i18n._t('FontAwesomeIconPicker.ALL', '_all')}
+                        </button>
 
                         {iconFamilies.slice(0, 4).map((icon) => {
                             return(
-                                <span
+                                <button
                                     key={icon}
                                     onClick={() => this.handleFilterFamilyAndOrStyleClick(icon, 'all')}
                                     data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
                                     className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
                                 >
                                     {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
-                                </span>
+                                </button>
                             );
                         })}
 
-                        {/* @todo span should be switched to button */}
                         {iconFamilies.length > 4 && (
                             <>
-                                <span
+                                <button
                                     className="family-select__button"
                                     data-tip={this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
                                     onClick={() => this.setState({ showOverflow: !this.state.showOverflow })}
                                 >
                                     {this.state.showOverflow ? ss.i18n._t('FontAwesomeIconPicker.SHOW_LESS', '_Show less') : ss.i18n._t('FontAwesomeIconPicker.SHOW_MORE', '_Show more')}
-                                </span>
+                                </button>
 
                                 <div
                                     ref={this.familySelectRef}
@@ -415,14 +420,14 @@ class FAPickerField extends Component {
                                 >
                                     {iconFamilies.slice(4).map((icon) => {
                                         return (
-                                            <span
+                                            <button
                                                 key={icon}
                                                 onClick={() => this.handleFilterFamilyAndOrStyleClick(icon, 'all')}
                                                 data-tip={ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
                                                 className={'family-select__button ' + (activeFilterFamily == icon ? 'active-family' : '')}
                                             >
                                                 {ss.i18n._t('FontAwesomeIconPicker.' + icon.toUpperCase(), '_' + icon)}
-                                            </span>
+                                            </button>
                                         );
                                     })}
                                 </div>
