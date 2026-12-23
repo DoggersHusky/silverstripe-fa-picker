@@ -1180,7 +1180,7 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       className: classnames__WEBPACK_IMPORTED_MODULE_1___default()('fapicker-field')
     };
     let noIconWarning;
-    if (filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons) {
+    if (filteredList.length == 0 && !loadingIcons) {
       noIconWarning = react__WEBPACK_IMPORTED_MODULE_0___default().createElement("p", {
         className: "alert alert-warning"
       }, react__WEBPACK_IMPORTED_MODULE_0___default().createElement("span", null, ss.i18n._t('FontAwesomeIconPicker.RUN_TASK_MESSAGE', 'Please run the following task to generate the data for the field:'), react__WEBPACK_IMPORTED_MODULE_0___default().createElement("button", {

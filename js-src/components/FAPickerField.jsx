@@ -381,7 +381,7 @@ class FAPickerField extends Component {
           };
 
         let noIconWarning;
-        if ((filteredList.length == 0 && (!iconVersion || !iconAmount) && !loadingIcons)) {
+        if ((filteredList.length == 0 && !loadingIcons)) {
             noIconWarning = <p className='alert alert-warning'>
                 <span>
                     {ss.i18n._t('FontAwesomeIconPicker.RUN_TASK_MESSAGE', 'Please run the following task to generate the data for the field:')}
