@@ -101,29 +101,28 @@ class FAPickerField extends Component {
      * the icon click event passes to this handler
      */
     handleChange({value}) {
-        console.log(value);
         const { onAutofill, name } = this.props;
         let {recentList} = this.state;
         let recentIndex = -1;
 
-        //if item clicked is not in the array add
-        //to the begin of array.
+        // if item clicked is not in the array add
+        // to the begin of array.
         recentIndex = recentList.indexOf(value);
         if (recentIndex == -1 && value !== "") {
-            //add new item to the start of the recent array
+            // add new item to the start of the recent array
             recentList.unshift(value);
 
-            //if there is more than 12 items in the recent array
-            //delete the last one
+            // if there is more than 12 items in the recent array
+            // delete the last one
             if (recentList.length >= 25) {
                 recentList.splice(24, 1);
             }
 
-            //set the local storage
+            // set the local storage
             localStorage.setItem("ss-fa-picker-recent", JSON.stringify(recentList));
         }
 
-        //update the state
+        // update the state
         this.setState({
             value: value,
             recentList: recentList,
@@ -170,18 +169,22 @@ class FAPickerField extends Component {
         style = (style ? style : this.state.activeFilterStyle);
 
 
+        // update the filtered list as we want to always have a reference to the full list
+        // also clear the search field
         this.setState({
-            filteredList: [],
+            filteredList: this.filterByFamilyAndOrStyle(family, style),
+            activeFilterFamily: family,
+            searchValue: "",
+            recentListHolderToggle: false,
         },
         () => {
-            // update the filtered list as we want to always have a reference to the full list
-            // also clear the search field
+            // if we have no active family available styles, set style to all
+            if (this.state.activeFamilyAvailableStyles.length === 0) {
+                style = 'all';
+            }
+
             this.setState({
-                filteredList: this.filterByFamilyAndOrStyle(family, style),
-                activeFilterFamily: family,
                 activeFilterStyle: style,
-                searchValue: "",
-                recentListHolderToggle: false,
             });
         });
     }

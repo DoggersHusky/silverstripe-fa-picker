@@ -989,7 +989,6 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     let {
       value
     } = _ref;
-    console.log(value);
     const {
       onAutofill,
       name
@@ -1037,14 +1036,16 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     family = family ? family : this.state.activeFilterFamily;
     style = style ? style : this.state.activeFilterStyle;
     this.setState({
-      filteredList: []
+      filteredList: this.filterByFamilyAndOrStyle(family, style),
+      activeFilterFamily: family,
+      searchValue: "",
+      recentListHolderToggle: false
     }, () => {
+      if (this.state.activeFamilyAvailableStyles.length === 0) {
+        style = 'all';
+      }
       this.setState({
-        filteredList: this.filterByFamilyAndOrStyle(family, style),
-        activeFilterFamily: family,
-        activeFilterStyle: style,
-        searchValue: "",
-        recentListHolderToggle: false
+        activeFilterStyle: style
       });
     });
   }
