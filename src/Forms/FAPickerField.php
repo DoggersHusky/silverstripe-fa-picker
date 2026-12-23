@@ -21,8 +21,28 @@ class FAPickerField extends TextField implements Flushable
     protected $schemaComponent = 'FAPickerField';
 
     private static $allowed_actions = [
-        'icons'
+        'icons',
+        'updateTask',
     ];
+
+    public function updateTask()
+    {
+        if (Director::is_ajax() && Security::getCurrentUser()) {
+
+            $path = (Config::inst()->get('FontawesomeIcons', 'icon_yml_location') ? Config::inst()->get('FontawesomeIcons', 'icon_yml_location') : false);
+
+            FontAwesomeUpdater::generateFontAwesomeIconCache($path);
+
+            return (new HTTPResponse(
+                json_encode([
+                    'status' => true,
+                ]),
+            ))->addHeader('Content-Type', 'application/json');
+        }
+
+        // nope
+        return Controller::curr()->httpError(404);
+    }
 
     /**
      * Get the icons
@@ -129,8 +149,7 @@ class FAPickerField extends TextField implements Flushable
             'data' => [
                 'taskLink' => Controller::join_links([
                     Director::absoluteBaseURL(),
-                    'dev/tasks/',
-                    str_replace('\\', '-', FontAwesomeUpdater::class),
+                    $this->Link('updateTask'),
                     '?ajax=1',
                 ]),
                 'iconAjax' => Controller::join_links([

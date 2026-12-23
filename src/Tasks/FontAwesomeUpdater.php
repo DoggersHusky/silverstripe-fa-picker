@@ -125,7 +125,9 @@ class FontAwesomeUpdater extends BuildTask
         fwrite($f, json_encode($iconArray));
         fclose($f);
 
-        self::displayMessage('Font Awesome icons have been generated successfully.', true, false);
+        if (!Director::is_ajax()) {
+            self::displayMessage('Font Awesome icons have been generated successfully.', true, false);
+        }
     }
 
     /**
