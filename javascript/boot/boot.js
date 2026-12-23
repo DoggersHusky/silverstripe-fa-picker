@@ -996,23 +996,17 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     let {
       recentList
     } = this.state;
-    let recentIndex = -1;
-    recentIndex = recentList.indexOf(value);
-    if (recentIndex == -1 && value !== "") {
+    if (!recentList.includes(value)) {
       recentList.unshift(value);
-      if (recentList.length >= 25) {
-        recentList.splice(24, 1);
-      }
-      localStorage.setItem("ss-fa-picker-recent", JSON.stringify(recentList));
+      recentList.splice(24);
+      localStorage.setItem('ss-fa-picker-recent', JSON.stringify(recentList));
     }
     this.setState({
       value: value,
-      recentList: recentList,
-      recentListHolderToggle: false
+      recentList: recentList
     });
-    const newValue = value;
     if (typeof onAutofill === 'function') {
-      onAutofill("".concat(name), newValue);
+      onAutofill("".concat(name), value);
     }
   }
   handleClickRecentList() {

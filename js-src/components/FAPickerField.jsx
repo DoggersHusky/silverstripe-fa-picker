@@ -103,36 +103,29 @@ class FAPickerField extends Component {
     handleChange({value}) {
         const { onAutofill, name } = this.props;
         let {recentList} = this.state;
-        let recentIndex = -1;
 
         // if item clicked is not in the array add
         // to the begin of array.
-        recentIndex = recentList.indexOf(value);
-        if (recentIndex == -1 && value !== "") {
+        if (!recentList.includes(value)) {
             // add new item to the start of the recent array
             recentList.unshift(value);
 
-            // if there is more than 12 items in the recent array
-            // delete the last one
-            if (recentList.length >= 25) {
-                recentList.splice(24, 1);
-            }
+            // limit to 24
+            recentList.splice(24);
 
             // set the local storage
-            localStorage.setItem("ss-fa-picker-recent", JSON.stringify(recentList));
+            localStorage.setItem('ss-fa-picker-recent', JSON.stringify(recentList));
         }
 
         // update the state
         this.setState({
             value: value,
             recentList: recentList,
-            recentListHolderToggle: false,
         });
 
-        const newValue = value;
-
+        // update the textfield
         if (typeof onAutofill === 'function') {
-            onAutofill(`${name}`, newValue);
+            onAutofill(`${name}`, value);
         }
     }
 
