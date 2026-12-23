@@ -1010,18 +1010,13 @@ class FAPickerField extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
   }
   handleClickRecentList() {
+    var _JSON$parse;
     const {
       recentListHolderToggle
     } = this.state;
-    let recentIconList;
-    if (localStorage.getItem("ss-fa-picker-recent") === null) {
-      recentIconList = [];
-    } else {
-      recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
-    }
     this.setState({
-      recentList: recentIconList,
-      recentListHolderToggle: recentListHolderToggle == false ? true : false
+      recentList: (_JSON$parse = JSON.parse(localStorage.getItem("ss-fa-picker-recent"))) !== null && _JSON$parse !== void 0 ? _JSON$parse : [],
+      recentListHolderToggle: !recentListHolderToggle
     });
   }
   handleFilterFamilyAndOrStyleClick() {

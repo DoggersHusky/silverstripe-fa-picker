@@ -135,19 +135,11 @@ class FAPickerField extends Component {
      */
     handleClickRecentList() {
         const {recentListHolderToggle} = this.state;
-        let recentIconList;
 
-        //create or get the array for favorites
-        if (localStorage.getItem("ss-fa-picker-recent") === null) {
-            recentIconList = [];
-        }else{
-            recentIconList = JSON.parse(localStorage.getItem("ss-fa-picker-recent"));
-        }
-
-        //update the state
+        // update the state
         this.setState({
-            recentList: recentIconList,
-            recentListHolderToggle: recentListHolderToggle == false ? true : false,
+            recentList: (JSON.parse(localStorage.getItem("ss-fa-picker-recent")) ?? []),
+            recentListHolderToggle: !recentListHolderToggle,
         });
     }
 
